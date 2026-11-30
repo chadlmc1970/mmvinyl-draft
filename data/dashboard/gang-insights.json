@@ -1,0 +1,5 @@
+{
+  "meta": { "sample": true, "source": "Reads live WooCommerce orders and Kixxl sheet files. No sample figures." },
+  "reorders": null,
+  "trends": null
+}
