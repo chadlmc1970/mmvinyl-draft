@@ -129,7 +129,7 @@
       { source: 'Her live site', sample: false, tagText: 'Preview, not saved', sub: 'She edits this in under a minute. The preview updates as you type.' });
 
     var cutCard = OD.card('Cutoffs and hours',
-      '<div class="od-fields"><label class="od-field"><span>Mon-Fri cutoff</span><input class="od-input" type="time" value="' + ST.cutoffs.weekday + '" data-cut="wk"></label><label class="od-field"><span>Saturday cutoff</span><input class="od-input" type="time" value="' + ST.cutoffs.saturday + '" data-cut="sat"></label></div>' +
+      '<div class="od-fields"><label class="od-field"><span>Mon-Fri cutoff</span><input class="od-input" type="time" value="' + ST.cutoffs.weekday + '" data-cut="wk"></label></div>' +
       '<p class="od-fine" data-cut-note></p>' +
       '<table class="od-mini-table"><thead><tr><th>Days</th><th>Open</th><th>Close</th></tr></thead><tbody>' + ST.hours.map(function (h) { return '<tr><td>' + esc(h.days) + '</td><td>' + (h.open ? esc(OD.timeOf('0000-00-00T' + h.open + ':00')) : 'Closed') + '</td><td>' + (h.close ? esc(OD.timeOf('0000-00-00T' + h.close + ':00')) : '') + '</td></tr>'; }).join('') + '</tbody></table>' +
       '<p class="od-fine">Holiday closures are added as dates with a banner. None are set. The live site still shows an old Labor Day closure.</p>',
@@ -180,14 +180,12 @@
         });
 
         var wk = root.querySelector('[data-cut="wk"]');
-        var sat = root.querySelector('[data-cut="sat"]');
         function cutNote() {
           function fmt(v) { var p = v.split(':'); var h = +p[0]; return (h % 12 || 12) + ':' + p[1] + ' ' + (h >= 12 ? 'PM' : 'AM'); }
-          root.querySelector('[data-cut-note]').textContent = 'Customers will see: order by ' + fmt(wk.value) + ' Mon-Fri, ' + fmt(sat.value) + ' Sat for same-day. (Preview only: the live clock still uses the site settings.)';
+          root.querySelector('[data-cut-note]').textContent = 'Customers will see: order by ' + fmt(wk.value) + ' Mon-Fri for same-day. (Preview only: the live clock still uses the site settings.)';
         }
         cutNote();
         wk.addEventListener('input', cutNote);
-        sat.addEventListener('input', cutNote);
 
         root.querySelectorAll('[data-cap]').forEach(function (inp) {
           inp.addEventListener('input', function () {

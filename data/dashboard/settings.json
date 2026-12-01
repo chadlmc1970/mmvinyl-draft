@@ -17,7 +17,6 @@
   },
   "cutoffs": {
     "weekday": "14:00",
-    "saturday": "10:00",
     "timezone": "America/Chicago",
     "real": true
   },
@@ -40,12 +39,12 @@
   ],
   "holiday_overrides": [],
   "banner": {
-    "text": "DTF: Order by 2 PM M-F & 10 AM SAT FOR SAME-DAY PRINTS",
+    "text": "DTF: Order by 2 PM M-F FOR SAME-DAY PRINTS",
     "enabled": true,
     "source": "Live site announcement bar"
   },
   "banner_presets": [
-    "DTF: Order by 2 PM M-F & 10 AM SAT FOR SAME-DAY PRINTS",
+    "DTF: Order by 2 PM M-F FOR SAME-DAY PRINTS",
     "Closed Thursday, Nov 26 for Thanksgiving. Back Friday at 8:30.",
     "Mardi Gras is coming: patches and sequin in stock now"
   ],

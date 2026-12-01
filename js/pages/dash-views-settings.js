@@ -11,17 +11,16 @@
   function hoursDrawer() {
     var ST = OD.data.settings, cap = OD.data.gangsheets.capacity_per_day;
     return '<div class="od-drawer__top"><h2>Cutoffs and hours</h2></div>' +
-      '<div class="od-fields"><label class="od-field"><span>Mon-Fri cutoff</span><input class="od-input" name="cut-wk" type="time" value="' + ST.cutoffs.weekday + '" data-cut="wk"></label><label class="od-field"><span>Saturday cutoff</span><input class="od-input" name="cut-sat" type="time" value="' + ST.cutoffs.saturday + '" data-cut="sat"></label></div><p class="od-note" data-cut-note></p>' +
+      '<div class="od-fields"><label class="od-field"><span>Mon-Fri cutoff</span><input class="od-input" name="cut-wk" type="time" value="' + ST.cutoffs.weekday + '" data-cut="wk"></label></div><p class="od-note" data-cut-note></p>' +
       '<table class="od-mini-table"><tbody>' + ST.hours.map(function (h) { return '<tr><td>' + esc(h.days) + '</td><td>' + (h.open ? esc(OD.timeOf('0000-00-00T' + h.open + ':00')) + ' to ' + esc(OD.timeOf('0000-00-00T' + h.close + ':00')) : 'Closed') + '</td></tr>'; }).join('') + '</tbody></table>' +
       '<div class="od-fields"><label class="od-field"><span>Printer 1, sheets a day</span><input class="od-input" name="cap-1" type="number" min="1" max="500" value="' + cap.printer_1 + '" data-cap="printer_1"></label><label class="od-field"><span>Printer 2, sheets a day</span><input class="od-input" name="cap-2" type="number" min="1" max="500" value="' + cap.printer_2 + '" data-cap="printer_2"></label></div><p class="od-note">Printer capacity is a placeholder until you set the real number. Hours and cutoffs match your live site.</p>';
   }
   function bindHours(d) {
-    var wk = d.querySelector('[data-cut="wk"]'), sat = d.querySelector('[data-cut="sat"]');
+    var wk = d.querySelector('[data-cut="wk"]');
     function fmt(v) { var p = v.split(':'); var h = +p[0]; return (h % 12 || 12) + ':' + p[1] + ' ' + (h >= 12 ? 'PM' : 'AM'); }
-    function note() { d.querySelector('[data-cut-note]').textContent = 'Customers will see: order by ' + fmt(wk.value) + ' Mon-Fri, ' + fmt(sat.value) + ' Sat for same-day.'; }
+    function note() { d.querySelector('[data-cut-note]').textContent = 'Customers will see: order by ' + fmt(wk.value) + ' Mon-Fri for same-day.'; }
     note();
     wk.addEventListener('input', note);
-    sat.addEventListener('input', note);
     d.querySelectorAll('[data-cap]').forEach(function (inp) {
       inp.addEventListener('input', function () { OD.data.gangsheets.capacity_per_day[inp.getAttribute('data-cap')] = Math.max(1, +inp.value || 1); });
     });
@@ -147,7 +146,7 @@
     I.integrations.forEach(function (i) { counts[i.status]++; });
     var enabled = saved.enabled != null ? saved.enabled : ST.banner.enabled;
     var tiles = [
-      ['hours', 'Cutoffs and hours', '2 PM Mon-Fri, 10 AM Sat. Open M-F 8:30 to 5, Sat 9 to 1.', 'gear'],
+      ['hours', 'Cutoffs and hours', '2 PM Mon-Fri. Open M-F 8:30 to 5, Sat 9 to 1.', 'gear'],
       ['banner', 'Announcement banner', 'The bar at the top of every page. ' + (enabled ? 'Showing now.' : 'Hidden.'), 'chat'],
       ['texts', 'Text messages', 'Pickup-ready texts are ' + (ST.texts.send_pickup_ready_automatically ? 'on' : 'off') + ' until you approve the wording.', 'send'],
       ['conns', 'Connections', I.integrations.length + ' systems: ' + counts.live + ' live, ' + counts.ready + ' ready, ' + counts.needs_access + ' need access, ' + counts.unknown + ' to confirm.', 'plug']
