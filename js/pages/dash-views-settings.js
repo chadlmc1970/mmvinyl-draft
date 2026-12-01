@@ -59,19 +59,31 @@
     });
   }
 
+  function liveTpls() {
+    return OD.data.messages.templates.filter(function (t) { return t.key === 'ready' || t.key === 'reminder' || t.key === 'art'; });
+  }
   function textsDrawer() {
-    var ST = OD.data.settings, tplList = OD.data.messages.templates;
+    var ST = OD.data.settings, live = OD.textLive(), cfg = live && OD.textApi.info ? OD.textApi.info.settings : null;
+    var tplList = live ? liveTpls() : OD.data.messages.templates;
+    var switches = live
+      ? '<div class="od-sw-list"><label class="od-switch"><input type="checkbox" data-sw="enabled" ' + (cfg.enabled ? 'checked' : '') + '> <span>Texts are ON (turn off to stop every text)</span></label>' +
+        '<label class="od-switch"><input type="checkbox" data-sw="auto_ready" ' + (cfg.auto_ready ? 'checked' : '') + '> <span>Text automatically when an order is set to Ready for pickup</span></label>' +
+        '<label class="od-switch"><input type="checkbox" data-sw="complete_triggers_ready" ' + (cfg.complete_triggers_ready ? 'checked' : '') + '> <span>Also text when an order is marked Completed</span></label></div>' +
+        '<p class="od-note" data-live-status>' + (OD.textApi.info.configured ? 'Twilio is connected. ' : 'Twilio is not connected yet: the Twilio settings are missing on the site, so nothing can send. ') + OD.textApi.info.opted_out + ' customer' + (OD.textApi.info.opted_out === 1 ? '' : 's') + ' replied STOP.</p>'
+      : '';
     return '<div class="od-drawer__top"><h2>Text messages</h2></div><div class="od-seg" role="tablist" aria-label="Template">' + tplList.map(function (t) { return '<button class="od-seg__b' + (t.key === 'ready' ? ' is-on' : '') + '" type="button" data-tpl="' + t.key + '">' + esc(t.label) + '</button>'; }).join('') + '</div>' +
       '<label class="od-field"><span>Message</span><textarea class="od-textarea" name="tpl" rows="4" data-tpl-text></textarea><small data-tpl-count></small></label>' +
       '<div class="od-presets"><button class="od-link" type="button" data-ins="{order}">Add order number</button><button class="od-link" type="button" data-ins="{close}">Add closing time</button><button class="od-link" type="button" data-ins="{cutoff}">Add cutoff</button></div>' +
       '<div class="od-phone"><div class="od-phone__bar"><i></i></div><div class="od-phone__msgs"><span class="od-phone__from">M&amp;M Vinyl</span><p class="od-bubble" data-tpl-prev></p></div></div>' +
-      '<div class="od-row-actions"><label class="od-switch"><input type="checkbox" name="auto" data-auto ' + (ST.texts.send_pickup_ready_automatically ? 'checked' : '') + '> <span>Send "ready" texts automatically</span></label><button class="od-btn" type="button" data-save-tpl>Save template</button></div>';
+      (live ? switches + '<div class="od-row-actions"><span></span><button class="od-btn" type="button" data-save-tpl>Save</button></div>'
+        : '<div class="od-row-actions"><label class="od-switch"><input type="checkbox" name="auto" data-auto ' + (ST.texts.send_pickup_ready_automatically ? 'checked' : '') + '> <span>Send "ready" texts automatically</span></label><button class="od-btn" type="button" data-save-tpl>Save template</button></div>');
   }
   function bindTexts(d) {
-    var tplList = OD.data.messages.templates, tpls = stored().templates || {};
+    var live = OD.textLive() && OD.textApi.info;
+    var tplList = live ? liveTpls() : OD.data.messages.templates, tpls = live ? Object.assign({}, OD.textApi.info.settings.templates) : (stored().templates || {});
     var cur = 'ready', ta = d.querySelector('[data-tpl-text]'), tprev = d.querySelector('[data-tpl-prev]');
     function body(key) { return tpls[key] != null ? tpls[key] : tplList.filter(function (t) { return t.key === key; })[0].body; }
-    function sub(txt) { return txt.replace(/\{order\}/g, 'S-1044').replace(/\{close\}/g, '5 PM').replace(/\{cutoff\}/g, '2 PM').replace(/\{issue\}/g, 'the background is not transparent'); }
+    function sub(txt) { return txt.replace(/\{first name\}/g, 'Amy').replace(/\{number\}/g, '1044').replace(/\{order\}/g, OD.textLive() ? '#1044' : 'S-1044').replace(/\{close\}/g, '5 PM').replace(/\{cutoff\}/g, '2 PM').replace(/\{issue\}/g, 'the background is not transparent'); }
     function draw() {
       var t = sub(ta.value);
       tprev.textContent = t;
@@ -85,6 +97,23 @@
     d.querySelectorAll('[data-ins]').forEach(function (b) { b.addEventListener('click', function () { var pos = ta.selectionStart; ta.value = ta.value.slice(0, pos) + b.getAttribute('data-ins') + ta.value.slice(pos); ta.focus(); draw(); }); });
     d.querySelector('[data-save-tpl]').addEventListener('click', function () {
       tpls[cur] = ta.value;
+      if (live) {
+        var btn = d.querySelector('[data-save-tpl]');
+        var sw = function (k) { return d.querySelector('[data-sw="' + k + '"]').checked; };
+        btn.disabled = true;
+        OD.textApi.call('/settings', 'POST', { enabled: sw('enabled'), auto_ready: sw('auto_ready'), complete_triggers_ready: sw('complete_triggers_ready'), templates: { ready: tpls.ready, reminder: tpls.reminder, art: tpls.art } }).then(function (x) {
+          btn.disabled = false;
+          if (x.json && x.json.ok) {
+            OD.textApi.info.settings = x.json.settings;
+            if (OD.data.settings && OD.data.settings.texts) OD.data.settings.texts.send_pickup_ready_automatically = !!(x.json.settings.enabled && x.json.settings.auto_ready);
+            OD.toast('Saved. Customer texts are ' + (x.json.settings.enabled ? 'ON.' : 'OFF.'), { icon: 'check' });
+            document.dispatchEvent(new CustomEvent('od:changed', { detail: { silent: true } }));
+          } else {
+            OD.toast((x.json && x.json.message) || 'Could not save. You may be signed out. Sign in again and try once more.', { icon: 'warn' });
+          }
+        });
+        return;
+      }
       var s = stored(); s.templates = tpls; MM.store.set('mm.od.settings.v1', s);
       OD.toast('Template saved in this browser (preview). Texts stay off until you approve automation.', { icon: 'check' });
     });
@@ -129,6 +158,7 @@
         return '<button type="button" class="od-tile" data-set="' + t[0] + '">' + OD.icon(t[3], 'od-tile__ic') + '<span class="od-tile__t"><b>' + t[1] + '</b><span>' + esc(t[2]) + '</span></span>' + OD.icon('chev', 'od-tile__go') + '</button>';
       }).join('') + '</div><p class="od-note">Changes are saved in this browser only. This is a preview.</p>',
       mount: function (root) {
+        OD.textBoot();
         function open(key) {
           var d = document.getElementById('od-drawer');
           var html = key === 'hours' ? hoursDrawer() : key === 'banner' ? bannerDrawer() : key === 'texts' ? textsDrawer() : connList();

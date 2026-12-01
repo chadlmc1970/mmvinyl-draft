@@ -77,7 +77,7 @@
     var startArt = openDay(orderSheets - art);
     return [
       { key: 'art', title: 'Start art and gather orders', date: startArt, note: 'Finish your files with the checklist, and collect your customers\' orders.' },
-      { key: 'order', title: 'Order your gang sheets by', date: orderSheets, note: 'Order by 2 PM Monday to Friday or 10 AM Saturday to print the same day.' },
+      { key: 'order', title: 'Order your gang sheets by', date: orderSheets, note: 'Order by 2 PM Monday to Friday to print the same day.' },
       { key: 'press', title: 'Start pressing', date: startPress, note: 'Pickup the day before if you can.' },
       { key: 'finish', title: 'Finish pressing', date: finishPress, note: buffer ? buffer + ' day' + (buffer === 1 ? '' : 's') + ' of buffer left for fixes.' : 'No buffer. Add a day or two.' },
       { key: 'done', title: 'Customers have their shirts', date: deadline, note: deadline === FAT ? 'Fat Tuesday.' : 'Your deadline.' }

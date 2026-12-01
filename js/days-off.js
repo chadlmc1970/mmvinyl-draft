@@ -1,7 +1,7 @@
 (function () {
 if (window.MM && window.MM.daysOff) return;
 window.MM = window.MM || {};
-window.MM.config = window.MM.config || {"schedule":{"timeZone":"America/Chicago","closedDates":["2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-12-25","2026-12-26","2026-12-28","2027-01-01","2027-01-02"],"specialDates":{"2026-12-24":{"open":"09:00","close":"13:00","cutoff":null},"2026-12-29":{"open":"09:00","close":"14:00","cutoff":"11:00"},"2026-12-30":{"open":"09:00","close":"14:00","cutoff":"11:00"},"2026-12-31":{"open":"09:00","close":"14:00","cutoff":"11:00"}},"days":{"0":null,"1":{"open":"08:30","close":"17:00","cutoff":"14:00"},"2":{"open":"08:30","close":"17:00","cutoff":"14:00"},"3":{"open":"08:30","close":"17:00","cutoff":"14:00"},"4":{"open":"08:30","close":"17:00","cutoff":"14:00"},"5":{"open":"08:30","close":"17:00","cutoff":"14:00"},"6":{"open":"09:00","close":"13:00","cutoff":"10:00"}}},"daysOff":{"url":"/wp-json/mm/v1/days-off"}};
+window.MM.config = window.MM.config || {"schedule":{"timeZone":"America/Chicago","closedDates":["2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-12-25","2026-12-26","2026-12-28","2027-01-01","2027-01-02"],"specialDates":{"2026-12-24":{"open":"09:00","close":"13:00","cutoff":null},"2026-12-29":{"open":"09:00","close":"14:00","cutoff":"11:00"},"2026-12-30":{"open":"09:00","close":"14:00","cutoff":"11:00"},"2026-12-31":{"open":"09:00","close":"14:00","cutoff":"11:00"}},"days":{"0":null,"1":{"open":"08:30","close":"17:00","cutoff":"14:00"},"2":{"open":"08:30","close":"17:00","cutoff":"14:00"},"3":{"open":"08:30","close":"17:00","cutoff":"14:00"},"4":{"open":"08:30","close":"17:00","cutoff":"14:00"},"5":{"open":"08:30","close":"17:00","cutoff":"14:00"},"6":{"open":"09:00","close":"13:00","cutoff":null}}},"daysOff":{"url":"/wp-json/mm/v1/days-off"}};
 if (!document.querySelector('link[href*="css/days-off.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/days-off.css?v=9ac51018'; document.head.appendChild(l); }
 var prevCutoff = window.MM.cutoff;
 (function (root, factory) {
@@ -25,7 +25,7 @@ var prevCutoff = window.MM.cutoff;
       '3': { open: '08:30', close: '17:00', cutoff: '14:00' },
       '4': { open: '08:30', close: '17:00', cutoff: '14:00' },
       '5': { open: '08:30', close: '17:00', cutoff: '14:00' },
-      '6': { open: '09:00', close: '13:00', cutoff: '10:00' }
+      '6': { open: '09:00', close: '13:00', cutoff: null }
     }
   };
 

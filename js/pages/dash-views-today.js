@@ -15,6 +15,81 @@
   S.recovered = S.recovered || {};
   OD.ui = OD.ui || { customersSeg: 'resellers', ordersSeg: 'open' };
 
+  /* ---------- Real texting through the store (Twilio). Falls back to the preview when the store is not reachable. ---------- */
+  S.srv = S.srv || {};
+  S.queued = S.queued || {};
+  var API = (OD.textApi = OD.textApi || { base: window.OD_TEXT_BASE || '/wp-json/mm/v1/owner/texts', live: null, info: null, bootP: null });
+  OD.wooId = function (orderId) {
+    var m = /^ord_(\d+)$/.exec(String(orderId));
+    return m ? parseInt(m[1], 10) : null;
+  };
+  API.call = function (path, method, body) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 25000) : null;
+    var opts = { method: method || 'GET', credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } };
+    if (ctl) opts.signal = ctl.signal;
+    if (opts.method !== 'GET') {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.headers['X-MM-Owner'] = '1';
+      opts.body = JSON.stringify(body || {});
+    }
+    return fetch(API.base + path, opts)
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { http: r.status, json: j }; }); })
+      .catch(function () { return { http: 0, json: null }; })
+      .then(function (x) { if (timer) clearTimeout(timer); return x; });
+  };
+  API.applyInfo = function (info) {
+    API.info = info;
+    var M = OD.data && OD.data.messages;
+    if (!M) return;
+    M.log = (info.log || []).map(function (l) {
+      return { id: l.id, order_number: l.order_number, customer_label: l.customer_label, template: l.template, sent_at: l.sent_at, state: l.state, failure_reason: l.failure_reason, triggered_by: l.triggered_by };
+    });
+    var sent = 0, failed = 0;
+    M.log.forEach(function (l) { if (l.state === 'sent') sent++; else if (l.state === 'failed') failed++; });
+    M.texts_30d = { sent: sent, delivered: sent, failed: failed, sample: false };
+    if (M.opt_in) { M.opt_in.opted_out = info.opted_out; M.opt_in.sample = false; }
+    S.log = [];
+    if (OD.data.settings && OD.data.settings.texts) OD.data.settings.texts.send_pickup_ready_automatically = !!(info.settings && info.settings.enabled && info.settings.auto_ready);
+  };
+  API.probe = function () {
+    if (API.live !== null) return Promise.resolve(API.live);
+    if (!API.probing) {
+      API.probing = API.call('', 'GET').then(function (x) {
+        API.live = !!(x.json && x.json.ok === true && x.json.settings);
+        if (API.live) API.applyInfo(x.json);
+        return API.live;
+      });
+    }
+    return API.probing;
+  };
+  API.loadStates = function () {
+    var ids = [];
+    (OD.data.queue.queue || []).forEach(function (q) { var w = OD.wooId(q.order_id); if (w) ids.push(w); });
+    if (!ids.length) return Promise.resolve();
+    return API.call('/orders?ids=' + ids.slice(0, 60).join(','), 'GET').then(function (x) {
+      if (!x.json || x.json.ok !== true) return;
+      Object.keys(x.json.orders || {}).forEach(function (k) { S.srv['ord_' + k] = x.json.orders[k]; });
+      document.dispatchEvent(new CustomEvent('od:changed', { detail: { silent: true } }));
+    });
+  };
+  API.refreshInfo = function () {
+    return API.call('', 'GET').then(function (x) {
+      if (x.json && x.json.ok === true) API.applyInfo(x.json);
+    });
+  };
+  // Safe to call from every view: runs once, then the dashboard knows who opted in and what was already texted.
+  OD.textBoot = function () {
+    if (!API.bootP) {
+      API.bootP = API.probe().then(function (live) {
+        if (!live) return;
+        return API.loadStates().then(function () { document.dispatchEvent(new CustomEvent('od:changed', { detail: { silent: true } })); });
+      });
+    }
+    return API.bootP;
+  };
+  OD.textLive = function () { return API.live === true; };
+
   OD.nowLabel = function () {
     try {
       return OD.now().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
@@ -44,7 +119,17 @@
     var id = o.order_id || o.id;
     var status = S.status[id] || o.status;
     var text = S.texted[id] ? { state: 'sent', sent_at_label: S.texted[id] } : o.pickup_text;
-    if (status !== o.status && status === 'ready' && !S.texted[id]) {
+    var srv = S.srv[id];
+    if (srv && !S.texted[id]) {
+      if (!srv.consent) text = { state: 'not_opted_in' };
+      else if (srv.opted_out) text = { state: 'not_opted_in', opted_out: true };
+      else if (srv.ready_at) text = { state: 'sent', sent_at: srv.ready_at };
+      else if (S.queued[id]) text = { state: 'queued', label: S.queued[id] };
+      else text = { state: 'not_sent' };
+    } else if (!S.texted[id] && S.queued[id]) {
+      text = { state: 'queued', label: S.queued[id] };
+    }
+    if (!srv && status !== o.status && status === 'ready' && !S.texted[id]) {
       var base = OD.orderById(id);
       var cust = base ? OD.custMap()[base.customer_id] : null;
       text = cust && cust.sms_opt_in === false ? { state: 'not_opted_in' } : { state: 'not_sent' };
@@ -57,23 +142,77 @@
   }
   OD.changed = changed;
 
-  OD.sendText = function (orderId, btn, kind, quiet) {
+  function lookup(orderId) {
     var o = OD.orderById(orderId);
-    var label = o ? o.customer_label : 'customer';
-    var num = o ? o.number : orderId;
-    if (btn) {
-      btn.classList.add('is-sending');
-      btn.disabled = true;
-    }
-    var finish = function () {
-      var t = OD.nowLabel();
-      if (!kind || kind === 'ready' || kind === 'reminder') S.texted[orderId] = t;
-      S.log.unshift({ id: 'sess_' + Date.now(), order_number: num, customer_label: label, template: kind || 'ready', sent_at_label: t, state: 'delivered', triggered_by: 'Sent by you from the dashboard (preview)' });
-      if (!quiet) OD.toast('Text sent to ' + label + ' about ' + num + '. This is a preview, nothing was really sent.', { icon: 'send' });
-      changed({ id: orderId });
+    if (o) return { label: o.customer_label, num: o.number };
+    var q = (OD.data.queue.queue || []).filter(function (x) { return x.order_id === orderId; })[0];
+    return { label: q ? q.customer_label : 'customer', num: q ? q.number : orderId };
+  }
+  function btnBusy(btn, on) {
+    if (!btn) return;
+    btn.classList.toggle('is-sending', on);
+    btn.disabled = on;
+  }
+  var KIND_LABEL = { ready: 'ready', reminder: 'reminder', art: 'art' };
+  // Sends one text. Returns a Promise of { ok, state, message, preview }. With a real store behind the dashboard it goes
+  // out through Twilio; on the preview copy (or for sample orders) it only shows what would happen and says so.
+  OD.sendText = function (orderId, btn, kind, quiet, extra) {
+    var info = lookup(orderId);
+    var label = info.label, num = info.num;
+    var wid = OD.wooId(orderId);
+    var k = kind && KIND_LABEL[kind] ? kind : 'ready';
+    btnBusy(btn, true);
+    var preview = function () {
+      return new Promise(function (resolve) {
+        var finish = function () {
+          var t = OD.nowLabel();
+          if (!kind || kind === 'ready' || kind === 'reminder') S.texted[orderId] = t;
+          S.log.unshift({ id: 'sess_' + Date.now(), order_number: num, customer_label: label, template: kind || 'ready', sent_at_label: t, state: 'delivered', triggered_by: 'Sent by you from the dashboard (preview)' });
+          if (!quiet) OD.toast('Text sent to ' + label + ' about ' + num + '. This is a preview, nothing was really sent.', { icon: 'send' });
+          btnBusy(btn, false);
+          changed({ id: orderId });
+          resolve({ ok: true, state: 'sent', preview: true, message: 'Preview only.' });
+        };
+        if (OD.reduce) finish();
+        else setTimeout(finish, 700);
+      });
     };
-    if (OD.reduce) finish();
-    else setTimeout(finish, 700);
+    if (wid == null) return preview();
+    return API.probe().then(function (live) {
+      if (!live) {
+        btnBusy(btn, false);
+        var msg = 'Nothing was sent. This copy of the dashboard is not connected to the store, so texts cannot go out from here.';
+        if (!quiet) OD.toast(msg, { icon: 'warn' });
+        return { ok: false, state: 'unavailable', message: msg };
+      }
+      return API.call('/send', 'POST', { order_id: wid, kind: k, issue: extra && extra.issue, resend: !!(extra && extra.resend) }).then(function (x) {
+        var r = x.json;
+        btnBusy(btn, false);
+        if (!r || typeof r !== 'object') {
+          var why = x.http === 401 || x.http === 403 ? 'You were signed out. Sign in again, then try once more.' : 'The store did not answer, so nothing was sent. Try again in a minute.';
+          if (!quiet) OD.toast(why, { icon: 'warn' });
+          return { ok: false, state: 'error', message: why };
+        }
+        var t = OD.nowLabel();
+        var rec = S.srv[orderId] || (S.srv[orderId] = { consent: true });
+        if (r.state === 'sent') {
+          if (k === 'ready') { S.texted[orderId] = t; rec.ready_at = r.sent_at || new Date().toISOString(); S.status[orderId] = 'ready'; }
+          if (k === 'reminder') rec.reminder_at = r.sent_at || '';
+          delete S.queued[orderId];
+        } else if (r.state === 'queued') {
+          S.queued[orderId] = r.queued_for ? OD.timeOf(r.queued_for) + ' ' + OD.dateDow(r.queued_for) : 'at opening';
+        } else if (r.state === 'already_sent') {
+          rec.ready_at = r.sent_at || rec.ready_at || new Date().toISOString();
+          S.texted[orderId] = r.sent_at ? OD.timeOf(r.sent_at) : t;
+        } else if (r.state === 'not_opted_in') {
+          rec.consent = false;
+        } else if (r.state === 'opted_out') {
+          rec.opted_out = true;
+        }
+        if (!quiet || !r.ok) OD.toast(r.message || (r.ok ? 'Done.' : 'That text did not go out.'), { icon: r.ok ? 'send' : 'alert' });
+        return API.refreshInfo().then(function () { changed({ id: orderId }); return r; });
+      });
+    });
   };
 
   OD.markReady = function (orderId) {
@@ -89,7 +228,8 @@
       if (eff.text && eff.text.state === 'sent') {
         return '<span class="od-sent">' + OD.icon('check') + '<span>Texted ' + esc(eff.text.sent_at_label || OD.timeOf(eff.text.sent_at)) + '</span></span>';
       }
-      if (eff.text && eff.text.state === 'not_opted_in') return '<span class="od-quiet">No text opt-in</span>';
+      if (eff.text && eff.text.state === 'not_opted_in') return '<span class="od-quiet">' + (eff.text.opted_out ? 'Replied STOP' : 'No text opt-in') + '</span>';
+      if (eff.text && eff.text.state === 'queued') return '<span class="od-quiet">Text waits for ' + esc(eff.text.label) + '</span>';
       return '<button class="od-btn od-text-btn" type="button" data-send-text="' + id + '"><span class="od-btn__label">' + OD.icon('send') + 'Text: ready</span><span class="od-btn__spin" aria-hidden="true"></span></button>';
     }
     return '';
@@ -129,6 +269,8 @@
     location.hash = '#/' + route;
   }
 
+  function liveSite() { return !!(OD.textLive() || OD.isLive()); }
+
   function needsCandidates() {
     var D = OD.data;
     var out = [];
@@ -136,15 +278,22 @@
       var e = OD.eff(x);
       if (e.status === 'ready') return;
       if ((x.risk === 'late' || x.risk === 'art') && !S.done['late:' + x.order_id]) {
-        out.push({ key: 'late:' + x.order_id, orderId: x.order_id, title: x.risk === 'art' ? x.number + ' for ' + x.customer_label + ' has an art problem' : x.number + ' for ' + x.customer_label + ' is late', sub: x.risk_reason, label: x.risk === 'art' ? 'Text about art' : 'Text customer', run: function (btn, fin) {
-          OD.sendText(x.order_id, btn, 'art');
-          setTimeout(fin, OD.reduce ? 0 : 750);
+        out.push({ key: 'late:' + x.order_id, orderId: x.order_id, title: x.risk === 'art' ? x.number + ' for ' + x.customer_label + ' has an art problem' : x.number + ' for ' + x.customer_label + ' is late', sub: x.risk_reason, label: x.risk === 'art' ? 'Text about art' : (OD.textLive() ? 'Open order' : 'Text customer'), noDone: x.risk !== 'art' && OD.textLive(), run: function (btn, fin) {
+          if (x.risk !== 'art' && OD.textLive()) { btn.disabled = false; OD.openOrder(x.order_id); return; }
+          var issue = x.art_issue || 'some of the artwork may be low resolution or overlapping';
+          if (OD.textLive() && OD.wooId(x.order_id)) {
+            var ans = window.prompt('What should ' + x.customer_label + ' fix? This goes in the text.', issue);
+            if (ans == null) { fin(false); return; }
+            issue = ans;
+          }
+          OD.sendText(x.order_id, btn, 'art', false, { issue: issue }).then(function (r) { fin(r && r.ok ? undefined : false); });
         } });
       }
     });
     queueItems().forEach(function (x) {
       if (x.risk === 'blocked' && !S.done['pay:' + x.order_id]) {
-        out.push({ key: 'pay:' + x.order_id, orderId: x.order_id, title: x.number + ': ' + x.customer_label + ' payment failed', sub: 'Not charged. A text with a retry link usually fixes it.', label: 'Text to retry', run: function (btn, fin) {
+        out.push({ key: 'pay:' + x.order_id, orderId: x.order_id, title: x.number + ': ' + x.customer_label + ' payment failed', sub: 'Not charged. A text with a retry link usually fixes it.', label: liveSite() ? 'Open order' : 'Text to retry', noDone: liveSite(), run: function (btn, fin) {
+          if (liveSite()) { btn.disabled = false; OD.openOrder(x.order_id); return; }
           btn.classList.add('is-sending');
           setTimeout(function () { OD.toast('Retry link sent to ' + x.customer_label + '. This is a preview, nothing was really sent.', { icon: 'send' }); fin(); }, OD.reduce ? 0 : 700);
         } });
@@ -157,10 +306,32 @@
     if (toText.length) {
       out.push({ key: 'texts', go: ['orders', 'ready'], title: toText.length + ' ready order' + (toText.length > 1 ? 's still need' : ' still needs') + ' a pickup text', sub: 'Customers do not know yet. One tap sends them all.', label: 'Text all ' + toText.length, run: function (btn, fin) {
         btn.classList.add('is-sending');
-        toText.forEach(function (x, i) { setTimeout(function () { OD.sendText(x.order_id, null, undefined, true); }, OD.reduce ? 0 : i * 220); });
-        setTimeout(function () { OD.toast('Pickup texts sent to ' + toText.length + ' customers. This is a preview, nothing was really sent.', { icon: 'send' }); fin(); }, OD.reduce ? 0 : toText.length * 220 + 800);
+        var sent = 0, notSent = [], preview = false, i = 0, list = toText.slice();
+        (function next() {
+          if (i >= list.length) {
+            if (preview) OD.toast('Pickup texts sent to ' + list.length + ' customers. This is a preview, nothing was really sent.', { icon: 'send' });
+            else OD.toast('Texted ' + sent + ' of ' + list.length + ' customers.' + (notSent.length ? ' Not sent: ' + notSent.slice(0, 2).join(' ') + (notSent.length > 2 ? ' (and ' + (notSent.length - 2) + ' more)' : '') : ''), { icon: sent ? 'send' : 'alert' });
+            fin(preview || sent > 0 ? undefined : false);
+            return;
+          }
+          var x = list[i++];
+          OD.sendText(x.order_id, null, undefined, true).then(function (r) {
+            if (r && r.preview) preview = true;
+            if (r && r.ok) sent++; else notSent.push(x.number + ': ' + (r && r.message ? r.message.replace(/\.$/, '') : 'did not send') + '.');
+            setTimeout(next, OD.reduce ? 0 : (preview ? 220 : 250));
+          });
+        })();
       } });
     }
+    // Ready for a day or more and no reminder yet (real store only).
+    queueItems().forEach(function (x) {
+      var srv = S.srv[x.order_id], e = OD.eff(x);
+      if (!srv || !srv.ready_at || srv.reminder_at || e.status !== 'ready' || S.done['remind:' + x.order_id]) return;
+      if (OD.now().getTime() - new Date(srv.ready_at).getTime() < 20 * 36e5) return;
+      out.push({ key: 'remind:' + x.order_id, orderId: x.order_id, title: x.number + ' for ' + x.customer_label + ' is still waiting for pickup', sub: 'Texted ' + OD.dateDow(srv.ready_at) + ' ' + OD.timeOf(srv.ready_at) + '. A friendly reminder usually does it.', label: 'Text a reminder', run: function (btn, fin) {
+        OD.sendText(x.order_id, btn, 'reminder').then(function (r) { fin(r && r.ok ? undefined : false); });
+      } });
+    });
     var quotes = D.messages.quotes.filter(function (q) { return q.state === 'new' && !S.replied[q.id]; }).sort(function (a, b) { return b.hours_waiting - a.hours_waiting; });
     if (quotes.length) {
       var q = quotes[0];
@@ -182,6 +353,7 @@
     D.customers.customers.filter(function (c) { return OD.isAccount(c) && c.cadence_status === 'slipping'; }).sort(function (a, b) { return b.spend_90d_cents - a.spend_90d_cents; }).forEach(function (c) {
       if (!S.done['nudge:' + c.id]) {
         out.push({ key: 'nudge:' + c.id, go: ['customers', 'resellers'], title: c.label + ' has gone quiet', sub: 'No order in ' + c.days_since_last_order + ' days. They usually order every ' + c.typical_gap_days + '.', label: 'Text a nudge', run: function (btn, fin) {
+          if (liveSite()) { OD.toast('Nothing was sent. Texts to customers who have not ordered need their own Twilio approval and the customer\'s okay, so they are not turned on.', { icon: 'warn' }); fin(false); return; }
           btn.classList.add('is-sending');
           setTimeout(function () { OD.toast('Nudge sent to ' + c.label + '. This is a preview, nothing was really sent.', { icon: 'send' }); fin(); }, OD.reduce ? 0 : 700);
         } });
@@ -291,6 +463,7 @@
       title: 'Today',
       html: html,
       mount: function (root) {
+        OD.textBoot();
         var needsEl = root.querySelector('[data-needs]');
         var board = root.querySelector('[data-board]');
         var kbd = false;
@@ -318,8 +491,13 @@
             if (!n) return;
             var li = run.closest('.od-need');
             needsLock = !n.noDone;
-            var fin = function () {
+            var fin = function (keep) {
               needsLock = false;
+              if (keep === false) {
+                run.disabled = false;
+                run.classList.remove('is-sending');
+                return;
+              }
               if (!n.noDone) S.done[n.key] = true;
               li.classList.add('is-leaving');
               setTimeout(function () {

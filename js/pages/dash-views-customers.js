@@ -67,7 +67,7 @@
     var pages = Math.max(1, Math.ceil(all.length / 4));
     if (ST.page >= pages) ST.page = pages - 1;
     return '<ul class="od-list">' + all.slice(ST.page * 4, ST.page * 4 + 4).map(function (l) {
-      return '<li class="od-row od-row--plain"><div class="od-row__main"><p class="od-row__title">' + esc(tplLabel(l.tpl)) + ' <span>to ' + esc(l.who) + ' for ' + esc(l.n) + '</span></p><p class="od-row__sub">' + esc(l.when) + '</p></div><div class="od-row__status">' + (l.state === 'failed' ? OD.tonePill('Failed', 'bad') : OD.tonePill('Delivered', 'ok')) + '</div></li>';
+      return '<li class="od-row od-row--plain"><div class="od-row__main"><p class="od-row__title">' + esc(tplLabel(l.tpl)) + ' <span>to ' + esc(l.who) + ' for ' + esc(l.n) + '</span></p><p class="od-row__sub">' + esc(l.when) + '</p></div><div class="od-row__status">' + (l.state === 'failed' ? OD.tonePill('Failed', 'bad') : l.state === 'queued' ? OD.tonePill('Waiting', 'warn') : l.state === 'sent' ? OD.tonePill('Sent', 'ok') : OD.tonePill('Delivered', 'ok')) + '</div></li>';
     }).join('') + '</ul>' + OD.pager('cust', ST.page, 4, all.length);
   }
 
@@ -128,6 +128,7 @@
       title: 'Customers',
       html: OD.card('', tabs + '<p class="od-note" data-csub>' + subs[seg] + '</p><div data-cbody class="od-swap-in">' + body(seg) + '</div>', {}),
       mount: function (root) {
+        OD.textBoot();
         var host = root.querySelector('[data-cbody]');
         var sub = root.querySelector('[data-csub]');
         function show(s) {
@@ -217,6 +218,10 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-drawer-nudge]');
     if (b) {
+      if (OD.isLive() || OD.textLive()) {
+        OD.toast('Nothing was sent. Texts to customers who have not ordered need their own Twilio approval and the customer\'s okay, so they are not turned on.', { icon: 'warn' });
+        return;
+      }
       S.done['nudge:' + b.getAttribute('data-drawer-nudge')] = true;
       OD.toast('Nudge sent (preview, nothing was really sent).', { icon: 'send' });
       OD.drawer.close();

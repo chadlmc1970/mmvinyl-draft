@@ -34,7 +34,8 @@
     var ful = o.fulfillment.type === 'ship' ? 'Ships with ' + esc(o.fulfillment.carrier) : 'Pickup at the shop';
     var actions = '';
     if (['new', 'art_check', 'printing'].indexOf(e.status) !== -1) actions = '<button class="od-btn" type="button" data-mark-ready="' + o.id + '">Mark ready</button>';
-    var textBlock = e.status === 'ready' ? '<div class="od-drawer__row">' + OD.textButton(o, e) + '</div>' : '';
+    var remind = e.status === 'ready' && e.text && e.text.state === 'sent' && OD.textLive() ? '<button class="od-btn od-btn--ghost" type="button" data-remind-text="' + (o.order_id || o.id) + '"><span class="od-btn__label">' + OD.icon('send') + 'Text a reminder</span><span class="od-btn__spin" aria-hidden="true"></span></button>' : '';
+    var textBlock = e.status === 'ready' ? '<div class="od-drawer__row">' + OD.textButton(o, e) + remind + '</div>' : '';
     return (
       '<div class="od-drawer__top"><h2>' + esc(o.number) + '</h2>' + OD.rowPill({ risk: o.risk }, e) + '</div>' +
       '<p class="od-drawer__who">' + esc(o.customer_label) + ' &middot; ' + (o.channel === 'web' ? 'website order' : 'in-store') + ' &middot; promised ' + esc(OD.relDay(o.promised_at, OD.data.queue.meta.as_of)) + ' ' + esc(OD.timeOf(o.promised_at)) + '</p>' +
@@ -155,6 +156,7 @@
       title: 'Orders',
       html: '<div class="od-grid od-grid--main-side">' + list + printersPanel() + '</div>',
       mount: function (root) {
+        if (OD.textBoot) OD.textBoot();
         var host = root.querySelector('[data-olist]');
         function redraw(swap) {
           host.innerHTML = listHtml();

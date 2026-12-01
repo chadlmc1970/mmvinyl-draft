@@ -142,6 +142,8 @@
       var t = e.target;
       var send = t.closest('[data-send-text]');
       if (send) { e.preventDefault(); OD.sendText(send.getAttribute('data-send-text'), send); return; }
+      var rm = t.closest('[data-remind-text]');
+      if (rm) { e.preventDefault(); OD.sendText(rm.getAttribute('data-remind-text'), rm, 'reminder'); return; }
       var mr = t.closest('[data-mark-ready]');
       if (mr) { e.preventDefault(); OD.markReady(mr.getAttribute('data-mark-ready')); return; }
       var oo = t.closest('[data-open-order]');

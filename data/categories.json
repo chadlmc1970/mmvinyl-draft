@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-12",
+ "generated": "2026-11-16",
  "note": "Counts include products that appear in more than one category. Parent counts are unique products across the parent and its children.",
  "categories": [
   {
@@ -386,8 +386,8 @@
    "slug": "patches",
    "name": "Patches",
    "parent": null,
-   "count": 38,
-   "direct_count": 38,
+   "count": 39,
+   "direct_count": 39,
    "representative_image": {
     "product_id": 66239,
     "product_slug": "sequin-game-day-patch",
@@ -407,6 +407,7 @@
    },
    "needs_photo": false,
    "product_ids": [
+    69338,
     68852,
     68850,
     67661,

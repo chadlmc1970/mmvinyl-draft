@@ -186,7 +186,7 @@
       '3': { open: '08:30', close: '17:00', cutoff: '14:00' },
       '4': { open: '08:30', close: '17:00', cutoff: '14:00' },
       '5': { open: '08:30', close: '17:00', cutoff: '14:00' },
-      '6': { open: '09:00', close: '13:00', cutoff: '10:00' }
+      '6': { open: '09:00', close: '13:00', cutoff: null }
     }
   };
 
@@ -848,10 +848,57 @@
     btn.disabled = false;
   }
 
+  function addVariation(btn, d, productUrl) {
+    var fields = {};
+    try {
+      fields = JSON.parse(d.variationFields || '{}');
+    } catch (e) {}
+    fields['add-to-cart'] = d.parentId;
+    fields.variation_id = d.variationId;
+    fields.quantity = String(qtyOf(d));
+    var cart = MM.config.liveCartUrl || live() + '/cart/';
+    if (MM.config.cartMode !== 'ajax') {
+      go(cart + (cart.indexOf('?') < 0 ? '?' : '&') + new URLSearchParams(fields).toString());
+      return Promise.resolve('link');
+    }
+    if (btn.hasAttribute('data-busy')) return Promise.resolve('busy');
+    btn.setAttribute('data-busy', '');
+    btn.setAttribute('aria-busy', 'true');
+    btn.disabled = true;
+    var body = new FormData();
+    Object.keys(fields).forEach(function (k) {
+      body.append(k, fields[k]);
+    });
+    return fetch(cart, { method: 'POST', body: body, credentials: 'include' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return fetch(live() + '/wp-json/wc/store/v1/cart', { credentials: 'include' });
+      })
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (json) {
+        var inCart = (json && json.items || []).some(function (it) {
+          return String(it.id) === String(d.variationId);
+        });
+        if (!inCart) {
+          go(productUrl);
+          return 'error';
+        }
+        go(cart);
+        return 'added';
+      })
+      .catch(function () {
+        go(productUrl);
+        return 'failed';
+      });
+  }
+
   MM.addToCart = function (btn) {
     var d = btn.dataset;
     var productUrl = MM.shopUrl(d.liveUrl) || live() + '/';
     var id = d.liveId || d.id;
+    if (d.type === 'variable' && d.parentId && d.variationId) return addVariation(btn, d, productUrl);
     if (d.type !== 'simple' || !id || MM.config.cartMode !== 'ajax') {
       go(productUrl);
       return Promise.resolve('link');
@@ -1317,6 +1364,62 @@
 
   MM.ready(function () {
     MM.$$('[data-chart]').forEach(hydrate);
+  });
+})();
+
+;
+/* 80-order-attribution.js */
+// WooCommerce order attribution on the static pages.
+// WordPress pages (product, cart, checkout) load WooCommerce's sourcebuster.js and order-attribution.js, which write
+// the sbjs_ cookies that checkout saves as the order's source. The static pages did not, so a visitor who landed here
+// from Google, Instagram or a utm link reached WordPress with referrer mandmvinyl.com and was saved as "typein".
+// This loads the same two files from the store with the same wc_order_attribution settings WooCommerce prints
+// (copied from a live /product/ page, WooCommerce 11.3.1). WooCommerce's own code runs sbjs.init, so the cookies
+// (session cookies on .mandmvinyl.com) are written on the first page in exactly its format, and WordPress pages
+// keep them. Only on mandmvinyl.com, and skipped where WooCommerce already loads them (the gang sheet product page).
+// allowTracking mirrors the store: no consent plugin, so WooCommerce allows it; if one is added, follow its setting.
+(function () {
+  'use strict';
+  if (!/(^|\.)mandmvinyl\.com$/.test(location.hostname)) return;
+  if (window.wc_order_attribution || window.sbjs || document.getElementById('sourcebuster-js-js')) return;
+
+  var WC = '/wp-content/plugins/woocommerce/assets/js/';
+  var VER = '11.3.1';
+  window.wc_order_attribution = {
+    params: {
+      lifetime: 1.0e-5,
+      session: 30,
+      base64: false,
+      ajaxurl: 'https://mandmvinyl.com/wp-admin/admin-ajax.php',
+      prefix: 'wc_order_attribution_',
+      allowTracking: true
+    },
+    fields: {
+      source_type: 'current.typ',
+      referrer: 'current_add.rf',
+      utm_campaign: 'current.cmp',
+      utm_source: 'current.src',
+      utm_medium: 'current.mdm',
+      utm_content: 'current.cnt',
+      utm_id: 'current.id',
+      utm_term: 'current.trm',
+      utm_source_platform: 'current.plt',
+      utm_creative_format: 'current.fmt',
+      utm_marketing_tactic: 'current.tct',
+      session_entry: 'current_add.ep',
+      session_start_time: 'current_add.fd',
+      session_pages: 'session.pgs',
+      session_count: 'udata.vst',
+      user_agent: 'udata.uag'
+    }
+  };
+
+  [['sourcebuster-js-js', 'sourcebuster/sourcebuster.min.js'], ['wc-order-attribution-js', 'frontend/order-attribution.min.js']].forEach(function (f) {
+    var s = document.createElement('script');
+    s.id = f[0];
+    s.src = WC + f[1] + '?ver=' + VER;
+    s.async = false;
+    document.body.appendChild(s);
   });
 })();
 

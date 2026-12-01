@@ -140,8 +140,36 @@
       });
     }
 
+    function attrParam(name) {
+      return 'attribute_' + String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function setVariation(v) {
+      var fields = {};
+      try {
+        new URL(v.u || data.liveUrl, location.href).searchParams.forEach(function (val, key) {
+          if (key.indexOf('attribute_') === 0) fields[key] = val;
+        });
+      } catch (e) {}
+      attrs.forEach(function (a) {
+        if (v.a[a.name] == null && sel[a.name]) fields[attrParam(a.name)] = sel[a.name];
+      });
+      addBtn.dataset.liveId = String(v.id);
+      addBtn.dataset.liveUrl = MM.shopUrl(v.u || data.liveUrl);
+      addBtn.dataset.parentId = String(data.id);
+      addBtn.dataset.variationId = String(v.id);
+      addBtn.dataset.variationFields = JSON.stringify(fields);
+    }
+
+    function clearVariation() {
+      delete addBtn.dataset.parentId;
+      delete addBtn.dataset.variationId;
+      delete addBtn.dataset.variationFields;
+    }
+
     function update() {
       read();
+      clearVariation();
       markOptions();
       var m = matching(sel);
       var complete = attrs.every(function (a) {
@@ -166,8 +194,7 @@
       if (chosen) {
         priceEl.textContent = fmt(chosen.p);
         stockEl.innerHTML = chosen.s ? '<span class="status status--ok">In stock</span>' : '<span class="status status--late">Out of stock</span>';
-        addBtn.dataset.liveId = String(chosen.id);
-        addBtn.dataset.liveUrl = MM.shopUrl(chosen.u || data.liveUrl);
+        setVariation(chosen);
         setAdd(chosen.s ? 'Add to cart' : 'Out of stock', !chosen.s);
         setMsg(chosen.s ? '' : 'This option is out of stock. Call us to order.');
       } else if (complete) {
@@ -226,9 +253,7 @@
       }
     });
     if (variants.length === 1 && !attrs.length) {
-      var v = variants[0];
-      addBtn.dataset.liveId = String(v.id);
-      addBtn.dataset.liveUrl = MM.shopUrl(v.u || data.liveUrl);
+      setVariation(variants[0]);
     }
     update();
   }
