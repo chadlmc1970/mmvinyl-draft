@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Homepage Editing Options | M&amp;M Vinyl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#060606;--mute:#5c5c5c;--line:#e4e9e6;--bg:#f5f7f6;--card:#fff;--mint:#92d1a9;--mint-deep:#1f6b45;--mint-tint:#effff5;--mint-line:#cfe9da;--peach:#ffbc7d;--peach-tint:#fff3e6;--amber:#6b3f00;--red:#cf2e2e;--r:14px;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.mock{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding:.7rem 1.25rem;background:var(--ink);color:#fff}
+.mock p{margin:0;font-size:.875rem;color:#cfcfcf}
+.mock p b{color:var(--mint);font-weight:600}
+.seg{display:flex;gap:.25rem;padding:.25rem;border-radius:999px;background:#1d1d1d}
+.seg button{border:0;border-radius:999px;padding:.5rem 1rem;background:transparent;color:#cfcfcf;font-weight:600;font-size:.875rem}
+.seg button[aria-selected="true"]{background:var(--mint);color:var(--ink)}
+.od-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1.5rem;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand img{width:32px;height:32px;border-radius:50%}
+.brand b{font-size:1rem}
+.brand span{color:var(--mute);font-size:.875rem;padding-left:.6rem;border-left:1px solid var(--line)}
+.od-top a{color:var(--mute);font-size:.875rem;text-decoration:none}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 110px)}
+.side{padding:1.5rem .75rem;border-right:1px solid var(--line);background:#fff}
+.nav{display:grid;gap:.15rem}
+.nav a{display:flex;align-items:center;gap:.7rem;min-height:2.5rem;padding:.35rem .8rem;border-radius:.8rem;color:var(--mute);font-weight:500;text-decoration:none}
+.nav a svg{width:1.2rem;height:1.2rem;flex:none}
+.nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.nav a[aria-current="page"] svg{color:var(--mint)}
+.nav em{margin-left:auto;padding:0 .45rem;border-radius:999px;background:var(--mint);color:var(--ink);font-size:.72rem;font-style:normal;font-weight:700}
+.main{padding:0 1.75rem 3rem;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding:1.75rem 0 1.25rem}
+.head h1{margin:0;font-size:clamp(1.9rem,1.5rem + 1.2vw,2.5rem);line-height:1.05;letter-spacing:-.03em}
+.head p{margin:.4rem 0 0;color:var(--mute)}
+.pub{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:999px;background:var(--mint-tint);border:1px solid var(--mint-line);color:var(--mint-deep);font-size:.8rem;font-weight:600}
+.pill i{width:.5rem;height:.5rem;border-radius:50%;background:var(--mint-deep)}
+.pill.dirty{background:var(--peach-tint);border-color:#ffd9b3;color:var(--amber)}
+.pill.dirty i{background:var(--peach)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.5rem;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:.9rem}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:2rem;padding:.3rem .8rem;font-size:.8rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.work{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.col{display:grid;gap:1rem;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem}
+.card h3{margin:0 0 .2rem;font-size:1rem}
+.card .sub{margin:0;color:var(--mute);font-size:.85rem}
+.lock{display:flex;gap:.75rem;background:#fafbfa}
+.lock svg{flex:none;width:1.25rem;height:1.25rem;color:var(--mint-deep);margin-top:.1rem}
+.lock p{margin:0;font-size:.85rem;color:var(--mute)}
+.lock b{color:var(--ink)}
+details.grp{padding:0;overflow:hidden}
+details.grp>summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem 1.2rem;cursor:pointer;list-style:none;font-weight:600}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary small{color:var(--mute);font-weight:500;font-size:.8rem}
+details.grp>summary .chev{transition:transform .2s;color:var(--mute)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+.grp-body{display:grid;gap:1rem;padding:0 1.2rem 1.2rem}
+.fld{display:grid;gap:.3rem}
+.fld label{display:flex;justify-content:space-between;gap:.5rem;font-size:.82rem;font-weight:600}
+.cnt{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.cnt.warn{color:var(--amber)}
+.cnt.over{color:var(--red);font-weight:700}
+.fld input,.fld textarea,.fld select{width:100%;padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.fld textarea{resize:vertical;min-height:4.4rem}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--mint-deep);box-shadow:0 0 0 3px var(--mint-tint)}
+.fld.bad input,.fld.bad textarea{border-color:var(--red);box-shadow:0 0 0 3px #fde8e8}
+.hint{margin:0;color:var(--mute);font-size:.78rem}
+.err{margin:0;color:var(--red);font-size:.78rem;font-weight:600}
+.subhead{margin:.25rem 0 -.25rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:0;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:.35rem;bottom:.35rem;padding:.1rem .45rem;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font-size:.68rem;font-weight:600}
+.ph:hover::after,.ph:focus-visible::after{content:"Replace";position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,6,6,.55);color:#fff;font-weight:700;font-size:.85rem}
+.ph.changed{outline:3px solid var(--mint);outline-offset:-3px}
+.hist{display:grid;gap:.5rem;margin:.75rem 0 0;padding:0;list-style:none}
+.hist li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;font-size:.85rem}
+.hist li small{display:block;color:var(--mute)}
+.hist li.cur{background:var(--mint-tint);border-color:var(--mint-line)}
+.pv{position:sticky;top:4.25rem;display:grid;gap:.6rem;min-width:0}
+.pv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.pv-bar p{margin:0;font-size:.85rem;color:var(--mute)}
+.pv-bar p b{color:var(--ink)}
+.tog{display:flex;gap:.2rem;padding:.2rem;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.tog button{border:0;border-radius:999px;padding:.35rem .85rem;background:transparent;font-size:.8rem;font-weight:600;color:var(--mute)}
+.tog button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.frame{position:relative;height:calc(100vh - 13rem);min-height:520px;border-radius:var(--r);border:1px solid var(--line);background:#fff;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.frame.phone{background:#e9edeb}
+.frame.phone iframe{border-radius:28px;box-shadow:0 0 0 10px #111,0 18px 40px rgba(0,0,0,.25)}
+.frame-url{position:absolute;top:.6rem;left:50%;transform:translateX(-50%);z-index:2;padding:.2rem .8rem;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line);font-size:.72rem;color:var(--mute);pointer-events:none}
+.frame.phone .frame-url{display:none}
+.timeline{position:relative;margin-top:.9rem}
+.tl-months{display:grid;grid-template-columns:repeat(12,1fr);font-size:.7rem;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tl-months span{padding:0 0 .35rem .3rem;border-left:1px solid var(--line)}
+.tl-bar{position:relative;height:2.6rem;border-radius:10px;background:repeating-linear-gradient(90deg,#f0f3f1 0 8.333%,#f7f9f8 8.333% 16.666%);overflow:hidden}
+.tl-seg{position:absolute;top:.3rem;bottom:.3rem;border-radius:7px;border:0;padding:0 .5rem;color:#fff;font-size:.72rem;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-seg.sel{box-shadow:0 0 0 3px var(--ink) inset}
+.tl-today{position:absolute;top:-.2rem;bottom:-.2rem;width:2px;background:var(--red);z-index:2}
+.tl-today b{position:absolute;bottom:-1.25rem;left:50%;transform:translateX(-50%);font-size:.68rem;color:var(--red);white-space:nowrap}
+.seasons{display:grid;gap:.5rem}
+.season{display:flex;align-items:center;gap:.75rem;width:100%;padding:.65rem .75rem;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.season[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.season i{flex:none;width:.8rem;height:.8rem;border-radius:50%}
+.season div{flex:1;min-width:0}
+.season b{display:block;font-size:.9rem}
+.season small{color:var(--mute);font-size:.78rem}
+.tag{flex:none;padding:.15rem .55rem;border-radius:999px;font-size:.7rem;font-weight:700;background:#f0f3f1;color:var(--mute)}
+.tag.live{background:var(--mint);color:var(--ink)}
+.tag.next{background:var(--peach-tint);color:var(--amber)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.pick{display:flex;gap:.6rem;align-items:center}
+.pick img{width:3rem;height:3rem;border-radius:8px;object-fit:cover;border:1px solid var(--line);flex:none}
+.switch{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.88rem}
+.switch input{width:2.6rem;height:1.5rem;appearance:none;border-radius:999px;background:#d5dbd8;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;transition:left .2s}
+.switch input:checked{background:var(--mint-deep)}
+.switch input:checked::after{left:1.3rem}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(6,6,6,.55)}
+.modal-box{width:min(880px,100%);max-height:calc(100vh - 2rem);overflow:auto;background:#fff;border-radius:18px;padding:1.25rem 1.4rem 1.4rem}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.modal-head h2{margin:0;font-size:1.25rem}
+.modal-head p{margin:.25rem 0 0;color:var(--mute);font-size:.85rem}
+.x{border:0;background:#f0f3f1;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;line-height:1}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}
+.lib button{position:relative;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#eee}
+.lib img{width:100%;height:100%;object-fit:cover;display:block}
+.lib button:disabled{cursor:not-allowed}
+.lib button:disabled img{filter:grayscale(1) blur(1px);opacity:.55}
+.lib .bad{position:absolute;inset:auto .3rem .3rem .3rem;padding:.2rem .35rem;border-radius:6px;background:var(--red);color:#fff;font-size:.66rem;font-weight:700;line-height:1.2}
+.upl{display:flex;align-items:center;justify-content:center;gap:.5rem;aspect-ratio:1;border:2px dashed var(--mint-line)!important;background:var(--mint-tint)!important;color:var(--mint-deep);font-weight:700;font-size:.8rem;text-align:center;padding:.5rem!important}
+.focus{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.focus-img{position:relative;border-radius:12px;overflow:hidden;cursor:crosshair;background:#111}
+.focus-img img{display:block;width:100%;height:auto}
+.focus-dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink),0 0 0 9999px rgba(0,0,0,.18);pointer-events:none}
+.crop{border-radius:10px;overflow:hidden;border:1px solid var(--line);background-size:cover}
+.focus-side{display:grid;gap:.75rem}
+.focus-side p{margin:0;font-size:.85rem;color:var(--mute)}
+.ok{display:flex;gap:.5rem;align-items:center;padding:.5rem .7rem;border-radius:10px;background:var(--mint-tint);color:var(--mint-deep);font-size:.8rem;font-weight:600}
+.toasts{position:fixed;right:1.25rem;bottom:1.25rem;z-index:60;display:grid;gap:.5rem}
+.toast{max-width:360px;padding:.8rem 1rem;border-radius:12px;background:var(--ink);color:#fff;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:in .25s ease}
+.toast b{color:var(--mint)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:1100px){.work{grid-template-columns:1fr}.pv{position:static}.frame{height:70vh}}
+@media (max-width:760px){.shell{grid-template-columns:1fr}.side{display:none}.main{padding:0 1rem 2rem}.mock{padding:.6rem 1rem}.od-top{padding:.6rem 1rem}.focus{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="mock">
+  <p><b>Art of the possible.</b> Two ways you could update your homepage yourself. Mockup only: nothing here changes the live site.</p>
+  <div class="seg" role="tablist" aria-label="Option">
+    <button role="tab" data-opt="1" aria-selected="true">Option 1 · Edit words and photos</button>
+    <button role="tab" data-opt="2" aria-selected="false">Option 2 · Seasonal spot</button>
+  </div>
+</div>
+<header class="od-top">
+  <div class="brand"><img src="https://mandmvinyl.com/assets/img/brand/badge-official.jpg" alt=""><b>M&amp;M Vinyl</b><span>Owner Dashboard</span></div>
+  <a href="#" onclick="return false">Back to the website</a>
+</header>
+<div class="shell">
+  <aside class="side">
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main class="main">
+
+    <section id="opt1">
+      <header class="head">
+        <div>
+          <h1>Homepage</h1>
+          <p>Change the words and photos on your homepage. The look of the site stays the same.</p>
+        </div>
+        <div class="pub">
+          <span class="pill" id="p1-state"><i></i><span>Everything is live</span></span>
+          <button class="btn ghost" id="p1-undo" disabled>Undo changes</button>
+          <button class="btn mint" id="p1-publish" disabled>Publish</button>
+        </div>
+      </header>
+      <div class="work">
+        <div class="col" id="p1-editor">
+          <div class="card lock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <p><b>Locked so the brand stays consistent:</b> logo, colors, fonts, layout and button styles. Address and hours come from Settings, so they're always right.</p>
+          </div>
+          <div id="p1-groups" class="col"></div>
+          <div class="card">
+            <h3>Published versions</h3>
+            <p class="sub">Every publish is saved. Bring any version back with one tap.</p>
+            <ul class="hist" id="p1-hist"></ul>
+          </div>
+        </div>
+        <div class="pv" id="pv-home"></div>
+      </div>
+    </section>
+
+    <section id="opt2" hidden>
+      <header class="head">
+        <div>
+          <h1>Seasonal spot</h1>
+          <p>One spot on the homepage that's made to change with the seasons. Everything else stays put.</p>
+        </div>
+        <div class="pub">
+          <label class="switch"><input type="checkbox" id="s-show" checked> Show on homepage</label>
+          <button class="btn mint" id="p2-publish">Save schedule</button>
+        </div>
+      </header>
+      <div class="card">
+        <h3>Your year</h3>
+        <p class="sub">Each season goes live and comes down on its own dates. Tap a season to edit it.</p>
+        <div class="timeline">
+          <div class="tl-months" id="tl-months"></div>
+          <div class="tl-bar" id="tl-bar"></div>
+        </div>
+        <div style="height:1.1rem"></div>
+      </div>
+      <div style="height:1rem"></div>
+      <div class="work">
+        <div class="col">
+          <div class="card">
+            <h3>Seasons</h3>
+            <p class="sub" style="margin-bottom:.75rem">Five ready-made seasons. Add your own anytime.</p>
+            <div class="seasons" id="s-list"></div>
+            <div style="height:.6rem"></div>
+            <button class="btn ghost sm" id="s-add">+ Add a season</button>
+          </div>
+          <div class="card" id="s-edit"></div>
+        </div>
+        <div class="pv" id="pv-season"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="pv" id="pv" style="display:contents">
+  <div class="pv-bar">
+    <p id="pv-label"><b>Live preview</b> of mandmvinyl.com</p>
+    <div class="tog" role="group" aria-label="Preview size">
+      <button aria-pressed="true" data-size="desk">Computer</button>
+      <button aria-pressed="false" data-size="phone">Phone</button>
+    </div>
+  </div>
+  <div class="frame" id="frame">
+    <iframe id="site" title="Homepage preview" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;base href=&quot;https://mandmvinyl.com/&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+
+&lt;title&gt;M&amp;amp;M Vinyl | Same-Day DTF Printing in Baton Rouge&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Same-day DTF printing in Baton Rouge. Build a gang sheet, order by 2 PM Mon to Fri, and pick it up here. HTV, blanks, patches and supplies too.&quot;&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;index, follow&quot;&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;https://mandmvinyl.com/&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#92D1A9&quot;&gt;
+&lt;meta name=&quot;mm-root&quot; content=&quot;/&quot;&gt;
+&lt;meta property=&quot;og:type&quot; content=&quot;website&quot;&gt;
+&lt;meta property=&quot;og:site_name&quot; content=&quot;M&amp;amp;M Vinyl&quot;&gt;
+&lt;meta property=&quot;og:title&quot; content=&quot;M&amp;amp;M Vinyl | Same-Day DTF Printing in Baton Rouge&quot;&gt;
+&lt;meta property=&quot;og:description&quot; content=&quot;Same-day DTF printing in Baton Rouge. Build a gang sheet, order by 2 PM Mon to Fri, and pick it up here. HTV, blanks, patches and supplies too.&quot;&gt;
+&lt;meta property=&quot;og:url&quot; content=&quot;https://mandmvinyl.com/&quot;&gt;
+&lt;meta property=&quot;og:image&quot; content=&quot;https://mandmvinyl.com/assets/img/brand/og-default.png&quot;&gt;
+&lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&gt;
+&lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&gt;
+&lt;meta property=&quot;og:image:alt&quot; content=&quot;M&amp;amp;M Vinyl badge on black with mint lettering&quot;&gt;
+&lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt;
+&lt;meta name=&quot;twitter:title&quot; content=&quot;M&amp;amp;M Vinyl | Same-Day DTF Printing in Baton Rouge&quot;&gt;
+&lt;meta name=&quot;twitter:description&quot; content=&quot;Same-day DTF printing in Baton Rouge. Build a gang sheet, order by 2 PM Mon to Fri, and pick it up here. HTV, blanks, patches and supplies too.&quot;&gt;
+&lt;meta name=&quot;twitter:image&quot; content=&quot;https://mandmvinyl.com/assets/img/brand/og-default.png&quot;&gt;
+&lt;meta name=&quot;twitter:image:alt&quot; content=&quot;M&amp;amp;M Vinyl badge on black with mint lettering&quot;&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;/assets/img/brand/favicon-32.png&quot; type=&quot;image/png&quot; sizes=&quot;32x32&quot;&gt;
+&lt;link rel=&quot;apple-touch-icon&quot; href=&quot;/assets/img/brand/apple-touch-icon.png&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;amp;display=swap&quot; media=&quot;print&quot; onload=&quot;this.media=&#x27;all&#x27;&quot;&gt;
+
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/site.css?v=3af2cac3&quot;&gt;
+
+&lt;script id=&quot;mm-config&quot; type=&quot;application/json&quot;&gt;{&quot;name&quot;:&quot;M&amp;M Vinyl&quot;,&quot;liveUrl&quot;:&quot;https://mandmvinyl.com&quot;,&quot;buildUrl&quot;:&quot;https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/&quot;,&quot;liveCartUrl&quot;:&quot;https://mandmvinyl.com/cart/&quot;,&quot;cartMode&quot;:&quot;ajax&quot;,&quot;email&quot;:&quot;sales@mandmvinyl.com&quot;,&quot;schedule&quot;:{&quot;timeZone&quot;:&quot;America/Chicago&quot;,&quot;closedDates&quot;:[&quot;2026-11-26&quot;,&quot;2026-11-27&quot;,&quot;2026-11-28&quot;,&quot;2026-11-29&quot;,&quot;2026-12-25&quot;,&quot;2026-12-26&quot;,&quot;2026-12-28&quot;,&quot;2027-01-01&quot;,&quot;2027-01-02&quot;],&quot;specialDates&quot;:{&quot;2026-12-24&quot;:{&quot;open&quot;:&quot;09:00&quot;,&quot;close&quot;:&quot;13:00&quot;,&quot;cutoff&quot;:null},&quot;2026-12-29&quot;:{&quot;open&quot;:&quot;09:00&quot;,&quot;close&quot;:&quot;14:00&quot;,&quot;cutoff&quot;:&quot;11:00&quot;},&quot;2026-12-30&quot;:{&quot;open&quot;:&quot;09:00&quot;,&quot;close&quot;:&quot;14:00&quot;,&quot;cutoff&quot;:&quot;11:00&quot;},&quot;2026-12-31&quot;:{&quot;open&quot;:&quot;09:00&quot;,&quot;close&quot;:&quot;14:00&quot;,&quot;cutoff&quot;:&quot;11:00&quot;}},&quot;days&quot;:{&quot;0&quot;:null,&quot;1&quot;:{&quot;open&quot;:&quot;08:30&quot;,&quot;close&quot;:&quot;17:00&quot;,&quot;cutoff&quot;:&quot;14:00&quot;},&quot;2&quot;:{&quot;open&quot;:&quot;08:30&quot;,&quot;close&quot;:&quot;17:00&quot;,&quot;cutoff&quot;:&quot;14:00&quot;},&quot;3&quot;:{&quot;open&quot;:&quot;08:30&quot;,&quot;close&quot;:&quot;17:00&quot;,&quot;cutoff&quot;:&quot;14:00&quot;},&quot;4&quot;:{&quot;open&quot;:&quot;08:30&quot;,&quot;close&quot;:&quot;17:00&quot;,&quot;cutoff&quot;:&quot;14:00&quot;},&quot;5&quot;:{&quot;open&quot;:&quot;08:30&quot;,&quot;close&quot;:&quot;17:00&quot;,&quot;cutoff&quot;:&quot;14:00&quot;},&quot;6&quot;:{&quot;open&quot;:&quot;09:00&quot;,&quot;close&quot;:&quot;13:00&quot;,&quot;cutoff&quot;:null}}},&quot;daysOff&quot;:{&quot;url&quot;:&quot;/wp-json/mm/v1/days-off&quot;}}&lt;/script&gt;
+&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;LocalBusiness&quot;,
+  &quot;name&quot;: &quot;M&amp;M Vinyl&quot;,
+  &quot;image&quot;: &quot;https://mandmvinyl.com/assets/img/brand/og-default.png&quot;,
+  &quot;logo&quot;: &quot;https://mandmvinyl.com/assets/img/brand/badge-512.png&quot;,
+  &quot;telephone&quot;: &quot;+12254789319&quot;,
+  &quot;email&quot;: &quot;sales@mandmvinyl.com&quot;,
+  &quot;address&quot;: {
+    &quot;@type&quot;: &quot;PostalAddress&quot;,
+    &quot;streetAddress&quot;: &quot;12232 Industriplex Blvd, Suite 19, Bldg D&quot;,
+    &quot;addressLocality&quot;: &quot;Baton Rouge&quot;,
+    &quot;addressRegion&quot;: &quot;LA&quot;,
+    &quot;postalCode&quot;: &quot;70809&quot;,
+    &quot;addressCountry&quot;: &quot;US&quot;
+  },
+  &quot;openingHoursSpecification&quot;: [
+    { &quot;@type&quot;: &quot;OpeningHoursSpecification&quot;, &quot;dayOfWeek&quot;: [&quot;Monday&quot;, &quot;Tuesday&quot;, &quot;Wednesday&quot;, &quot;Thursday&quot;, &quot;Friday&quot;], &quot;opens&quot;: &quot;08:30&quot;, &quot;closes&quot;: &quot;17:00&quot; },
+    { &quot;@type&quot;: &quot;OpeningHoursSpecification&quot;, &quot;dayOfWeek&quot;: &quot;Saturday&quot;, &quot;opens&quot;: &quot;09:00&quot;, &quot;closes&quot;: &quot;13:00&quot; }
+  ],
+  &quot;sameAs&quot;: [&quot;https://www.facebook.com/mandmvinyl&quot;, &quot;https://www.instagram.com/m_and_m_vinyl&quot;]
+}
+&lt;/script&gt;
+
+
+
+&lt;/head&gt;
+&lt;body class=&quot;page-home&quot; data-nav=&quot;home&quot;&gt;
+
+&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;0&quot; height=&quot;0&quot; style=&quot;position:absolute&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+  &lt;defs&gt;
+    &lt;symbol id=&quot;i-cart&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M2.5 3.5h2.7l2.1 11.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2l1.6-7.1H6.2&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle cx=&quot;9.5&quot; cy=&quot;20&quot; r=&quot;1.4&quot; fill=&quot;currentColor&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;20&quot; r=&quot;1.4&quot; fill=&quot;currentColor&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-menu&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4 7h16M4 12h16M4 17h16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-close&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M6 6l12 12M18 6 6 18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-facebook&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-instagram&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;4&quot; y=&quot;4&quot; width=&quot;16&quot; height=&quot;16&quot; rx=&quot;4.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3.6&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;7&quot; r=&quot;1.1&quot; fill=&quot;currentColor&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-phone&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M6.6 3.5h3l1.3 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.3v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-pin&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 21s6.5-5.7 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.3 6.5 11 6.5 11z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;10&quot; r=&quot;2.3&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-clock&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;/&gt;&lt;path d=&quot;M12 7.5V12l3 2&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-mail&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;3.5&quot; y=&quot;5.5&quot; width=&quot;17&quot; height=&quot;13&quot; rx=&quot;2.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;/&gt;&lt;path d=&quot;m4.5 7.5 7.5 6 7.5-6&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-arrow&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M5 12h14m-5-5 5 5-5 5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-check&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m5 12.5 4.5 4.5L19 7.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-search&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;6.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/&gt;&lt;path d=&quot;m16 16 4 4&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-thumb-up&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M8 20V10l4-7c1.4 0 2.3 1 2 2.6L13.4 9H19a1.8 1.8 0 0 1 1.8 2.1l-1.2 7A2 2 0 0 1 17.6 20zM4 10h4v10H4z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-thumb-down&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M16 4v10l-4 7c-1.4 0-2.3-1-2-2.6l.6-3.4H5a1.8 1.8 0 0 1-1.8-2.1l1.2-7A2 2 0 0 1 6.4 4zm4 10h-4V4h4z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-pencil&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m4 20 1-4L16.5 4.5a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8 19z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-home&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-orders&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;3.5&quot; width=&quot;14&quot; height=&quot;17&quot; rx=&quot;2&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;path d=&quot;M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-users&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;9&quot; cy=&quot;8.5&quot; r=&quot;3.3&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;path d=&quot;M3 20c.5-3.4 3-5.2 6-5.2s5.5 1.8 6 5.2M16 5.6a3.3 3.3 0 0 1 0 6.1M18 15.2c1.6.7 2.7 2.2 3 4.8&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-sheet&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;3.5&quot; y=&quot;3.5&quot; width=&quot;17&quot; height=&quot;17&quot; rx=&quot;2&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;rect x=&quot;7&quot; y=&quot;7&quot; width=&quot;4&quot; height=&quot;4&quot; rx=&quot;1&quot; fill=&quot;currentColor&quot;/&gt;&lt;rect x=&quot;13&quot; y=&quot;7&quot; width=&quot;4&quot; height=&quot;7&quot; rx=&quot;1&quot; fill=&quot;currentColor&quot;/&gt;&lt;rect x=&quot;7&quot; y=&quot;13&quot; width=&quot;4&quot; height=&quot;4&quot; rx=&quot;1&quot; fill=&quot;currentColor&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-money&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;path d=&quot;M14.5 9.2c-.4-.9-1.3-1.4-2.5-1.4-1.5 0-2.5.8-2.5 1.9 0 2.7 5.2 1.3 5.2 4 0 1.1-1.1 1.9-2.7 1.9-1.3 0-2.3-.6-2.7-1.6M12 6.2v1.6m0 8.4v1.6&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-truck&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 6.5h11v10H3zM14 10h4l3 3v3.5h-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle cx=&quot;7.5&quot; cy=&quot;17.5&quot; r=&quot;1.8&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;17.5&quot; r=&quot;1.8&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-chat&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4 5.5h16a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-9l-5 4v-4H4a.5.5 0 0 1-.5-.5V6a.5.5 0 0 1 .5-.5z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-star&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m12 3.8 2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-box&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9zM3.5 7.5 12 12l8.5-4.5M12 12v9&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-report&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M5 20V10m5 10V4m5 16v-7m5 7H3&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-plug&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M9 3v5m6-5v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-bell&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M6 17.5V11a6 6 0 0 1 12 0v6.5l1.5 1.5h-15zM10 21h4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+    &lt;symbol id=&quot;i-printer&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M7 9V3.5h10V9M7 17H4.5V9h15v8H17M7 14h10v6.5H7z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/symbol&gt;
+  &lt;/defs&gt;
+&lt;/svg&gt;
+
+&lt;a class=&quot;skip-link&quot; href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
+&lt;div class=&quot;announce&quot; role=&quot;region&quot; aria-label=&quot;Same-day printing cutoff&quot;&gt;
+  &lt;p class=&quot;dayoff&quot; data-days-off hidden&gt;&lt;/p&gt;
+  &lt;div class=&quot;announce__inner&quot;&gt;
+    
+    &lt;p class=&quot;announce__deadline&quot;&gt;Same-day DTF: order by 2 PM Mon-Fri&lt;/p&gt;
+    &lt;p class=&quot;announce__live&quot; data-cutoff data-state=&quot;open&quot; hidden&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;header class=&quot;site-header&quot; id=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;site-header__top&quot;&gt;
+    &lt;a class=&quot;brand&quot; href=&quot;/&quot; aria-label=&quot;M&amp;amp;M Vinyl, home&quot;&gt;
+      &lt;img class=&quot;brand__badge&quot; src=&quot;/assets/img/brand/badge-official.jpg&quot; width=&quot;60&quot; height=&quot;60&quot; alt=&quot;&quot;&gt;
+      &lt;span class=&quot;brand__text&quot;&gt;
+        &lt;span class=&quot;brand__name&quot;&gt;M&amp;amp;M Vinyl&lt;/span&gt;
+        &lt;span class=&quot;brand__tag&quot;&gt;Same-day DTF printing, Baton Rouge&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/a&gt;
+    &lt;div class=&quot;site-header__actions&quot;&gt;
+      &lt;div class=&quot;site-header__social&quot;&gt;
+        &lt;a class=&quot;icon-btn&quot; href=&quot;https://www.facebook.com/mandmvinyl&quot; rel=&quot;noopener&quot; target=&quot;_blank&quot; aria-label=&quot;M&amp;amp;M Vinyl on Facebook&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-facebook&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+        &lt;a class=&quot;icon-btn&quot; href=&quot;https://www.instagram.com/m_and_m_vinyl&quot; rel=&quot;noopener&quot; target=&quot;_blank&quot; aria-label=&quot;M&amp;amp;M Vinyl on Instagram&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-instagram&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;a class=&quot;btn btn--dark btn--sm site-header__cta&quot; href=&quot;https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/&quot; data-live-link&gt;Build a Gang Sheet&lt;/a&gt;
+      &lt;a class=&quot;cart-btn&quot; href=&quot;https://mandmvinyl.com/cart/&quot; aria-label=&quot;Cart&quot;&gt;
+        &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-cart&quot;/&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+      &lt;button class=&quot;menu-toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;mobile-menu&quot; aria-label=&quot;Menu&quot; data-menu-toggle&gt;
+        &lt;svg class=&quot;icon-open&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-menu&quot;/&gt;&lt;/svg&gt;
+        &lt;svg class=&quot;icon-close&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-close&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;nav class=&quot;tabbar&quot; aria-label=&quot;Main&quot;&gt;
+    &lt;ul class=&quot;tabbar__list&quot;&gt;
+      &lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link is-active&quot; href=&quot;/&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/shop/&quot;&gt;Shop&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/dtf-gang-sheets/&quot;&gt;DTF Gang Sheets&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/resellers/&quot;&gt;Resellers&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/teams-and-businesses/&quot;&gt;Teams and Businesses&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/creators-and-diy/&quot;&gt;Creators and DIY&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/learn/&quot;&gt;Learn&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/about/&quot;&gt;About&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/visit/&quot;&gt;Visit&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tabbar__item&quot;&gt;&lt;a class=&quot;tabbar__link&quot; href=&quot;/contact/&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;mobile-menu&quot; id=&quot;mobile-menu&quot; data-menu hidden&gt;
+    &lt;nav aria-label=&quot;Main (mobile)&quot;&gt;
+      &lt;ul class=&quot;mobile-menu__list&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;mobile-menu__link is-active&quot; href=&quot;/&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/shop/&quot;&gt;Shop&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/dtf-gang-sheets/&quot;&gt;DTF Gang Sheets&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/resellers/&quot;&gt;Resellers&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/teams-and-businesses/&quot;&gt;Teams and Businesses&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/creators-and-diy/&quot;&gt;Creators and DIY&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/learn/&quot;&gt;Learn&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/about/&quot;&gt;About&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/visit/&quot;&gt;Visit&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a class=&quot;mobile-menu__link&quot; href=&quot;/contact/&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;div class=&quot;mobile-menu__foot&quot;&gt;
+      &lt;a class=&quot;btn btn--dark btn--block btn--lg&quot; href=&quot;https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/&quot; data-live-link&gt;Build a Gang Sheet&lt;/a&gt;
+      &lt;p class=&quot;mobile-menu__meta&quot;&gt;Same-day DTF: order by 2 PM Mon-Fri&lt;br&gt;&lt;a href=&quot;tel:+12254789319&quot;&gt;(225) 478-9319&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main id=&quot;main&quot; tabindex=&quot;-1&quot;&gt;
+&lt;section class=&quot;home-hero theme-black&quot; aria-labelledby=&quot;home-title&quot;&gt;
+  &lt;div class=&quot;home-hero__inner container container--wide&quot;&gt;
+    &lt;div class=&quot;home-hero__copy&quot;&gt;
+      &lt;p class=&quot;home-chip&quot;&gt;Same-day DTF &lt;span aria-hidden=&quot;true&quot;&gt;&amp;middot;&lt;/span&gt; Baton Rouge, LA&lt;/p&gt;
+      &lt;h1 class=&quot;home-hero__title&quot; id=&quot;home-title&quot;&gt;DTF printing, &lt;em&gt;same day&lt;/em&gt;, in Baton Rouge.&lt;/h1&gt;
+      &lt;p class=&quot;home-hero__sub&quot;&gt;Build your gang sheet and order by &lt;b&gt;2&amp;nbsp;PM Monday to&amp;nbsp;Friday&lt;/b&gt;. We print it that day and you pick it up here.&lt;/p&gt;
+      &lt;div class=&quot;home-hero__cta&quot;&gt;
+        &lt;a class=&quot;btn btn--mint btn--lg&quot; id=&quot;home-cta&quot; href=&quot;https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/&quot; data-live-link&gt;Build a Gang Sheet &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;home-clock&quot; id=&quot;home-ticket&quot; role=&quot;timer&quot; aria-live=&quot;off&quot; aria-label=&quot;Time left to order for same-day printing&quot;&gt;
+        &lt;b id=&quot;home-cd&quot;&gt;2:00 PM&lt;/b&gt;
+        &lt;span class=&quot;home-clock__text&quot;&gt;&lt;span id=&quot;home-cdl&quot;&gt;same-day cutoff, Mon to Fri&lt;/span&gt;&lt;small id=&quot;home-msg&quot;&gt;&lt;/small&gt;&lt;/span&gt;
+        &lt;span class=&quot;sr-only&quot; id=&quot;home-srmsg&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;figure class=&quot;home-scene&quot; id=&quot;home-scene&quot;&gt;
+      &lt;div class=&quot;home-stage&quot; id=&quot;home-stage&quot;&gt;
+        &lt;div class=&quot;home-film&quot; id=&quot;home-film&quot;&gt;
+          &lt;div class=&quot;home-ruler&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;span&gt;5&lt;/span&gt;&lt;span&gt;10&lt;/span&gt;&lt;span&gt;15&lt;/span&gt;&lt;span&gt;22 IN&lt;/span&gt;&lt;/div&gt;
+          &lt;svg class=&quot;home-reg home-reg--tl&quot; viewBox=&quot;0 0 18 18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.3&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;9&quot; cy=&quot;9&quot; r=&quot;5.5&quot;/&gt;&lt;path d=&quot;M9 0v18M0 9h18&quot;/&gt;&lt;/svg&gt;
+          &lt;svg class=&quot;home-reg home-reg--bl&quot; viewBox=&quot;0 0 18 18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.3&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;9&quot; cy=&quot;9&quot; r=&quot;5.5&quot;/&gt;&lt;path d=&quot;M9 0v18M0 9h18&quot;/&gt;&lt;/svg&gt;
+          &lt;svg class=&quot;home-reg home-reg--br&quot; viewBox=&quot;0 0 18 18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.3&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;9&quot; cy=&quot;9&quot; r=&quot;5.5&quot;/&gt;&lt;path d=&quot;M9 0v18M0 9h18&quot;/&gt;&lt;/svg&gt;
+          &lt;div class=&quot;home-area&quot;&gt;
+            &lt;div class=&quot;home-tiles&quot; id=&quot;home-tiles&quot;&gt;
+              &lt;div class=&quot;home-tile home-t1&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t1.webp&quot; width=&quot;440&quot; height=&quot;317&quot; alt=&quot;Purple and gold Mardi Gras mask with beads on black cloth&quot;&gt;&lt;span&gt;Adult 10.5 in&lt;/span&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t2&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t2.webp&quot; width=&quot;200&quot; height=&quot;508&quot; alt=&quot;Purple, green and gold feather boa&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t3&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t3.webp&quot; width=&quot;220&quot; height=&quot;258&quot; alt=&quot;Gold sequins close up&quot;&gt;&lt;span&gt;Chest 3.5 in&lt;/span&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t4&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t4.webp&quot; width=&quot;240&quot; height=&quot;293&quot; alt=&quot;God is Good chenille patches in four colors&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t5&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t5.webp&quot; width=&quot;280&quot; height=&quot;298&quot; alt=&quot;Purple Cheer chenille iron-on patch with a gold glitter edge&quot;&gt;&lt;span&gt;Youth 8.5 in&lt;/span&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t6&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t6.webp&quot; width=&quot;280&quot; height=&quot;338&quot; alt=&quot;Large green, gold and purple sequin Mardi Gras bow held in a hand&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t7&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t7.webp&quot; width=&quot;400&quot; height=&quot;237&quot; alt=&quot;Purple glitter flakes in macro&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t8&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t8.webp&quot; width=&quot;420&quot; height=&quot;286&quot; alt=&quot;Mardi Gras parade float detail at night&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;home-tile home-t9&quot;&gt;&lt;img src=&quot;/assets/img/home/hero-t9.webp&quot; width=&quot;420&quot; height=&quot;192&quot; alt=&quot;Rolls of printed DTF transfers standing upright in the shop&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;home-head&quot; id=&quot;home-head&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;img class=&quot;home-badge&quot; src=&quot;/assets/img/brand/badge-official.jpg&quot; width=&quot;136&quot; height=&quot;136&quot; alt=&quot;M&amp;amp;M Vinyl badge&quot;&gt;
+      &lt;/div&gt;
+      &lt;figcaption class=&quot;home-scene__cap&quot;&gt;
+        &lt;span&gt;Illustration only. Your sheet is built in the gang sheet builder.&lt;/span&gt;
+        &lt;button class=&quot;btn btn--ghost btn--sm home-replay&quot; type=&quot;button&quot; data-home-replay&gt;Print it again&lt;/button&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;section theme-light home-doors-section&quot; id=&quot;doors&quot; aria-labelledby=&quot;doors-title&quot;&gt;
+  &lt;div class=&quot;container container--wide&quot;&gt;
+    &lt;header class=&quot;home-head-block&quot;&gt;
+      &lt;h2 id=&quot;doors-title&quot;&gt;Who are you printing for?&lt;/h2&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;home-doors-grid&quot;&gt;
+      &lt;a class=&quot;home-door-card&quot; href=&quot;/resellers/&quot;&gt;
+        &lt;p class=&quot;home-door-card__tag&quot;&gt;Resellers and Decorators&lt;/p&gt;
+        &lt;h3&gt;You press. We print.&lt;/h3&gt;
+        &lt;p&gt;Same-day gang sheets for decorators who press their own shirts, with blanks, HTV and patches in the same shop.&lt;/p&gt;
+        &lt;span class=&quot;home-door-card__go&quot;&gt;Reseller pricing &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;a class=&quot;home-door-card&quot; href=&quot;/teams-and-businesses/&quot;&gt;
+        &lt;p class=&quot;home-door-card__tag&quot;&gt;Teams and Businesses&lt;/p&gt;
+        &lt;h3&gt;One order for the whole group.&lt;/h3&gt;
+        &lt;p&gt;Shirts, patches and transfers for your team, school or business, with one friendly quote.&lt;/p&gt;
+        &lt;span class=&quot;home-door-card__go&quot;&gt;Ask for a quote &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;a class=&quot;home-door-card&quot; href=&quot;/creators-and-diy/&quot;&gt;
+        &lt;p class=&quot;home-door-card__tag&quot;&gt;Creators and DIY&lt;/p&gt;
+        &lt;h3&gt;Start small, press at home.&lt;/h3&gt;
+        &lt;p&gt;One sheet or a few feet of vinyl is fine. Our guides show you how to press it.&lt;/p&gt;
+        &lt;span class=&quot;home-door-card__go&quot;&gt;Start here &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;section theme-tint home-shopfloor&quot; id=&quot;shop-floor&quot; aria-labelledby=&quot;meet-title&quot;&gt;
+  &lt;div class=&quot;container container--wide home-meet&quot;&gt;
+    &lt;figure class=&quot;home-photo&quot;&gt;
+      &lt;img src=&quot;/assets/img/brand/badge-official.jpg&quot; width=&quot;120&quot; height=&quot;120&quot; alt=&quot;M&amp;amp;M Vinyl badge&quot;&gt;
+      &lt;figcaption&gt;M&amp;amp;M Vinyl, Baton Rouge&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;div class=&quot;home-meet__copy&quot;&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;A shop you can walk into&lt;/p&gt;
+      &lt;h2 id=&quot;meet-title&quot;&gt;Locally owned in Baton Rouge since 2013.&lt;/h2&gt;
+      &lt;p class=&quot;lead&quot;&gt;Two printers, a real counter and an owner who answers the phone. Authorized Stahl&amp;rsquo;s dealer.&lt;/p&gt;
+      &lt;p&gt;&lt;a class=&quot;link-arrow&quot; href=&quot;/about/&quot;&gt;Read our story&lt;/a&gt;&lt;/p&gt;
+      &lt;div class=&quot;home-quotes&quot;&gt;
+        &lt;figure class=&quot;home-quote&quot;&gt;
+          &lt;blockquote&gt;&lt;p&gt;&amp;ldquo;Awesome love the atmosphere. Wonderful customer services.&amp;rdquo;&lt;/p&gt;&lt;/blockquote&gt;
+          &lt;figcaption&gt;Manwah Z., customer review&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure class=&quot;home-quote&quot;&gt;
+          &lt;blockquote&gt;&lt;p&gt;&amp;ldquo;I can&amp;rsquo;t stress how much I LOVE this place! Everyone is so helpful and nice!&amp;rdquo;&lt;/p&gt;&lt;/blockquote&gt;
+          &lt;figcaption&gt;Sharonda B., customer review&lt;/figcaption&gt;
+        &lt;/figure&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;section theme-light home-shop&quot; id=&quot;shop&quot;&gt;
+  &lt;div class=&quot;container container--wide&quot;&gt;
+    &lt;header class=&quot;home-head-block home-head-block--row&quot;&gt;
+      &lt;h2&gt;A look around the shop&lt;/h2&gt;
+      &lt;a class=&quot;btn btn--dark btn--sm&quot; href=&quot;/shop/&quot;&gt;Shop everything &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+    &lt;/header&gt;
+    &lt;ul class=&quot;home-picks&quot; data-reveal-stagger&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/build-a-gang-sheet-rolling-canvas-2-400.webp&quot; srcset=&quot;/assets/img/products/build-a-gang-sheet-rolling-canvas-2-400.webp 400w, /assets/img/products/build-a-gang-sheet-rolling-canvas-2-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;806&quot; alt=&quot;Rolls of printed transfers with colorful designs standing upright&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/dtf-gang-sheets/&quot;&gt;Build a Gang Sheet (DTF)&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;DTF Gang Sheets&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;Priced by size in the builder&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/saints-sequin-patches-1-400.webp&quot; srcset=&quot;/assets/img/products/saints-sequin-patches-1-400.webp 400w, /assets/img/products/saints-sequin-patches-1-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;800&quot; alt=&quot;Collage of two photos of Saints sequin patches: a helmet, football and fleur-de-lis held in a hand, and a black and gold &amp;quot;Let&#x27;s go Saints&amp;quot; patch&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/shop/saints-sequin-patches/&quot;&gt;Saints Sequin Patches&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;Patches&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;$8.00&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/puff-embroidery-mascot-patch-1-400.webp&quot; srcset=&quot;/assets/img/products/puff-embroidery-mascot-patch-1-400.webp 400w, /assets/img/products/puff-embroidery-mascot-patch-1-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;800&quot; alt=&quot;Puff embroidered mascot patches reading Hurricanes, Wildcats and Panthers&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/shop/puff-embroidery-mascot-patch/&quot;&gt;Puff Embroidery Mascot Patch&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;Patches&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;$10.00&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/sequin-game-day-patch-1-400.webp&quot; srcset=&quot;/assets/img/products/sequin-game-day-patch-1-400.webp 400w, /assets/img/products/sequin-game-day-patch-1-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;800&quot; alt=&quot;Blue sequin &amp;quot;Game Day&amp;quot; patch with a football held in a hand&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/shop/sequin-game-day-patch/&quot;&gt;Sequin Game Day Patch&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;Patches&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;$8.00&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/god-is-good-chenille-patch-1-400.webp&quot; srcset=&quot;/assets/img/products/god-is-good-chenille-patch-1-400.webp 400w, /assets/img/products/god-is-good-chenille-patch-1-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;800&quot; alt=&quot;Four stacked &amp;quot;God is Good all the time&amp;quot; chenille patches in lilac, black, blue and teal&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/shop/god-is-good-chenille-patch/&quot;&gt;God is Good Chenille Patch&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;Patches&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;$8.00&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/cheer-chenille-iron-on-patch-1-400.webp&quot; srcset=&quot;/assets/img/products/cheer-chenille-iron-on-patch-1-400.webp 400w, /assets/img/products/cheer-chenille-iron-on-patch-1-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;800&quot; alt=&quot;Purple chenille &amp;quot;Cheer&amp;quot; iron-on patch with a gold glitter edge on a whitewashed wood background&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/shop/cheer-chenille-iron-on-patch/&quot;&gt;Cheer Chenille Iron-On Patch&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;Patches&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;$10.00&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/siser-easyweed-htv-1-400.webp&quot; srcset=&quot;/assets/img/products/siser-easyweed-htv-1-400.webp 400w, /assets/img/products/siser-easyweed-htv-1-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;800&quot; alt=&quot;Hand holding sheets of peach, mint and yellow heat transfer vinyl in front of vinyl shelves&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/shop/siser-easyweed-htv/&quot;&gt;Siser EasyWeed HTV&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;HTV Vinyl&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;From $3.50&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+      &lt;li class=&quot;reveal&quot;&gt;&lt;article class=&quot;product-card&quot;&gt;&lt;div class=&quot;product-card__media&quot;&gt;&lt;img src=&quot;/assets/img/products/pattern-htv-1-400.webp&quot; srcset=&quot;/assets/img/products/pattern-htv-1-400.webp 400w, /assets/img/products/pattern-htv-1-800.webp 800w&quot; sizes=&quot;(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw&quot; width=&quot;800&quot; height=&quot;1067&quot; alt=&quot;Rolls of camouflage and leopard print pattern vinyl on a shelf&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/div&gt;&lt;div class=&quot;product-card__body&quot;&gt;&lt;h3 class=&quot;product-card__title&quot;&gt;&lt;a href=&quot;/shop/pattern-htv/&quot;&gt;Pattern HTV&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;product-card__cat&quot;&gt;HTV Vinyl&lt;/p&gt;&lt;p class=&quot;product-card__price&quot;&gt;From $6.99&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;section theme-black home-mg&quot; id=&quot;mardi-gras&quot; aria-labelledby=&quot;home-mg-title&quot;&gt;
+  &lt;picture class=&quot;home-mg__bg&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;source type=&quot;image/webp&quot; srcset=&quot;/assets/img/generated/backdrop-mardi-gras-bokeh-800.webp 800w, /assets/img/generated/backdrop-mardi-gras-bokeh-1536.webp 1536w&quot; sizes=&quot;100vw&quot;&gt;
+    &lt;img src=&quot;/assets/img/generated/backdrop-mardi-gras-bokeh-800.webp&quot; width=&quot;800&quot; height=&quot;533&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+  &lt;/picture&gt;
+  &lt;div class=&quot;container container--wide home-mg__grid&quot;&gt;
+    &lt;div class=&quot;home-mg__copy&quot;&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;Mardi Gras and game day&lt;/p&gt;
+      &lt;h2 id=&quot;home-mg-title&quot;&gt;Fat Tuesday is &lt;em&gt;February 9&lt;/em&gt;, 2027.&lt;/h2&gt;
+      &lt;p class=&quot;home-mg__days&quot;&gt;&lt;b id=&quot;home-mg-days&quot; data-date=&quot;2027-02-09&quot;&gt;Feb 9, 2027&lt;/b&gt; &lt;span id=&quot;home-mg-unit&quot;&gt;Fat Tuesday&lt;/span&gt;&lt;/p&gt;
+      &lt;p class=&quot;sr-only&quot; id=&quot;home-mg-sr&quot;&gt;&lt;/p&gt;
+      &lt;p&gt;Our busy season runs from October through Mardi Gras. Build your sheets early.&lt;/p&gt;
+      &lt;div class=&quot;cluster&quot;&gt;
+        &lt;a class=&quot;btn btn--mint&quot; href=&quot;/shop/mardi-gras/&quot;&gt;Shop Mardi Gras &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+        &lt;a class=&quot;link-arrow&quot; href=&quot;/learn/mardi-gras-prep/&quot;&gt;Plan your order&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;home-mg__cap&quot;&gt;Background is an illustration, not a photo of our shop.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;home-mg__picks&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;/shop/mardi-gras-bow-patch/&quot;&gt;&lt;img src=&quot;/assets/img/products/balloon-dog-sequin-patch-3-1-400.webp&quot; width=&quot;400&quot; height=&quot;533&quot; alt=&quot;Large green, gold and purple sequin Mardi Gras bow held in a hand&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span&gt;Mardi Gras Bow Patch&lt;/span&gt;&lt;b&gt;$8.00&lt;/b&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;/shop/multi-color-fleur-de-lis-sequin-patch/&quot;&gt;&lt;img src=&quot;/assets/img/products/fleur-dis-lis-sequin-patch-2-2-1-400.webp&quot; width=&quot;400&quot; height=&quot;400&quot; alt=&quot;Purple, green and gold sequin fleur-de-lis patch&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span&gt;Fleur De Lis Sequin Patch&lt;/span&gt;&lt;b&gt;$8.00&lt;/b&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;section theme-tint home-visit&quot; id=&quot;visit&quot; aria-labelledby=&quot;home-visit-title&quot;&gt;
+  &lt;div class=&quot;container container--wide home-visit__grid&quot;&gt;
+    &lt;div class=&quot;home-visit__copy&quot;&gt;
+      &lt;p class=&quot;home-open&quot; id=&quot;home-open&quot; data-open=&quot;unknown&quot;&gt;&lt;span class=&quot;home-open__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span id=&quot;home-open-text&quot;&gt;Hours below&lt;/span&gt;&lt;/p&gt;
+      &lt;h2 id=&quot;home-visit-title&quot;&gt;Pick up here, or come say hi.&lt;/h2&gt;
+      &lt;address&gt;12232 Industriplex Blvd, Suite 19, Bldg D&lt;br&gt;Baton Rouge, LA 70809&lt;/address&gt;
+      &lt;ul class=&quot;home-hours&quot;&gt;
+        &lt;li&gt;&lt;span&gt;Mon to Fri&lt;/span&gt;&lt;span&gt;8:30 AM to 5 PM&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Saturday&lt;/span&gt;&lt;span&gt;9 AM to 1 PM&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Sunday&lt;/span&gt;&lt;span&gt;Closed&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class=&quot;home-visit__cut&quot;&gt;Same-day DTF: order by 2 PM Mon to Fri.&lt;/p&gt;
+      &lt;div class=&quot;cluster&quot;&gt;
+        &lt;a class=&quot;btn btn--dark&quot; href=&quot;/visit/&quot;&gt;Hours and directions &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+        &lt;a class=&quot;link-arrow&quot; href=&quot;tel:+12254789319&quot;&gt;Call (225) 478-9319&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;a class=&quot;home-map&quot; href=&quot;https://www.google.com/maps/dir/?api=1&amp;amp;destination=12232+Industriplex+Blvd+Suite+19+Baton+Rouge+LA+70809&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Get directions to M&amp;amp;M Vinyl in Google Maps (opens a new tab)&quot;&gt;
+      &lt;svg class=&quot;home-map__art&quot; viewBox=&quot;0 0 640 400&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; role=&quot;img&quot; aria-label=&quot;Illustration of the shop location on Industriplex Boulevard. Not to scale.&quot;&gt;
+        &lt;rect width=&quot;640&quot; height=&quot;400&quot; fill=&quot;#fff&quot;/&gt;
+        &lt;g fill=&quot;none&quot; stroke=&quot;#cfe9da&quot; stroke-width=&quot;14&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M-20 40 L660 70&quot;/&gt;&lt;path d=&quot;M-20 330 L660 300&quot;/&gt;&lt;path d=&quot;M110 -20 L150 420&quot;/&gt;&lt;path d=&quot;M520 -20 L490 420&quot;/&gt;&lt;/g&gt;
+        &lt;path d=&quot;M-20 175 C 160 150, 420 200, 660 160&quot; fill=&quot;none&quot; stroke=&quot;#92d1a9&quot; stroke-width=&quot;22&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;text x=&quot;170&quot; y=&quot;140&quot; font-family=&quot;Inter, sans-serif&quot; font-size=&quot;17&quot; font-weight=&quot;700&quot; fill=&quot;#262626&quot; transform=&quot;rotate(4 170 140)&quot;&gt;Industriplex Blvd&lt;/text&gt;
+        &lt;g transform=&quot;translate(340 150)&quot;&gt;&lt;path d=&quot;M0 24 C-26 -6 -30 -18 -30 -30 a30 30 0 0 1 60 0 C30 -18 26 -6 0 24Z&quot; fill=&quot;#000&quot; stroke=&quot;#92d1a9&quot; stroke-width=&quot;4&quot;/&gt;&lt;text x=&quot;0&quot; y=&quot;-22&quot; text-anchor=&quot;middle&quot; font-family=&quot;Inter, sans-serif&quot; font-size=&quot;15&quot; font-weight=&quot;800&quot; fill=&quot;#92d1a9&quot;&gt;M M&lt;/text&gt;&lt;/g&gt;
+      &lt;/svg&gt;
+      &lt;span class=&quot;home-map__cta&quot;&gt;Get directions &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer class=&quot;site-footer&quot;&gt;
+  &lt;div class=&quot;site-footer__grid&quot;&gt;
+    &lt;div&gt;
+      &lt;img class=&quot;site-footer__logo&quot; src=&quot;/assets/img/brand/badge-official.jpg&quot; width=&quot;120&quot; height=&quot;120&quot; alt=&quot;M&amp;amp;M Vinyl badge&quot; loading=&quot;lazy&quot;&gt;
+      &lt;p&gt;Locally owned in Baton Rouge. Authorized Stahl&#x27;s dealer. Same attention whether it is one item or twenty.&lt;/p&gt;
+      &lt;div class=&quot;social&quot;&gt;
+        &lt;a href=&quot;https://www.facebook.com/mandmvinyl&quot; rel=&quot;noopener&quot; target=&quot;_blank&quot; aria-label=&quot;M&amp;amp;M Vinyl on Facebook&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-facebook&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+        &lt;a href=&quot;https://www.instagram.com/m_and_m_vinyl&quot; rel=&quot;noopener&quot; target=&quot;_blank&quot; aria-label=&quot;M&amp;amp;M Vinyl on Instagram&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-instagram&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;h2&gt;Contact&lt;/h2&gt;
+      &lt;address&gt;
+        12232 Industriplex Blvd, Suite 19, Bldg D&lt;br&gt;
+        Baton Rouge, LA 70809
+      &lt;/address&gt;
+      &lt;p&gt;&lt;a href=&quot;tel:+12254789319&quot;&gt;(225) 478-9319&lt;/a&gt;&lt;br&gt;&lt;a href=&quot;mailto:sales@mandmvinyl.com&quot;&gt;sales@mandmvinyl.com&lt;/a&gt;&lt;/p&gt;
+      &lt;h2&gt;Hours&lt;/h2&gt;
+      &lt;ul class=&quot;site-footer__hours&quot;&gt;
+        &lt;li&gt;&lt;span&gt;Mon to Fri&lt;/span&gt;&lt;span&gt;8:30 AM to 5 PM&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Saturday&lt;/span&gt;&lt;span&gt;9 AM to 1 PM&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Sunday&lt;/span&gt;&lt;span&gt;Closed&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class=&quot;muted mt-3&quot;&gt;Same-day DTF: order by 2 PM Mon-Fri.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;h2&gt;Pay your way&lt;/h2&gt;
+      &lt;ul class=&quot;pay-row&quot;&gt;
+        &lt;li&gt;Apple Pay&lt;/li&gt;&lt;li&gt;Google Pay&lt;/li&gt;&lt;li&gt;PayPal&lt;/li&gt;&lt;li&gt;Cards&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;h2 class=&quot;mt-5&quot;&gt;Ship or pick up&lt;/h2&gt;
+      &lt;p&gt;Pickup in Baton Rouge is free. We ship for a $12 flat rate, free on orders of $75 or more.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;nav class=&quot;site-footer__pages&quot; aria-label=&quot;All pages&quot;&gt;
+    &lt;h2 class=&quot;sr-only&quot;&gt;Pages&lt;/h2&gt;
+    &lt;ul class=&quot;site-footer__links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/shop/&quot;&gt;Shop&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/dtf-gang-sheets/&quot;&gt;DTF Gang Sheets&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/resellers/&quot;&gt;Resellers&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/teams-and-businesses/&quot;&gt;Teams and Businesses&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/creators-and-diy/&quot;&gt;Creators and DIY&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/learn/&quot;&gt;Learn&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/about/&quot;&gt;About&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/visit/&quot;&gt;Visit&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/contact/&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;/policies/&quot;&gt;Policies&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;site-footer__legal&quot;&gt;
+    &lt;p&gt;&amp;copy; 2026 M&amp;amp;M Vinyl. Baton Rouge, Louisiana.&lt;/p&gt;
+    &lt;p&gt;Site design by Silicon Bayou Designs&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+&lt;div class=&quot;toast-region&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; data-toasts&gt;&lt;/div&gt;
+
+&lt;div class=&quot;sticky-cta&quot; data-sticky-cta aria-hidden=&quot;true&quot;&gt;
+  &lt;a class=&quot;btn btn--dark btn--block&quot; href=&quot;https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/&quot; data-live-link tabindex=&quot;-1&quot;&gt;Build a Gang Sheet&lt;/a&gt;
+&lt;/div&gt;
+
+
+
+
+
+
+&lt;style&gt;
+.reveal{opacity:1!important;transform:none!important}
+.mmx-flash{outline:3px solid #92d1a9!important;outline-offset:4px;transition:outline-color .9s ease}
+.mmx-flash.mmx-fade{outline-color:transparent!important}
+.home-mg{transition:background .5s ease}
+.mmx-bg-holidays{background:radial-gradient(60% 80% at 15% 20%,#7d1426 0,transparent 60%),radial-gradient(60% 80% at 90% 85%,#0f5a33 0,transparent 60%),#050505!important}
+.mmx-bg-gameday{background:radial-gradient(60% 80% at 15% 20%,#4b237d 0,transparent 60%),radial-gradient(55% 70% at 90% 80%,#a37a12 0,transparent 60%),#050505!important}
+.mmx-bg-school{background:radial-gradient(60% 80% at 15% 20%,#14306b 0,transparent 60%),radial-gradient(55% 70% at 90% 80%,#b8860b 0,transparent 55%),#050505!important}
+.mmx-bg-mint{background:radial-gradient(60% 80% at 15% 20%,#1f6b45 0,transparent 60%),radial-gradient(55% 70% at 90% 80%,#92d1a9 0,transparent 55%),#050505!important}
+.mmx-bg-black{background:#050505!important}
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function flash(el){ if(!el) return; el.classList.remove(&#x27;mmx-fade&#x27;); el.classList.add(&#x27;mmx-flash&#x27;); clearTimeout(el._mmx); el._mmx=setTimeout(function(){el.classList.add(&#x27;mmx-fade&#x27;); setTimeout(function(){el.classList.remove(&#x27;mmx-flash&#x27;,&#x27;mmx-fade&#x27;);},900);},700); }
+  document.addEventListener(&#x27;click&#x27;,function(e){ if(e.target.closest(&#x27;a,button&#x27;)) e.preventDefault(); },true);
+  var BGS=[&#x27;mmx-bg-holidays&#x27;,&#x27;mmx-bg-gameday&#x27;,&#x27;mmx-bg-school&#x27;,&#x27;mmx-bg-mint&#x27;,&#x27;mmx-bg-black&#x27;];
+  window.addEventListener(&#x27;message&#x27;,function(e){
+    var m=e.data; if(!m||!m.mm) return;
+    if(m.mm===&#x27;text&#x27;){ var el=document.querySelector(m.sel); if(el){ el.innerHTML=m.html; if(!m.quiet) flash(el);} }
+    if(m.mm===&#x27;img&#x27;){ var im=document.querySelector(m.sel); if(im){ var pic=im.closest(&#x27;picture&#x27;); if(pic) pic.querySelectorAll(&#x27;source&#x27;).forEach(function(s){s.remove();}); im.removeAttribute(&#x27;srcset&#x27;); im.src=m.src; im.style.objectPosition=m.pos||&#x27;50% 50%&#x27;; if(!m.quiet) flash(im.parentElement);} }
+    if(m.mm===&#x27;scroll&#x27;){ var t=document.querySelector(m.sel); if(t) window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-(m.sel===&#x27;.home-hero&#x27;?0:64)),behavior:m.instant?&#x27;instant&#x27;:&#x27;smooth&#x27;}); }
+    if(m.mm===&#x27;season&#x27;){
+      var s=m.data, sec=document.getElementById(&#x27;mardi-gras&#x27;); if(!sec) return;
+      sec.hidden=!s; if(!s) return;
+      var c=sec.querySelector(&#x27;.home-mg__copy&#x27;);
+      c.querySelector(&#x27;.eyebrow&#x27;).textContent=s.eyebrow;
+      c.querySelector(&#x27;h2&#x27;).innerHTML=s.headline;
+      document.getElementById(&#x27;home-mg-days&#x27;).textContent=s.days;
+      document.getElementById(&#x27;home-mg-unit&#x27;).textContent=s.unit;
+      var ps=[].filter.call(c.querySelectorAll(&#x27;:scope &gt; p&#x27;),function(p){return !p.className;}); if(ps[0]) ps[0].textContent=s.blurb;
+      var b=c.querySelector(&#x27;.btn&#x27;); b.innerHTML=s.button+&#x27; &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-arrow&quot;/&gt;&lt;/svg&gt;&#x27;;
+      var la=c.querySelector(&#x27;.link-arrow&#x27;); if(la) la.textContent=s.link;
+      var cap=c.querySelector(&#x27;.home-mg__cap&#x27;); if(cap) cap.hidden=s.bg!==&#x27;photo&#x27;;
+      var pic=sec.querySelector(&#x27;.home-mg__bg&#x27;); if(pic) pic.style.display=s.bg===&#x27;photo&#x27;?&#x27;&#x27;:&#x27;none&#x27;;
+      BGS.forEach(function(k){sec.classList.remove(k);}); if(s.bg!==&#x27;photo&#x27;) sec.classList.add(&#x27;mmx-bg-&#x27;+s.bg);
+      var lis=sec.querySelectorAll(&#x27;.home-mg__picks li&#x27;);
+      s.picks.forEach(function(p,i){ var li=lis[i]; if(!li) return; var im=li.querySelector(&#x27;img&#x27;); im.removeAttribute(&#x27;srcset&#x27;); im.src=p.img; im.alt=p.name; li.querySelector(&#x27;span&#x27;).textContent=p.name; li.querySelector(&#x27;b&#x27;).textContent=p.price; });
+      if(!m.quiet) flash(c);
+    }
+  });
+  window.parent.postMessage({mmReady:true},&#x27;*&#x27;);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-head">
+      <div><h2 id="m-title">Choose a photo</h2><p id="m-sub">From your photo library. Photos too small to look sharp are blocked.</p></div>
+      <button class="x" id="m-close" aria-label="Close">×</button>
+    </div>
+    <div id="m-body"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const LIBRARY = [{"name": "Current photo 1", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t1.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t1.webp", "w": 1600, "flags": []}, {"name": "Current photo 2", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t2.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t2.webp", "w": 1600, "flags": []}, {"name": "Current photo 3", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t3.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t3.webp", "w": 1600, "flags": []}, {"name": "Current photo 4", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t4.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t4.webp", "w": 1600, "flags": []}, {"name": "Current photo 5", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t5.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t5.webp", "w": 1600, "flags": []}, {"name": "Current photo 6", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t6.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t6.webp", "w": 1600, "flags": []}, {"name": "Current photo 7", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t7.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t7.webp", "w": 1600, "flags": []}, {"name": "Current photo 8", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t8.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t8.webp", "w": 1600, "flags": []}, {"name": "Current photo 9", "thumb": "https://mandmvinyl.com/assets/img/home/hero-t9.webp", "src": "https://mandmvinyl.com/assets/img/home/hero-t9.webp", "w": 1600, "flags": []}, {"name": "Sequin King Cake Patch", "thumb": "https://mandmvinyl.com/assets/img/products/sequin-king-cake-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/sequin-king-cake-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Sequin Embroidered Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-sequin-embroidered-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-sequin-embroidered-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Mambo Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-mambo-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-mambo-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Silver Trim Fleur De Lis Patch", "thumb": "https://mandmvinyl.com/assets/img/products/silver-trim-fleur-de-lis-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/silver-trim-fleur-de-lis-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Black Trim Fleur De Lis Patch", "thumb": "https://mandmvinyl.com/assets/img/products/black-trim-fleur-de-lis-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/black-trim-fleur-de-lis-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Sequin Mardi Gras Bow Patch", "thumb": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-bow-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-bow-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Balloon Dog Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-balloon-dog-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-balloon-dog-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Mask Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-mask-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-mask-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Sequin \u2018Mardi Gras\u2019 Patch", "thumb": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Louisiana Mardi Gras Patch", "thumb": "https://mandmvinyl.com/assets/img/products/louisiana-mardi-gras-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/louisiana-mardi-gras-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Queen of Mardi Patch", "thumb": "https://mandmvinyl.com/assets/img/products/queen-of-mardi-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/queen-of-mardi-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Sequin Mardi Gras Crawfish Patch", "thumb": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-crawfish-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-crawfish-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "LA Sequin Patch", "thumb": "https://mandmvinyl.com/assets/img/products/la-sequin-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/la-sequin-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Majorette Boots Sequin Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-majorette-boots-sequin-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-majorette-boots-sequin-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Champagne Patch", "thumb": "https://mandmvinyl.com/assets/img/products/champagne-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/champagne-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Street Car Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-street-car-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-street-car-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "3\u201d Ladder Patch", "thumb": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-2-2-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-2-2-1-800.webp", "w": 2560, "flags": []}, {"name": "3\u201d King Cake Patch", "thumb": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-2-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-2-1-800.webp", "w": 2560, "flags": []}, {"name": "3\u201d Bead Tree Patch", "thumb": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Bottle Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-bottle-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-bottle-patch-1-800.webp", "w": 1440, "flags": []}, {"name": "Mardi Gras Gator Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-gator-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-gator-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Mardi Gras Band Patch", "thumb": "https://mandmvinyl.com/assets/img/products/mardi-gras-band-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/mardi-gras-band-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Jaguars Puff Embroidered Patch", "thumb": "https://mandmvinyl.com/assets/img/products/jaguars-puff-embroidered-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/jaguars-puff-embroidered-patch-1-800.webp", "w": 1920, "flags": []}, {"name": "Sequin Mardi Gras Heel Patch", "thumb": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-heel-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-heel-1-800.webp", "w": 2560, "flags": []}, {"name": "Berry & Bright Fluffy Iron-On", "thumb": "https://mandmvinyl.com/assets/img/products/berry-bright-fluffy-iron-on-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/berry-bright-fluffy-iron-on-1-800.webp", "w": 2560, "flags": []}, {"name": "Fluffy Leopard Santa Iron-On", "thumb": "https://mandmvinyl.com/assets/img/products/fluffy-leopard-santa-iron-on-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/fluffy-leopard-santa-iron-on-1-800.webp", "w": 2560, "flags": []}, {"name": "Sequin Santa Patch", "thumb": "https://mandmvinyl.com/assets/img/products/sequin-santa-patch-2-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/sequin-santa-patch-2-1-800.webp", "w": 1920, "flags": []}, {"name": "Reindeer Sequin Patch", "thumb": "https://mandmvinyl.com/assets/img/products/reindeer-sequin-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/reindeer-sequin-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Build a Gang Sheet (DTF)", "thumb": "https://mandmvinyl.com/assets/img/products/build-a-gang-sheet-rolling-canvas-2-400.webp", "src": "https://mandmvinyl.com/assets/img/products/build-a-gang-sheet-rolling-canvas-2-800.webp", "w": 2049, "flags": []}, {"name": "Saints Sequin Patches", "thumb": "https://mandmvinyl.com/assets/img/products/saints-sequin-patches-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/saints-sequin-patches-1-800.webp", "w": 2048, "flags": []}, {"name": "Puff Embroidery Mascot Patch", "thumb": "https://mandmvinyl.com/assets/img/products/puff-embroidery-mascot-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/puff-embroidery-mascot-patch-1-800.webp", "w": 2048, "flags": []}, {"name": "Sequin Game Day Patch", "thumb": "https://mandmvinyl.com/assets/img/products/sequin-game-day-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/sequin-game-day-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "God is Good Chenille Patch", "thumb": "https://mandmvinyl.com/assets/img/products/god-is-good-chenille-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/god-is-good-chenille-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Multi Color Fleur De Lis Sequin Patch", "thumb": "https://mandmvinyl.com/assets/img/products/fleur-dis-lis-sequin-patch-2-2-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/fleur-dis-lis-sequin-patch-2-2-1-800.webp", "w": 2560, "flags": []}, {"name": "Siser EasyWeed HTV", "thumb": "https://mandmvinyl.com/assets/img/products/siser-easyweed-htv-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/siser-easyweed-htv-1-800.webp", "w": 2560, "flags": []}, {"name": "Pattern HTV", "thumb": "https://mandmvinyl.com/assets/img/products/pattern-htv-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/pattern-htv-1-800.webp", "w": 1920, "flags": []}, {"name": "Christmas Tree Bows Patch", "thumb": "https://mandmvinyl.com/assets/img/products/christmas-tree-bows-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/christmas-tree-bows-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Feelin\u2019 Grinchy Sequin Patch", "thumb": "https://mandmvinyl.com/assets/img/products/feelin-grinchy-sequin-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/feelin-grinchy-sequin-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Hot Pink Santa Patch", "thumb": "https://mandmvinyl.com/assets/img/products/hot-pink-santa-sequin-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/hot-pink-santa-sequin-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Merry & Bright Neon Patch", "thumb": "https://mandmvinyl.com/assets/img/products/merry-bright-neon-patch-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/merry-bright-neon-patch-1-800.webp", "w": 2560, "flags": []}, {"name": "Phone screenshot (example)", "thumb": "https://mandmvinyl.com/assets/img/products/lat-leopard-tee-2-1-400.webp", "src": "https://mandmvinyl.com/assets/img/products/lat-leopard-tee-2-1-400.webp", "w": 640, "flags": ["low_resolution"]}];
+const SHOP = [{"id": 70050, "name": "Sequin King Cake Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-king-cake-patch-1-400.webp", "price": "$10.00"}, {"id": 60884, "name": "Mardi Gras Sequin Embroidered Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-sequin-embroidered-patch-1-400.webp", "price": "$10.00"}, {"id": 70045, "name": "Mardi Gras Mambo Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-mambo-patch-1-400.webp", "price": "$10.00"}, {"id": 70043, "name": "Silver Trim Fleur De Lis Patch", "img": "https://mandmvinyl.com/assets/img/products/silver-trim-fleur-de-lis-patch-1-400.webp", "price": "$10.00"}, {"id": 70040, "name": "Black Trim Fleur De Lis Patch", "img": "https://mandmvinyl.com/assets/img/products/black-trim-fleur-de-lis-patch-1-400.webp", "price": "$10.00"}, {"id": 70038, "name": "Sequin Mardi Gras Bow Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-bow-patch-1-400.webp", "price": "$10.00"}, {"id": 70036, "name": "Mardi Gras Balloon Dog Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-balloon-dog-patch-1-400.webp", "price": "$10.00"}, {"id": 70034, "name": "Mardi Gras Mask Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-mask-patch-1-400.webp", "price": "$10.00"}, {"id": 70032, "name": "Sequin \u2018Mardi Gras\u2019 Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-patch-1-400.webp", "price": "$10.00"}, {"id": 70030, "name": "Louisiana Mardi Gras Patch", "img": "https://mandmvinyl.com/assets/img/products/louisiana-mardi-gras-patch-1-400.webp", "price": "$10.00"}, {"id": 70028, "name": "Queen of Mardi Patch", "img": "https://mandmvinyl.com/assets/img/products/queen-of-mardi-patch-1-400.webp", "price": "$10.00"}, {"id": 70026, "name": "Sequin Mardi Gras Crawfish Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-crawfish-patch-1-400.webp", "price": "$10.00"}, {"id": 70024, "name": "LA Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/la-sequin-patch-1-400.webp", "price": "$10.00"}, {"id": 70021, "name": "Mardi Gras Majorette Boots Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-majorette-boots-sequin-patch-1-400.webp", "price": "$10.00"}, {"id": 70018, "name": "Champagne Patch", "img": "https://mandmvinyl.com/assets/img/products/champagne-patch-1-400.webp", "price": "$10.00"}, {"id": 70016, "name": "Mardi Gras Street Car Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-street-car-patch-1-400.webp", "price": "$10.00"}, {"id": 70009, "name": "3\u201d Ladder Patch", "img": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-2-2-1-400.webp", "price": "$3.00"}, {"id": 70003, "name": "3\u201d King Cake Patch", "img": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-2-1-400.webp", "price": "$3.00"}, {"id": 69998, "name": "3\u201d Bead Tree Patch", "img": "https://mandmvinyl.com/assets/img/products/3-bead-tree-patch-1-400.webp", "price": "$3.00"}, {"id": 69996, "name": "Mardi Gras Bottle Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-bottle-patch-1-400.webp", "price": "$10.00"}, {"id": 69994, "name": "Mardi Gras Gator Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-gator-patch-1-400.webp", "price": "$10.00"}, {"id": 69992, "name": "Mardi Gras Band Patch", "img": "https://mandmvinyl.com/assets/img/products/mardi-gras-band-patch-1-400.webp", "price": "$10.00"}, {"id": 67270, "name": "Jaguars Puff Embroidered Patch", "img": "https://mandmvinyl.com/assets/img/products/jaguars-puff-embroidered-patch-1-400.webp", "price": "$10.00"}, {"id": 69990, "name": "Sequin Mardi Gras Heel Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-mardi-gras-heel-1-400.webp", "price": "$10.00"}, {"id": 69338, "name": "Berry & Bright Fluffy Iron-On", "img": "https://mandmvinyl.com/assets/img/products/berry-bright-fluffy-iron-on-1-400.webp", "price": "$8.00"}, {"id": 69168, "name": "Fluffy Leopard Santa Iron-On", "img": "https://mandmvinyl.com/assets/img/products/fluffy-leopard-santa-iron-on-1-400.webp", "price": "$8.00"}, {"id": 68852, "name": "Sequin Santa Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-santa-patch-2-1-400.webp", "price": "$8.00"}, {"id": 68850, "name": "Reindeer Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/reindeer-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 60967, "name": "Build a Gang Sheet (DTF)", "img": "https://mandmvinyl.com/assets/img/products/build-a-gang-sheet-rolling-canvas-2-400.webp", "price": ""}, {"id": 67661, "name": "Saints Sequin Patches", "img": "https://mandmvinyl.com/assets/img/products/saints-sequin-patches-1-400.webp", "price": "$8.00"}, {"id": 65886, "name": "Puff Embroidery Mascot Patch", "img": "https://mandmvinyl.com/assets/img/products/puff-embroidery-mascot-patch-1-400.webp", "price": "$10.00"}, {"id": 66239, "name": "Sequin Game Day Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-game-day-patch-1-400.webp", "price": "$8.00"}, {"id": 62428, "name": "God is Good Chenille Patch", "img": "https://mandmvinyl.com/assets/img/products/god-is-good-chenille-patch-1-400.webp", "price": "$8.00"}, {"id": 61202, "name": "Multi Color Fleur De Lis Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/fleur-dis-lis-sequin-patch-2-2-1-400.webp", "price": "$10.00"}, {"id": 62058, "name": "Siser EasyWeed HTV", "img": "https://mandmvinyl.com/assets/img/products/siser-easyweed-htv-1-400.webp", "price": "$3.50"}, {"id": 59686, "name": "Pattern HTV", "img": "https://mandmvinyl.com/assets/img/products/pattern-htv-1-400.webp", "price": "$6.99"}, {"id": 68848, "name": "Christmas Tree Bows Patch", "img": "https://mandmvinyl.com/assets/img/products/christmas-tree-bows-patch-1-400.webp", "price": "$8.00"}, {"id": 68845, "name": "Feelin\u2019 Grinchy Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/feelin-grinchy-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68843, "name": "Hot Pink Santa Patch", "img": "https://mandmvinyl.com/assets/img/products/hot-pink-santa-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68841, "name": "Merry & Bright Neon Patch", "img": "https://mandmvinyl.com/assets/img/products/merry-bright-neon-patch-1-400.webp", "price": "$8.00"}, {"id": 68839, "name": "Merry Christmas Patch", "img": "https://mandmvinyl.com/assets/img/products/merry-christmas-patch-1-400.webp", "price": "$8.00"}, {"id": 68835, "name": "\u2018Merry\u2019 Patch", "img": "https://mandmvinyl.com/assets/img/products/merry-patch-1-400.webp", "price": "$8.00"}, {"id": 68833, "name": "\u2018Oh Snap\u2019 Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/oh-snap-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68831, "name": "Merry Christmas Chenille/Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/merry-christmas-chenille-patch-1-400.webp", "price": "$8.00"}, {"id": 68829, "name": "Merry & Bright Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/merry-bright-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68827, "name": "Merry Grinchmas Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/merry-grinchmas-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68825, "name": "\u2018HO HO HO\u2019 Grinch Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/ho-ho-ho-grinch-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68823, "name": "Merry Christmas Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/merry-christmas-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68819, "name": "\u2018Grinchy\u2019 Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/grinchy-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68817, "name": "Sequin Santa Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-santa-patch-1-400.webp", "price": "$8.00"}, {"id": 68814, "name": "Sequin Grinch Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-grinch-patch-1-400.webp", "price": "$8.00"}, {"id": 68813, "name": "Sequin Pink Santa Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-pink-santa-patch-1-400.webp", "price": "$8.00"}, {"id": 67272, "name": "Lions Puff Embroidered Patch", "img": "https://mandmvinyl.com/assets/img/products/lions-puff-embroidered-patch-1-400.webp", "price": "$10.00"}, {"id": 67057, "name": "Sequin Jaguars Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-jaguars-patch-2-1-400.webp", "price": "$8.00"}, {"id": 67047, "name": "LAT Leopard Tee", "img": "https://mandmvinyl.com/assets/img/products/lat-leopard-tee-2-1-400.webp", "price": "$6.75"}, {"id": 66734, "name": "Sequin Jaguars Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-jaguars-patch-1-400.webp", "price": "$8.00"}, {"id": 66544, "name": "Sequin Football Patches", "img": "https://mandmvinyl.com/assets/img/products/sequin-football-patches-1-400.webp", "price": "$3.00"}, {"id": 65989, "name": "Tigers Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/tigers-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 65987, "name": "GEAUX Tigers Patch", "img": "https://mandmvinyl.com/assets/img/products/geaux-tigers-patch-1-400.webp", "price": "$8.00"}, {"id": 65882, "name": "Puff Embroidery Patch", "img": "https://mandmvinyl.com/assets/img/products/puff-embroidery-patch-1-400.webp", "price": "$10.00"}, {"id": 62743, "name": "Comfort Colors Heavyweight Tank", "img": "https://mandmvinyl.com/assets/img/products/comfort-color-heavyweight-tank-1-400.webp", "price": "$10.50"}, {"id": 62374, "name": "Comfort Colors Boxy Tee", "img": "https://mandmvinyl.com/assets/img/products/comfort-color-boxy-tee-1-400.webp", "price": "$10.00"}, {"id": 62288, "name": "Transfer Tape (10 YRDS)", "img": "https://mandmvinyl.com/assets/img/products/transfer-tape-10-yrds-1-400.webp", "price": "$31.50"}, {"id": 62120, "name": "Sequin Bow Patch", "img": "https://mandmvinyl.com/assets/img/products/sequin-bow-1-400.webp", "price": "$8.00"}, {"id": 61636, "name": "Tigers Embroidered Rhinestone Patch", "img": "https://mandmvinyl.com/assets/img/products/jaguars-embroidered-rhinestone-patch-2-1-400.webp", "price": "$10.00"}, {"id": 61635, "name": "Tigers Embroidered Rhinestone Patch", "img": "https://mandmvinyl.com/assets/img/products/jaguars-embroidered-rhinestone-patch-2-2-1-400.webp", "price": "$10.00"}, {"id": 61634, "name": "Jaguars Embroidered Rhinestone Patch", "img": "https://mandmvinyl.com/assets/img/products/jaguars-embroidered-rhinestone-patch-1-400.webp", "price": "$10.00"}, {"id": 59844, "name": "Griffins Sequin Patch", "img": "https://mandmvinyl.com/assets/img/products/griffins-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 59311, "name": "Rabbit Skins Toddler Sweatshirt", "img": "https://mandmvinyl.com/assets/img/products/rabbit-skins-toddler-sweatshirt-1-400.webp", "price": "$11.00"}, {"id": 56713, "name": "Adhesive Transfer Tape", "img": "https://mandmvinyl.com/assets/img/products/adhesive-transfer-tape-1-yard-1-400.webp", "price": "$1.50"}, {"id": 56232, "name": "Squeegee", "img": "https://mandmvinyl.com/assets/img/products/squeegee-1-400.webp", "price": "$1.00"}, {"id": 56227, "name": "Weeding Pen", "img": "https://mandmvinyl.com/assets/img/products/weeding-pen-1-400.webp", "price": "$6.99"}, {"id": 53906, "name": "Replacement Blades (5PK)", "img": "https://mandmvinyl.com/assets/img/products/replacement-blades-5pk-1-400.webp", "price": "$5.99"}, {"id": 53889, "name": "12\u00d712 Mat", "img": "https://mandmvinyl.com/assets/img/products/12x12-mat-1-400.webp", "price": "$3.99"}, {"id": 53470, "name": "Sublimation Handkerchief", "img": "https://mandmvinyl.com/assets/img/products/sublimation-handkerchief-1-400.webp", "price": "$1.00"}];
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const visible = (s) => s.replace(/\*/g, '').length;
+const stars = (s, tag) => esc(s).replace(/\*([^*]+)\*/g, `<${tag}>$1</${tag}>`).replace(/\*/g, '');
+const ARROW = ' <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
+const FMT = {
+  plain: (v) => esc(v),
+  em: (v) => stars(v, 'em'),
+  b: (v) => stars(v, 'b'),
+  chip: (v) => esc(v).replace(/ · /g, ' <span aria-hidden="true">&middot;</span> '),
+  btn: (v) => esc(v) + ARROW,
+};
+const site = $('#site');
+let ready = false;
+const send = (m) => site.contentWindow && site.contentWindow.postMessage(Object.assign({ mm: m.mm }, m), '*');
+
+function toast(html) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = html;
+  $('#toasts').append(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+const ICONS = {
+  Today: '<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  Orders: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  'Gang Sheets': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8z"/>',
+  Social: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  Customers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+  Money: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  Homepage: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/>',
+  Settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  Guide: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+};
+$('#nav').innerHTML = Object.keys(ICONS).map((k) => `<a href="#" onclick="return false"${k === 'Homepage' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${k}${k === 'Homepage' ? '<em>New</em>' : ''}</a>`).join('');
+
+/* ---------- Preview frame ---------- */
+let size = 'desk';
+function fit() {
+  const f = $('#frame');
+  const W = f.clientWidth, H = f.clientHeight;
+  f.classList.toggle('phone', size === 'phone');
+  if (size === 'desk') {
+    const s = W / 1280;
+    Object.assign(site.style, { width: '1280px', height: H / s + 'px', transform: `scale(${s})`, left: '0', top: '0' });
+  } else {
+    const w = 390, h = Math.min(844, H - 40), s = Math.min(1, (H - 40) / h);
+    Object.assign(site.style, { width: w + 'px', height: h + 'px', transform: `scale(${s})`, left: Math.max(0, (W - w * s) / 2) + 'px', top: '20px' });
+  }
+}
+document.querySelectorAll('.tog button').forEach((b) => b.addEventListener('click', () => {
+  size = b.dataset.size;
+  document.querySelectorAll('.tog button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  fit();
+}));
+addEventListener('resize', fit);
+function mountPreview(where) {
+  const pv = $('#pv');
+  const host = $(where);
+  while (pv.firstChild) host.append(pv.firstChild);
+  pv.remove();
+  pv.id = 'pv-old';
+}
+function movePreview(where) {
+  const from = where === '#pv-home' ? '#pv-season' : '#pv-home';
+  const src = $(from), dst = $(where);
+  if (!src.childElementCount) return;
+  dst.append($('.pv-bar', src), $('#frame', src));
+  requestAnimationFrame(fit);
+}
+
+/* ---------- Option 1: words and photos ---------- */
+const GROUPS = [
+  { id: 'hero', title: 'Top of the page', note: 'The first thing people see', scroll: '.home-hero', fields: [
+    { k: 'chip', label: 'Small label', sel: '.home-chip', max: 40, fmt: 'chip', v: 'Same-day DTF · Baton Rouge, LA' },
+    { k: 'title', label: 'Headline', sel: '#home-title', max: 48, fmt: 'em', v: 'DTF printing, *same day*, in Baton Rouge.', hint: 'Put *stars* around words to make them green.' },
+    { k: 'sub', label: 'Short description', sel: '.home-hero__sub', max: 140, fmt: 'b', area: true, v: 'Build your gang sheet and order by *2 PM Monday to Friday*. We print it that day and you pick it up here.', hint: '*Stars* make words bold.' },
+    { k: 'cta', label: 'Button', sel: '#home-cta', max: 24, fmt: 'btn', v: 'Build a Gang Sheet' },
+  ], photos: true },
+  { id: 'doors', title: 'Who are you printing for?', note: 'Three cards', scroll: '#doors', fields: [
+    { k: 'd_h', label: 'Section headline', sel: '#doors-title', max: 40, fmt: 'plain', v: 'Who are you printing for?' },
+    { sub: 'Card 1' },
+    { k: 'd1_t', label: 'Tag', sel: '#doors .home-door-card:nth-child(1) .home-door-card__tag', max: 30, fmt: 'plain', v: 'Resellers and Decorators' },
+    { k: 'd1_h', label: 'Title', sel: '#doors .home-door-card:nth-child(1) h3', max: 34, fmt: 'plain', v: 'You press. We print.' },
+    { k: 'd1_p', label: 'Text', sel: '#doors .home-door-card:nth-child(1) p:not([class])', max: 120, fmt: 'plain', area: true, v: 'Same-day gang sheets for decorators who press their own shirts, with blanks, HTV and patches in the same shop.' },
+    { sub: 'Card 2' },
+    { k: 'd2_t', label: 'Tag', sel: '#doors .home-door-card:nth-child(2) .home-door-card__tag', max: 30, fmt: 'plain', v: 'Teams and Businesses' },
+    { k: 'd2_h', label: 'Title', sel: '#doors .home-door-card:nth-child(2) h3', max: 34, fmt: 'plain', v: 'One order for the whole group.' },
+    { k: 'd2_p', label: 'Text', sel: '#doors .home-door-card:nth-child(2) p:not([class])', max: 120, fmt: 'plain', area: true, v: 'Shirts, patches and transfers for your team, school or business, with one friendly quote.' },
+    { sub: 'Card 3' },
+    { k: 'd3_t', label: 'Tag', sel: '#doors .home-door-card:nth-child(3) .home-door-card__tag', max: 30, fmt: 'plain', v: 'Creators and DIY' },
+    { k: 'd3_h', label: 'Title', sel: '#doors .home-door-card:nth-child(3) h3', max: 34, fmt: 'plain', v: 'Start small, press at home.' },
+    { k: 'd3_p', label: 'Text', sel: '#doors .home-door-card:nth-child(3) p:not([class])', max: 120, fmt: 'plain', area: true, v: 'One sheet or a few feet of vinyl is fine. Our guides show you how to press it.' },
+  ] },
+  { id: 'meet', title: 'About the shop', note: 'Your story', scroll: '#shop-floor', fields: [
+    { k: 'm_e', label: 'Small label', sel: '#shop-floor .eyebrow', max: 32, fmt: 'plain', v: 'A shop you can walk into' },
+    { k: 'm_h', label: 'Headline', sel: '#meet-title', max: 48, fmt: 'plain', v: 'Locally owned in Baton Rouge since 2013.' },
+    { k: 'm_p', label: 'Text', sel: '#shop-floor .lead', max: 130, fmt: 'plain', area: true, v: 'Two printers, a real counter and an owner who answers the phone. Authorized Stahl’s dealer.' },
+  ] },
+  { id: 'visit', title: 'Visit us', note: 'Bottom of the page', scroll: '#visit', fields: [
+    { k: 'v_h', label: 'Headline', sel: '#home-visit-title', max: 40, fmt: 'plain', v: 'Pick up here, or come say hi.' },
+  ], foot: 'Address, hours and the same-day cutoff come from Settings.' },
+];
+const TILES = [
+  [440, 317, 'Wide'], [200, 508, 'Tall'], [220, 258, 'Small'], [240, 293, 'Small'], [280, 298, 'Square'],
+  [280, 338, 'Square'], [400, 237, 'Wide'], [420, 286, 'Wide'], [420, 192, 'Banner'],
+].map(([w, h, shape], i) => ({ i: i + 1, w, h, shape }));
+const FIELDS = GROUPS.flatMap((g) => g.fields.filter((f) => f.k));
+const initial = () => ({ text: Object.fromEntries(FIELDS.map((f) => [f.k, f.v])), photos: Object.fromEntries(TILES.map((t) => [t.i, { src: LIBRARY[t.i - 1].src, pos: '50% 50%' }])) });
+let published = initial();
+let draft = structuredClone(published);
+const history = [{ when: 'Dec 1, 2026 at 3:18 PM', who: 'Chad', what: 'Launch version', snap: structuredClone(published) }];
+
+function renderGroups() {
+  $('#p1-groups').innerHTML = GROUPS.map((g, gi) => `
+    <details class="card grp" data-g="${g.id}"${gi === 0 ? ' open' : ''}>
+      <summary><span>${esc(g.title)} <small>· ${esc(g.note)}</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="grp-body">
+        ${g.fields.map((f) => f.sub ? `<p class="subhead">${f.sub}</p>` : `
+          <div class="fld" data-k="${f.k}">
+            <label for="f-${f.k}">${esc(f.label)} <span class="cnt" id="c-${f.k}"></span></label>
+            ${f.area ? `<textarea id="f-${f.k}" rows="3" maxlength="${f.max + 6}"></textarea>` : `<input id="f-${f.k}" maxlength="${f.max + 6}">`}
+            ${f.hint ? `<p class="hint">${f.hint.replace(/\*([^*]+)\*/g, '<b>*$1*</b>')}</p>` : ''}
+            <p class="err" id="e-${f.k}" hidden></p>
+          </div>`).join('')}
+        ${g.photos ? `<p class="subhead">Photos</p><p class="hint" style="margin-top:-.5rem">Tap a photo to replace it. Each one is cropped to fit its spot.</p><div class="photos" id="photos"></div>` : ''}
+        ${g.foot ? `<p class="hint">${g.foot}</p>` : ''}
+      </div>
+    </details>`).join('');
+  GROUPS.forEach((g) => {
+    const d = $(`details[data-g="${g.id}"]`);
+    d.addEventListener('toggle', () => { if (d.open) send({ mm: 'scroll', sel: g.scroll }); });
+    d.addEventListener('focusin', () => send({ mm: 'scroll', sel: g.scroll }));
+  });
+  FIELDS.forEach((f) => {
+    const el = $('#f-' + f.k);
+    el.value = draft.text[f.k];
+    el.addEventListener('input', () => { draft.text[f.k] = el.value; applyField(f); refresh(); });
+  });
+  renderPhotos();
+}
+function renderPhotos() {
+  $('#photos').innerHTML = TILES.map((t) => {
+    const p = draft.photos[t.i];
+    return `<button class="ph${p.src !== published.photos[t.i].src || p.pos !== published.photos[t.i].pos ? ' changed' : ''}" data-tile="${t.i}" aria-label="Replace photo ${t.i}"><img src="${p.src}" style="object-position:${p.pos}" alt=""><span>${t.shape}</span></button>`;
+  }).join('');
+  document.querySelectorAll('#photos .ph').forEach((b) => b.addEventListener('click', () => openPicker(+b.dataset.tile)));
+}
+function applyField(f, quiet) { send({ mm: 'text', sel: f.sel, html: FMT[f.fmt](draft.text[f.k]), quiet }); }
+function applyPhoto(i, quiet) { const p = draft.photos[i]; send({ mm: 'img', sel: `.home-t${i} img`, src: p.src, pos: p.pos, quiet }); }
+function applyAll() { FIELDS.forEach((f) => applyField(f, true)); TILES.forEach((t) => applyPhoto(t.i, true)); }
+function changes() {
+  let n = 0;
+  FIELDS.forEach((f) => { if (draft.text[f.k] !== published.text[f.k]) n++; });
+  TILES.forEach((t) => { const a = draft.photos[t.i], b = published.photos[t.i]; if (a.src !== b.src || a.pos !== b.pos) n++; });
+  return n;
+}
+function refresh() {
+  let bad = 0;
+  FIELDS.forEach((f) => {
+    const v = draft.text[f.k], n = visible(v), c = $('#c-' + f.k), e = $('#e-' + f.k), box = c.closest('.fld');
+    c.textContent = `${n} / ${f.max}`;
+    c.className = 'cnt' + (n > f.max ? ' over' : n >= f.max * 0.9 ? ' warn' : '');
+    const over = n > f.max, empty = !v.trim();
+    box.classList.toggle('bad', over || empty);
+    e.hidden = !(over || empty);
+    e.textContent = empty ? 'This can’t be blank.' : over ? `${n - f.max} character${n - f.max === 1 ? '' : 's'} too long for this spot.` : '';
+    if (over || empty) bad++;
+  });
+  const n = changes();
+  const pill = $('#p1-state');
+  pill.classList.toggle('dirty', n > 0);
+  pill.querySelector('span').textContent = n ? `${n} change${n === 1 ? '' : 's'} not live yet` : 'Everything is live';
+  $('#p1-undo').disabled = !n;
+  $('#p1-publish').disabled = !n || bad > 0;
+  $('#p1-publish').title = bad ? 'Fix the boxes marked in red first' : '';
+}
+function renderHistory() {
+  $('#p1-hist').innerHTML = history.map((h, i) => `<li class="${i === 0 ? 'cur' : ''}"><div><b>${esc(h.what)}</b><small>${esc(h.when)} · ${esc(h.who)}</small></div>${i === 0 ? '<span class="tag live">Live</span>' : `<button class="btn ghost sm" data-restore="${i}">Restore</button>`}</li>`).join('');
+  document.querySelectorAll('[data-restore]').forEach((b) => b.addEventListener('click', () => {
+    draft = structuredClone(history[+b.dataset.restore].snap);
+    FIELDS.forEach((f) => ($('#f-' + f.k).value = draft.text[f.k]));
+    renderPhotos(); applyAll(); refresh();
+    toast('Old version loaded into the preview. <b>Publish</b> to put it back on the site.');
+  }));
+}
+function summary() {
+  const parts = [];
+  FIELDS.forEach((f) => { if (draft.text[f.k] !== published.text[f.k]) parts.push(f.label.toLowerCase()); });
+  const ph = TILES.filter((t) => draft.photos[t.i].src !== published.photos[t.i].src || draft.photos[t.i].pos !== published.photos[t.i].pos).length;
+  if (ph) parts.push(`${ph} photo${ph === 1 ? '' : 's'}`);
+  const s = [...new Set(parts)];
+  return 'Changed ' + (s.length > 3 ? s.slice(0, 3).join(', ') + ' and more' : s.join(', '));
+}
+$('#p1-publish').addEventListener('click', () => {
+  const now = new Date();
+  history.unshift({ when: now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' at ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), who: 'Desiree', what: summary(), snap: structuredClone(draft) });
+  published = structuredClone(draft);
+  renderHistory(); renderPhotos(); refresh();
+  toast('<b>Published.</b> Your changes will be live on mandmvinyl.com in about 2 minutes.');
+});
+$('#p1-undo').addEventListener('click', () => {
+  draft = structuredClone(published);
+  FIELDS.forEach((f) => ($('#f-' + f.k).value = draft.text[f.k]));
+  renderPhotos(); applyAll(); refresh();
+  toast('Changes undone. The preview matches the live site again.');
+});
+
+/* Photo picker */
+let pickTile = 0, picked = null, pos = [50, 50];
+function openPicker(i) {
+  pickTile = i;
+  $('#m-title').textContent = `Replace photo ${i}`;
+  $('#m-sub').textContent = `This spot is ${TILES[i - 1].shape.toLowerCase()}. Photos too small to look sharp are blocked.`;
+  $('#m-body').innerHTML = `<div class="lib">
+      <button class="upl" id="m-upload">+ Upload from phone or computer</button>
+      ${LIBRARY.map((p, k) => {
+        const small = p.w && p.w < 1200;
+        return `<button data-k="${k}"${small ? ' disabled title="Too small to look sharp"' : ''}><img src="${p.thumb}" alt="${esc(p.name)}" loading="lazy">${small ? `<span class="bad">Too small (${p.w} px)</span>` : ''}</button>`;
+      }).join('')}
+    </div>`;
+  $('#m-upload').addEventListener('click', () => toast('In the real version this opens your camera roll or computer files.'));
+  document.querySelectorAll('#m-body .lib [data-k]').forEach((b) => b.addEventListener('click', () => focusStep(LIBRARY[+b.dataset.k])));
+  $('#modal').hidden = false;
+}
+function focusStep(p) {
+  picked = p; pos = [50, 50];
+  const t = TILES[pickTile - 1];
+  $('#m-title').textContent = 'What matters in this photo?';
+  $('#m-sub').textContent = 'Tap the part that should always show. The crop on the right is exactly what the homepage will show.';
+  $('#m-body').innerHTML = `<div class="focus">
+      <div class="focus-img" id="fi"><img src="${p.src}" alt=""><span class="focus-dot" id="fd" style="left:50%;top:50%"></span></div>
+      <div class="focus-side">
+        <div class="crop" id="crop" style="aspect-ratio:${t.w}/${t.h};background-image:url('${p.src}');background-position:50% 50%"></div>
+        <div class="ok">✓ Sharp enough for this spot</div>
+        <p>${esc(t.shape)} spot on the homepage. The design adds the rounded corners and spacing for you.</p>
+        <div class="pub"><button class="btn ghost" id="f-back">Pick another</button><button class="btn mint" id="f-use">Use this photo</button></div>
+      </div>
+    </div>`;
+  $('#fi').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    pos = [Math.round(((e.clientX - r.left) / r.width) * 100), Math.round(((e.clientY - r.top) / r.height) * 100)];
+    Object.assign($('#fd').style, { left: pos[0] + '%', top: pos[1] + '%' });
+    $('#crop').style.backgroundPosition = `${pos[0]}% ${pos[1]}%`;
+  });
+  $('#f-back').addEventListener('click', () => openPicker(pickTile));
+  $('#f-use').addEventListener('click', () => {
+    draft.photos[pickTile] = { src: picked.src, pos: `${pos[0]}% ${pos[1]}%` };
+    $('#modal').hidden = true;
+    send({ mm: 'scroll', sel: '.home-hero' });
+    applyPhoto(pickTile); renderPhotos(); refresh();
+  });
+}
+$('#m-close').addEventListener('click', () => ($('#modal').hidden = true));
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') $('#modal').hidden = true; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#modal').hidden = true; });
+
+/* ---------- Option 2: seasonal spot ---------- */
+const byId = (id) => SHOP.find((p) => p.id === id) || SHOP[0];
+const SEASONS = [
+  { id: 'school', name: 'Back to School', color: '#2f55a4', start: '07-15', end: '08-31', eyebrow: 'Back to school', headline: 'Spirit wear, *ready day one*.', to: '08-10', unit: 'days to the first bell', big: '', blurb: 'Team names, mascots and teacher shirts. Order early and skip the August rush.', button: 'Shop school spirit', link: 'Plan a group order', picks: [67270, 61636], bg: 'school' },
+  { id: 'gameday', name: 'Game Day', color: '#5b2a91', start: '09-01', end: '11-20', eyebrow: 'Football season', headline: 'Dress for *game day*.', to: '', unit: 'is game day', big: 'Sat', blurb: 'Geaux Tigers patches, sequin footballs and team tees. Same-day DTF for the tailgate crew.', button: 'Shop game day', link: 'Plan a team order', picks: [65987, 66239], bg: 'gameday' },
+  { id: 'holidays', name: 'Holidays', color: '#a3192f', start: '11-21', end: '12-25', eyebrow: 'Holiday gifts', headline: 'Make it *merry*. Make it yourself.', to: '12-25', unit: 'days to Christmas', big: '', blurb: 'Santa patches, Christmas sequins and gift cards. Order by the 20th for pickup before Christmas.', button: 'Shop holiday', link: 'Gift cards', picks: [68852, 68823], bg: 'holidays' },
+  { id: 'mardi', name: 'Mardi Gras', color: '#1f6b45', start: '12-26', end: '02-09', eyebrow: 'Mardi Gras season', headline: 'Fat Tuesday is *February 9*, 2027.', to: '02-09', unit: 'days to Fat Tuesday', big: '', blurb: 'Our busy season runs from October through Mardi Gras. Build your sheets early.', button: 'Shop Mardi Gras', link: 'Plan your order', picks: [70038, 70050], bg: 'photo' },
+  { id: 'spring', name: 'Spring (your pick)', color: '#c47a1c', start: '02-10', end: '07-14', eyebrow: 'New this spring', headline: 'Fresh patches, *just landed*.', to: '', unit: 'arrivals every week', big: 'New', blurb: 'Crawfish season, graduations and Easter. See what came in this week.', button: 'Shop new arrivals', link: 'See all patches', picks: [70026, 70018], bg: 'mint' },
+];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const doy = (md) => { const [m, d] = md.split('-').map(Number); return (Date.UTC(2027, m - 1, d) - Date.UTC(2027, 0, 1)) / 864e5; };
+const tdoy = (Date.UTC(2027, today.getMonth(), today.getDate()) - Date.UTC(2027, 0, 1)) / 864e5;
+const inSeason = (s, x) => { const a = doy(s.start), b = doy(s.end); return a <= b ? x >= a && x <= b : x >= a || x <= b; };
+const fmtMD = (md) => { const [m, d] = md.split('-').map(Number); return `${MONTHS[m - 1]} ${d}`; };
+const nextDate = (md) => { const [m, d] = md.split('-').map(Number); let t = new Date(today.getFullYear(), m - 1, d); if (t < today) t = new Date(today.getFullYear() + 1, m - 1, d); return t; };
+const liveSeason = () => SEASONS.find((s) => inSeason(s, tdoy));
+const nextSeason = () => { const l = liveSeason(); return l ? SEASONS.find((s) => s.start === (() => { const [m, d] = l.end.split('-').map(Number); const n = new Date(2027, m - 1, d + 1); return String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); })()) : null; };
+let selSeason = (liveSeason() || SEASONS[0]).id;
+let showSpot = true;
+
+function seasonData(s) {
+  const days = s.to ? Math.max(0, Math.ceil((nextDate(s.to) - today) / 864e5)) : null;
+  return {
+    eyebrow: s.eyebrow, headline: stars(s.headline, 'em'), days: days !== null ? String(days) : s.big, unit: s.unit,
+    blurb: s.blurb, button: esc(s.button), link: s.link, bg: s.bg,
+    picks: s.picks.map((id) => { const p = byId(id); return { img: p.img, name: p.name, price: p.price }; }),
+  };
+}
+function applySeason(quiet) {
+  if (opt !== '2') return;
+  const s = SEASONS.find((x) => x.id === selSeason);
+  send({ mm: 'season', data: showSpot ? seasonData(s) : null, quiet });
+  const live = liveSeason();
+  $('#pv-label').innerHTML = showSpot ? `<b>Previewing: ${esc(s.name)}</b>${live && live.id === s.id ? ' (live now)' : ` (goes live ${fmtMD(s.start)})`}` : '<b>Seasonal spot hidden</b>';
+}
+function renderTimeline() {
+  $('#tl-months').innerHTML = MONTHS.map((m) => `<span>${m}</span>`).join('');
+  const segs = [];
+  SEASONS.forEach((s) => {
+    const a = doy(s.start), b = doy(s.end) + 1;
+    const parts = a < b ? [[a, b]] : [[a, 365], [0, b]];
+    parts.forEach(([x, y]) => segs.push(`<button class="tl-seg${s.id === selSeason ? ' sel' : ''}" data-s="${s.id}" style="left:${(x / 365) * 100}%;width:calc(${((y - x) / 365) * 100}% - 3px);background:${s.color}" title="${esc(s.name)}: ${fmtMD(s.start)} to ${fmtMD(s.end)}">${esc(s.name)}</button>`));
+  });
+  segs.push(`<span class="tl-today" style="left:${(tdoy / 365) * 100}%"><b>Today</b></span>`);
+  $('#tl-bar').innerHTML = segs.join('');
+  document.querySelectorAll('.tl-seg').forEach((b) => b.addEventListener('click', () => selectSeason(b.dataset.s)));
+}
+function renderSeasonList() {
+  const live = liveSeason(), nxt = nextSeason();
+  $('#s-list').innerHTML = SEASONS.map((s) => `<button class="season" aria-pressed="${s.id === selSeason}" data-s="${s.id}"><i style="background:${s.color}"></i><div><b>${esc(s.name)}</b><small>${fmtMD(s.start)} to ${fmtMD(s.end)}</small></div>${live && live.id === s.id ? '<span class="tag live">Live now</span>' : nxt && nxt.id === s.id ? '<span class="tag next">Up next</span>' : '<span class="tag">Scheduled</span>'}</button>`).join('');
+  document.querySelectorAll('.season').forEach((b) => b.addEventListener('click', () => selectSeason(b.dataset.s)));
+}
+const SF = [
+  { k: 'eyebrow', label: 'Small label', max: 32 },
+  { k: 'headline', label: 'Headline', max: 44, hint: 'Put *stars* around words to make them green.' },
+  { k: 'blurb', label: 'Short description', max: 130, area: true },
+  { k: 'button', label: 'Button', max: 22 },
+  { k: 'link', label: 'Second link', max: 24 },
+];
+function renderSeasonEditor() {
+  const s = SEASONS.find((x) => x.id === selSeason);
+  const opts = (sel) => SHOP.map((p) => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${esc(p.name)} ${p.price ? '· ' + p.price : ''}</option>`).join('');
+  $('#s-edit').innerHTML = `
+    <h3>${esc(s.name)}</h3>
+    <p class="sub" style="margin-bottom:1rem">Words have limits so they always fit the design.</p>
+    <div class="grp-body" style="padding:0">
+      <div class="row2">
+        <div class="fld"><label for="s-start">Goes live</label><input type="text" id="s-start" value="${fmtMD(s.start)}" readonly></div>
+        <div class="fld"><label for="s-end">Comes down</label><input type="text" id="s-end" value="${fmtMD(s.end)}" readonly></div>
+      </div>
+      ${SF.map((f) => `<div class="fld" data-k="${f.k}"><label for="s-${f.k}">${f.label} <span class="cnt" id="sc-${f.k}"></span></label>${f.area ? `<textarea id="s-${f.k}" rows="3" maxlength="${f.max + 6}"></textarea>` : `<input id="s-${f.k}" maxlength="${f.max + 6}">`}${f.hint ? `<p class="hint">${f.hint.replace(/\*([^*]+)\*/g, '<b>*$1*</b>')}</p>` : ''}<p class="err" id="se-${f.k}" hidden></p></div>`).join('')}
+      <div class="row2">
+        <div class="fld"><label for="s-count">Big number</label><select id="s-count"><option value="date"${s.to ? ' selected' : ''}>Count down to ${s.to ? fmtMD(s.to) : 'a date'}</option><option value="text"${!s.to ? ' selected' : ''}>Short word${s.big ? ` ("${esc(s.big)}")` : ''}</option></select></div>
+        <div class="fld"><label for="s-unit">Under the number <span class="cnt" id="sc-unit"></span></label><input id="s-unit" maxlength="34" value="${esc(s.unit)}"></div>
+      </div>
+      <p class="subhead">Two featured products</p>
+      ${s.picks.map((id, i) => `<div class="fld"><div class="pick"><img id="s-pimg${i}" src="${byId(id).img}" alt=""><select id="s-pick${i}">${opts(id)}</select></div></div>`).join('')}
+      <div class="fld"><label for="s-bg">Background</label><select id="s-bg">
+        <option value="photo"${s.bg === 'photo' ? ' selected' : ''}>Mardi Gras lights photo</option>
+        <option value="${s.bg === 'photo' ? 'mint' : s.bg}"${s.bg !== 'photo' ? ' selected' : ''}>Season colors</option>
+        <option value="black">Plain black</option>
+      </select></div>
+    </div>`;
+  SF.forEach((f) => {
+    const el = $('#s-' + f.k);
+    el.value = s[f.k];
+    el.addEventListener('input', () => { s[f.k] = el.value; countSeason(s); applySeason(); });
+    el.addEventListener('focus', () => send({ mm: 'scroll', sel: '#mardi-gras' }));
+  });
+  $('#s-unit').addEventListener('input', (e) => { s.unit = e.target.value; countSeason(s); applySeason(); });
+  [0, 1].forEach((i) => $('#s-pick' + i).addEventListener('change', (e) => { s.picks[i] = +e.target.value; $('#s-pimg' + i).src = byId(s.picks[i]).img; applySeason(); }));
+  $('#s-bg').addEventListener('change', (e) => { s.bg = e.target.value; applySeason(); });
+  $('#s-count').addEventListener('change', (e) => { if (e.target.value === 'text') { s._to = s.to || s._to; s.to = ''; s.big = s.big || 'New'; } else { s.to = s.to || s._to || s.end; } applySeason(); });
+  countSeason(s);
+}
+function countSeason(s) {
+  [...SF, { k: 'unit', max: 28 }].forEach((f) => {
+    const n = visible(s[f.k] || ''), c = $('#sc-' + f.k);
+    c.textContent = `${n} / ${f.max}`;
+    c.className = 'cnt' + (n > f.max ? ' over' : n >= f.max * 0.9 ? ' warn' : '');
+    const e = $('#se-' + f.k);
+    if (e) { e.hidden = n <= f.max; e.textContent = `${n - f.max} character${n - f.max === 1 ? '' : 's'} too long for this spot.`; c.closest('.fld').classList.toggle('bad', n > f.max); }
+  });
+}
+function selectSeason(id) {
+  selSeason = id;
+  renderTimeline(); renderSeasonList(); renderSeasonEditor(); applySeason();
+  send({ mm: 'scroll', sel: '#mardi-gras' });
+}
+$('#s-show').addEventListener('change', (e) => { showSpot = e.target.checked; applySeason(); if (showSpot) send({ mm: 'scroll', sel: '#mardi-gras' }); });
+$('#s-add').addEventListener('click', () => toast('In the real version you name it, pick dates, and fill in the same boxes.'));
+$('#p2-publish').addEventListener('click', () => {
+  const live = liveSeason(), nxt = nextSeason();
+  toast(`<b>Saved.</b> ${live ? esc(live.name) + ' is on the homepage now' : 'Nothing is scheduled for today'}${nxt ? `, and ${esc(nxt.name)} switches on by itself ${fmtMD(nxt.start)}.` : '.'}`);
+});
+
+/* ---------- Option switch ---------- */
+let opt = '1';
+function setOpt(o) {
+  opt = o;
+  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-selected', b.dataset.opt === o));
+  $('#opt1').hidden = o !== '1';
+  $('#opt2').hidden = o !== '2';
+  movePreview(o === '1' ? '#pv-home' : '#pv-season');
+  if (o === '1') { $('#pv-label').innerHTML = '<b>Live preview</b> of mandmvinyl.com'; send({ mm: 'scroll', sel: '.home-hero' }); }
+  else { applySeason(true); send({ mm: 'scroll', sel: '#mardi-gras' }); }
+}
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setOpt(b.dataset.opt)));
+
+addEventListener('message', (e) => {
+  if (e.data && e.data.mmReady) {
+    ready = true;
+    applyAll();
+    applySeason(true);
+    fit();
+    if (opt === '2') send({ mm: 'scroll', sel: '#mardi-gras', instant: true });
+  }
+});
+
+mountPreview('#pv-home');
+renderGroups(); refresh(); renderHistory();
+renderTimeline(); renderSeasonList(); renderSeasonEditor();
+requestAnimationFrame(fit);
+if (location.hash === '#2') setOpt('2');
+</script>
+</body>
+</html>
