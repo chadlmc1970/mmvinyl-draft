@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Homepage | M&amp;M Vinyl Owner Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+
+:root{--ink:#060606;--mute:#5c5c5c;--line:#e4e9e6;--bg:#f5f7f6;--card:#fff;--mint:#92d1a9;--mint-deep:#1f6b45;--mint-tint:#effff5;--mint-line:#cfe9da;--peach:#ffbc7d;--peach-tint:#fff3e6;--amber:#6b3f00;--red:#cf2e2e;--r:14px;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.mock{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding:.7rem 1.25rem;background:var(--ink);color:#fff}
+.mock p{margin:0;font-size:.875rem;color:#cfcfcf}
+.mock p b{color:var(--mint);font-weight:600}
+.seg{display:flex;gap:.25rem;padding:.25rem;border-radius:999px;background:#1d1d1d}
+.seg button{border:0;border-radius:999px;padding:.5rem 1rem;background:transparent;color:#cfcfcf;font-weight:600;font-size:.875rem}
+.seg button[aria-selected="true"]{background:var(--mint);color:var(--ink)}
+.od-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1.5rem;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand img{width:32px;height:32px;border-radius:50%}
+.brand b{font-size:1rem}
+.brand span{color:var(--mute);font-size:.875rem;padding-left:.6rem;border-left:1px solid var(--line)}
+.od-top a{color:var(--mute);font-size:.875rem;text-decoration:none}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 110px)}
+.side{padding:1.5rem .75rem;border-right:1px solid var(--line);background:#fff}
+.nav{display:grid;gap:.15rem}
+.nav a{display:flex;align-items:center;gap:.7rem;min-height:2.5rem;padding:.35rem .8rem;border-radius:.8rem;color:var(--mute);font-weight:500;text-decoration:none}
+.nav a svg{width:1.2rem;height:1.2rem;flex:none}
+.nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.nav a[aria-current="page"] svg{color:var(--mint)}
+.nav em{margin-left:auto;padding:0 .45rem;border-radius:999px;background:var(--mint);color:var(--ink);font-size:.72rem;font-style:normal;font-weight:700}
+.main{padding:0 1.75rem 3rem;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding:1.75rem 0 1.25rem}
+.head h1{margin:0;font-size:clamp(1.9rem,1.5rem + 1.2vw,2.5rem);line-height:1.05;letter-spacing:-.03em}
+.head p{margin:.4rem 0 0;color:var(--mute)}
+.pub{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:999px;background:var(--mint-tint);border:1px solid var(--mint-line);color:var(--mint-deep);font-size:.8rem;font-weight:600}
+.pill i{width:.5rem;height:.5rem;border-radius:50%;background:var(--mint-deep)}
+.pill.dirty{background:var(--peach-tint);border-color:#ffd9b3;color:var(--amber)}
+.pill.dirty i{background:var(--peach)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.5rem;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:.9rem}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:2rem;padding:.3rem .8rem;font-size:.8rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.work{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.col{display:grid;gap:1rem;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem}
+.card h3{margin:0 0 .2rem;font-size:1rem}
+.card .sub{margin:0;color:var(--mute);font-size:.85rem}
+.lock{display:flex;gap:.75rem;background:#fafbfa}
+.lock svg{flex:none;width:1.25rem;height:1.25rem;color:var(--mint-deep);margin-top:.1rem}
+.lock p{margin:0;font-size:.85rem;color:var(--mute)}
+.lock b{color:var(--ink)}
+details.grp{padding:0;overflow:hidden}
+details.grp>summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem 1.2rem;cursor:pointer;list-style:none;font-weight:600}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary small{color:var(--mute);font-weight:500;font-size:.8rem}
+details.grp>summary .chev{transition:transform .2s;color:var(--mute)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+.grp-body{display:grid;gap:1rem;padding:0 1.2rem 1.2rem}
+.fld{display:grid;gap:.3rem}
+.fld label{display:flex;justify-content:space-between;gap:.5rem;font-size:.82rem;font-weight:600}
+.cnt{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.cnt.warn{color:var(--amber)}
+.cnt.over{color:var(--red);font-weight:700}
+.fld input,.fld textarea,.fld select{width:100%;padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.fld textarea{resize:vertical;min-height:4.4rem}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--mint-deep);box-shadow:0 0 0 3px var(--mint-tint)}
+.fld.bad input,.fld.bad textarea{border-color:var(--red);box-shadow:0 0 0 3px #fde8e8}
+.hint{margin:0;color:var(--mute);font-size:.78rem}
+.err{margin:0;color:var(--red);font-size:.78rem;font-weight:600}
+.subhead{margin:.25rem 0 -.25rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:0;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:.35rem;bottom:.35rem;padding:.1rem .45rem;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font-size:.68rem;font-weight:600}
+.ph:hover::after,.ph:focus-visible::after{content:"Replace";position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,6,6,.55);color:#fff;font-weight:700;font-size:.85rem}
+.ph.changed{outline:3px solid var(--mint);outline-offset:-3px}
+.hist{display:grid;gap:.5rem;margin:.75rem 0 0;padding:0;list-style:none}
+.hist li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;font-size:.85rem}
+.hist li small{display:block;color:var(--mute)}
+.hist li.cur{background:var(--mint-tint);border-color:var(--mint-line)}
+.pv{position:sticky;top:4.25rem;display:grid;gap:.6rem;min-width:0}
+.pv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.pv-bar p{margin:0;font-size:.85rem;color:var(--mute)}
+.pv-bar p b{color:var(--ink)}
+.tog{display:flex;gap:.2rem;padding:.2rem;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.tog button{border:0;border-radius:999px;padding:.35rem .85rem;background:transparent;font-size:.8rem;font-weight:600;color:var(--mute)}
+.tog button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.frame{position:relative;height:calc(100vh - 13rem);min-height:520px;border-radius:var(--r);border:1px solid var(--line);background:#fff;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.frame.phone{background:#e9edeb}
+.frame.phone iframe{border-radius:28px;box-shadow:0 0 0 10px #111,0 18px 40px rgba(0,0,0,.25)}
+.frame-url{position:absolute;top:.6rem;left:50%;transform:translateX(-50%);z-index:2;padding:.2rem .8rem;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line);font-size:.72rem;color:var(--mute);pointer-events:none}
+.frame.phone .frame-url{display:none}
+.timeline{position:relative;margin-top:.9rem}
+.tl-months{display:grid;grid-template-columns:repeat(12,1fr);font-size:.7rem;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tl-months span{padding:0 0 .35rem .3rem;border-left:1px solid var(--line)}
+.tl-bar{position:relative;height:2.6rem;border-radius:10px;background:repeating-linear-gradient(90deg,#f0f3f1 0 8.333%,#f7f9f8 8.333% 16.666%);overflow:hidden}
+.tl-seg{position:absolute;top:.3rem;bottom:.3rem;border-radius:7px;border:0;padding:0 .5rem;color:#fff;font-size:.72rem;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-seg.sel{box-shadow:0 0 0 3px var(--ink) inset}
+.tl-today{position:absolute;top:-.2rem;bottom:-.2rem;width:2px;background:var(--red);z-index:2}
+.tl-today b{position:absolute;bottom:-1.25rem;left:50%;transform:translateX(-50%);font-size:.68rem;color:var(--red);white-space:nowrap}
+.seasons{display:grid;gap:.5rem}
+.season{display:flex;align-items:center;gap:.75rem;width:100%;padding:.65rem .75rem;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.season[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.season i{flex:none;width:.8rem;height:.8rem;border-radius:50%}
+.season div{flex:1;min-width:0}
+.season b{display:block;font-size:.9rem}
+.season small{color:var(--mute);font-size:.78rem}
+.tag{flex:none;padding:.15rem .55rem;border-radius:999px;font-size:.7rem;font-weight:700;background:#f0f3f1;color:var(--mute)}
+.tag.live{background:var(--mint);color:var(--ink)}
+.tag.next{background:var(--peach-tint);color:var(--amber)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.pick{display:flex;gap:.6rem;align-items:center}
+.pick img{width:3rem;height:3rem;border-radius:8px;object-fit:cover;border:1px solid var(--line);flex:none}
+.switch{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.88rem}
+.switch input{width:2.6rem;height:1.5rem;appearance:none;border-radius:999px;background:#d5dbd8;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;transition:left .2s}
+.switch input:checked{background:var(--mint-deep)}
+.switch input:checked::after{left:1.3rem}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(6,6,6,.55)}
+.modal-box{width:min(880px,100%);max-height:calc(100vh - 2rem);overflow:auto;background:#fff;border-radius:18px;padding:1.25rem 1.4rem 1.4rem}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.modal-head h2{margin:0;font-size:1.25rem}
+.modal-head p{margin:.25rem 0 0;color:var(--mute);font-size:.85rem}
+.x{border:0;background:#f0f3f1;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.2rem;line-height:1}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}
+.lib button{position:relative;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#eee}
+.lib img{width:100%;height:100%;object-fit:cover;display:block}
+.lib button:disabled{cursor:not-allowed}
+.lib button:disabled img{filter:grayscale(1) blur(1px);opacity:.55}
+.lib .bad{position:absolute;inset:auto .3rem .3rem .3rem;padding:.2rem .35rem;border-radius:6px;background:var(--red);color:#fff;font-size:.66rem;font-weight:700;line-height:1.2}
+.upl{display:flex;align-items:center;justify-content:center;gap:.5rem;aspect-ratio:1;border:2px dashed var(--mint-line)!important;background:var(--mint-tint)!important;color:var(--mint-deep);font-weight:700;font-size:.8rem;text-align:center;padding:.5rem!important}
+.focus{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.focus-img{position:relative;border-radius:12px;overflow:hidden;cursor:crosshair;background:#111}
+.focus-img img{display:block;width:100%;height:auto}
+.focus-dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink),0 0 0 9999px rgba(0,0,0,.18);pointer-events:none}
+.crop{border-radius:10px;overflow:hidden;border:1px solid var(--line);background-size:cover}
+.focus-side{display:grid;gap:.75rem}
+.focus-side p{margin:0;font-size:.85rem;color:var(--mute)}
+.ok{display:flex;gap:.5rem;align-items:center;padding:.5rem .7rem;border-radius:10px;background:var(--mint-tint);color:var(--mint-deep);font-size:.8rem;font-weight:600}
+.toasts{position:fixed;right:1.25rem;bottom:1.25rem;z-index:60;display:grid;gap:.5rem}
+.toast{max-width:360px;padding:.8rem 1rem;border-radius:12px;background:var(--ink);color:#fff;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:in .25s ease}
+.toast b{color:var(--mint)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:1100px){.work{grid-template-columns:1fr}.pv{position:static}.frame{height:70vh}}
+@media (max-width:760px){.shell{grid-template-columns:1fr}.side{display:none}.main{padding:0 1rem 2rem}.mock{padding:.6rem 1rem}.od-top{padding:.6rem 1rem}.focus{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+.wrap{max-width:1500px;margin:0 auto;padding:1.25rem}
+.cols{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:1.25rem;align-items:start}
+.cols>.col{min-width:0}
+.stick{position:sticky;top:1rem}
+.banner{background:var(--ink);color:#fff;padding:.6rem 1.25rem;font-size:.875rem}
+.banner b{color:var(--mint)}
+.frame iframe{border:0;display:block;transform-origin:0 0}
+.frame{overflow:hidden;position:relative}
+.season{width:100%}
+.warnline{color:var(--amber);font-size:.8125rem;margin-top:.5rem}
+.look-mode{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}.stick{position:static}}
+
+</style>
+</head>
+<body>
+<div class="banner" id="demo-note" hidden><b>Preview for review.</b> Publish saves in this browser only. Nothing here changes mandmvinyl.com.</div>
+<header class="od-top">
+  <div class="brand"><img src="https://mandmvinyl.com/assets/img/brand/badge-official.jpg" alt=""><b>M&amp;M Vinyl</b><span>Owner Dashboard</span></div>
+  <a href="/owner-dashboard/" id="back">Back to the dashboard</a>
+</header>
+<div class="wrap">
+  <header class="head">
+    <div><h1>Homepage</h1><p>Change the words, photos and holiday look. Logo, colors, fonts and layout stay the same.</p></div>
+    <div class="pub">
+      <span class="pill" id="state"><i></i><span>Loading</span></span>
+      <button class="btn ghost" id="undo" disabled>Undo changes</button>
+      <button class="btn mint" id="publish" disabled>Publish</button>
+    </div>
+  </header>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Holiday look</h3>
+        <p class="sub">Changes one section of the homepage: the one below the shop grid. Your words and photos stay.</p>
+        <label class="sr" for="mode">What shows on the site</label>
+        <select id="mode" class="look-mode"></select>
+        <p class="hint" id="mode-note"></p>
+        <div class="seasons" id="s-list"></div>
+        <p class="warnline" id="overlap" hidden></p>
+      </div>
+      <div class="card" id="s-edit" hidden></div>
+      <div id="groups" class="col"></div>
+      <div class="card"><h3>Published versions</h3><p class="sub">Every publish is saved. Load any version, then publish it.</p><ul class="hist" id="hist"></ul></div>
+    </div>
+    <div class="stick">
+      <div class="pv-bar">
+        <p id="pv-label"><b>Preview</b></p>
+        <div class="tog" role="group" aria-label="Preview size">
+          <button aria-pressed="true" data-size="desk">Computer</button>
+          <button aria-pressed="false" data-size="phone">Phone</button>
+        </div>
+      </div>
+      <div class="frame" id="frame"><iframe id="site" title="Homepage preview"></iframe></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-head"><div><h2 id="m-title">Choose a photo</h2><p id="m-sub"></p></div><button class="x" id="m-close" aria-label="Close">×</button></div>
+    <div id="m-body"></div>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+const DEFS = {"groups": [{"id": "hero", "title": "Top of the page", "note": "The first thing people see", "scroll": ".home-hero", "photos": true, "fields": [{"k": "chip", "label": "Small label", "sel": ".home-chip", "max": 40, "fmt": "chip"}, {"k": "title", "label": "Headline", "sel": "#home-title", "max": 48, "fmt": "em", "hint": "Put *stars* around words to make them green."}, {"k": "sub", "label": "Short description", "sel": ".home-hero__sub", "max": 140, "fmt": "b", "area": true, "hint": "*Stars* make words bold."}, {"k": "cta", "label": "Button", "sel": "#home-cta", "max": 24, "fmt": "btn"}]}, {"id": "doors", "title": "Who are you printing for?", "note": "Three cards", "scroll": "#doors", "fields": [{"k": "d_h", "label": "Section headline", "sel": "#doors-title", "max": 40, "fmt": "plain"}, {"k": "d1_t", "head": "Card 1", "label": "Tag", "sel": "#doors .home-door-card:nth-child(1) .home-door-card__tag", "max": 30, "fmt": "plain"}, {"k": "d1_h", "label": "Title", "sel": "#doors .home-door-card:nth-child(1) h3", "max": 34, "fmt": "plain"}, {"k": "d1_p", "label": "Text", "sel": "#doors .home-door-card:nth-child(1) p:not([class])", "max": 120, "fmt": "plain", "area": true}, {"k": "d2_t", "head": "Card 2", "label": "Tag", "sel": "#doors .home-door-card:nth-child(2) .home-door-card__tag", "max": 30, "fmt": "plain"}, {"k": "d2_h", "label": "Title", "sel": "#doors .home-door-card:nth-child(2) h3", "max": 34, "fmt": "plain"}, {"k": "d2_p", "label": "Text", "sel": "#doors .home-door-card:nth-child(2) p:not([class])", "max": 120, "fmt": "plain", "area": true}, {"k": "d3_t", "head": "Card 3", "label": "Tag", "sel": "#doors .home-door-card:nth-child(3) .home-door-card__tag", "max": 30, "fmt": "plain"}, {"k": "d3_h", "label": "Title", "sel": "#doors .home-door-card:nth-child(3) h3", "max": 34, "fmt": "plain"}, {"k": "d3_p", "label": "Text", "sel": "#doors .home-door-card:nth-child(3) p:not([class])", "max": 120, "fmt": "plain", "area": true}]}, {"id": "meet", "title": "About the shop", "note": "Your story", "scroll": "#shop-floor", "fields": [{"k": "m_e", "label": "Small label", "sel": "#shop-floor .eyebrow", "max": 32, "fmt": "plain"}, {"k": "m_h", "label": "Headline", "sel": "#meet-title", "max": 48, "fmt": "plain"}, {"k": "m_p", "label": "Text", "sel": "#shop-floor .lead", "max": 130, "fmt": "plain", "area": true}]}, {"id": "visit", "title": "Visit us", "note": "Bottom of the page", "scroll": "#visit", "fields": [{"k": "v_h", "label": "Headline", "sel": "#home-visit-title", "max": 40, "fmt": "plain"}]}], "tiles": [[440, 317, "Wide"], [200, 508, "Tall"], [220, 258, "Small"], [240, 293, "Small"], [280, 298, "Square"], [280, 338, "Square"], [400, 237, "Wide"], [420, 286, "Wide"], [420, 192, "Banner"]], "minPhotoWidth": 800, "lookFields": [{"k": "eyebrow", "label": "Small label", "max": 32}, {"k": "headline", "label": "Headline", "max": 44, "hint": "Put *stars* around words to make them green."}, {"k": "blurb", "label": "Short description", "max": 130, "area": true}, {"k": "button", "label": "Button", "max": 22}, {"k": "link", "label": "Second link", "max": 24}, {"k": "big", "label": "Short word (used when there is no countdown)", "max": 6}, {"k": "unit", "label": "Words under the big number", "max": 34}], "bgs": {"photo": "Mardi Gras lights photo", "holidays": "Holiday red and green", "gameday": "Purple and gold", "school": "Blue and gold", "mint": "Shop mint", "black": "Plain black"}, "pages": {"/shop/": "Shop", "/shop/mardi-gras/": "Shop: Mardi Gras", "/shop/gift-cards/": "Gift cards", "/dtf-gang-sheets/": "DTF gang sheets", "/teams-and-businesses/": "Teams and businesses", "/resellers/": "Resellers", "/learn/mardi-gras-prep/": "Mardi Gras guide"}, "seasons": [{"id": "school", "name": "Back to School", "color": "#2f55a4", "start": "07-15", "end": "08-31", "eyebrow": "Back to school", "headline": "Spirit wear, *ready day one*.", "to": "08-10", "unit": "days to the first bell", "big": "", "blurb": "Team names, mascots and teacher shirts. Order early and skip the August rush.", "button": "Shop school spirit", "buttonHref": "/shop/", "link": "Plan a group order", "linkHref": "/teams-and-businesses/", "picks": [61636, 66239], "bg": "school"}, {"id": "gameday", "name": "Game Day", "color": "#5b2a91", "start": "09-01", "end": "11-20", "eyebrow": "Football season", "headline": "Dress for *game day*.", "to": "", "unit": "is game day", "big": "Sat", "blurb": "Geaux Tigers patches, sequin footballs and team tees. Same-day DTF for the tailgate crew.", "button": "Shop game day", "buttonHref": "/shop/", "link": "Plan a team order", "linkHref": "/teams-and-businesses/", "picks": [65987, 66239], "bg": "gameday"}, {"id": "holidays", "name": "Holidays", "color": "#a3192f", "start": "11-21", "end": "12-25", "eyebrow": "Holiday gifts", "headline": "Make it *merry*. Make it yourself.", "to": "12-25", "unit": "days to Christmas", "big": "", "blurb": "Santa patches, Christmas sequins and gift cards for your holiday projects.", "button": "Shop holiday", "buttonHref": "/shop/", "link": "Gift cards", "linkHref": "/shop/gift-cards/", "picks": [68852, 68823], "bg": "holidays"}, {"id": "mardi", "name": "Mardi Gras", "color": "#1f6b45", "start": "12-26", "end": "02-09", "eyebrow": "Mardi Gras season", "headline": "Fat Tuesday is *February 9*, 2027.", "to": "02-09", "unit": "days to Fat Tuesday", "big": "", "blurb": "Our busy season runs from October through Mardi Gras. Build your sheets early.", "button": "Shop Mardi Gras", "buttonHref": "/shop/mardi-gras/", "link": "Plan your order", "linkHref": "/learn/mardi-gras-prep/", "picks": [70038, 70050], "bg": "photo"}, {"id": "spring", "name": "Spring", "color": "#c47a1c", "start": "02-10", "end": "07-14", "eyebrow": "New this spring", "headline": "Fresh patches, *just landed*.", "to": "", "unit": "arrivals every week", "big": "New", "blurb": "Crawfish season, graduations and Easter. See what came in this week.", "button": "Shop new arrivals", "buttonHref": "/shop/", "link": "See all patches", "linkHref": "/shop/", "picks": [70026, 70018], "bg": "mint"}]};
+const LOOKCSS = ".home-mg.mmx-bg-holidays{background:radial-gradient(60% 80% at 15% 20%,#7d1426 0,transparent 60%),radial-gradient(60% 80% at 90% 85%,#0f5a33 0,transparent 60%),#050505!important}\n.home-mg.mmx-bg-gameday{background:radial-gradient(60% 80% at 15% 20%,#4b237d 0,transparent 60%),radial-gradient(55% 70% at 90% 80%,#a37a12 0,transparent 60%),#050505!important}\n.home-mg.mmx-bg-school{background:radial-gradient(60% 80% at 15% 20%,#14306b 0,transparent 60%),radial-gradient(55% 70% at 90% 80%,#b8860b 0,transparent 55%),#050505!important}\n.home-mg.mmx-bg-mint{background:radial-gradient(60% 80% at 15% 20%,#1f6b45 0,transparent 60%),radial-gradient(55% 70% at 90% 80%,#92d1a9 0,transparent 55%),#050505!important}\n.home-mg.mmx-bg-black{background:#050505!important}";
+const DEMO = {"page": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n<title>M&amp;M Vinyl | Same-Day DTF Printing in Baton Rouge<\/title>\n<meta name=\"description\" content=\"Same-day DTF printing in Baton Rouge. Build a gang sheet, order by 2 PM Mon to Fri, and pick it up here. HTV, blanks, patches and supplies too.\">\n<meta name=\"robots\" content=\"index, follow\">\n<link rel=\"canonical\" href=\"https://mandmvinyl.com/\">\n<meta name=\"theme-color\" content=\"#92D1A9\">\n<meta name=\"mm-root\" content=\"/\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"M&amp;M Vinyl\">\n<meta property=\"og:title\" content=\"M&amp;M Vinyl | Same-Day DTF Printing in Baton Rouge\">\n<meta property=\"og:description\" content=\"Same-day DTF printing in Baton Rouge. Build a gang sheet, order by 2 PM Mon to Fri, and pick it up here. HTV, blanks, patches and supplies too.\">\n<meta property=\"og:url\" content=\"https://mandmvinyl.com/\">\n<meta property=\"og:image\" content=\"https://mandmvinyl.com/assets/img/brand/og-default.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta property=\"og:image:alt\" content=\"M&amp;M Vinyl badge on black with mint lettering\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\"M&amp;M Vinyl | Same-Day DTF Printing in Baton Rouge\">\n<meta name=\"twitter:description\" content=\"Same-day DTF printing in Baton Rouge. Build a gang sheet, order by 2 PM Mon to Fri, and pick it up here. HTV, blanks, patches and supplies too.\">\n<meta name=\"twitter:image\" content=\"https://mandmvinyl.com/assets/img/brand/og-default.png\">\n<meta name=\"twitter:image:alt\" content=\"M&amp;M Vinyl badge on black with mint lettering\">\n<link rel=\"icon\" href=\"/assets/img/brand/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/assets/img/brand/apple-touch-icon.png\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap\" media=\"print\" onload=\"this.media='all'\">\n<noscript><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap\"><\/noscript>\n<link rel=\"stylesheet\" href=\"/css/site.css?v=606b00bb\">\n\n<script id=\"mm-config\" type=\"application/json\">{\"name\":\"M&M Vinyl\",\"liveUrl\":\"https://mandmvinyl.com\",\"buildUrl\":\"https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/\",\"liveCartUrl\":\"https://mandmvinyl.com/cart/\",\"cartMode\":\"ajax\",\"email\":\"sales@mandmvinyl.com\",\"schedule\":{\"timeZone\":\"America/Chicago\",\"closedDates\":[\"2026-11-26\",\"2026-11-27\",\"2026-11-28\",\"2026-11-29\",\"2026-12-25\",\"2026-12-26\",\"2026-12-28\",\"2027-01-01\",\"2027-01-02\"],\"specialDates\":{\"2026-12-24\":{\"open\":\"09:00\",\"close\":\"13:00\",\"cutoff\":null},\"2026-12-29\":{\"open\":\"09:00\",\"close\":\"14:00\",\"cutoff\":\"11:00\"},\"2026-12-30\":{\"open\":\"09:00\",\"close\":\"14:00\",\"cutoff\":\"11:00\"},\"2026-12-31\":{\"open\":\"09:00\",\"close\":\"14:00\",\"cutoff\":\"11:00\"}},\"days\":{\"0\":null,\"1\":{\"open\":\"08:30\",\"close\":\"17:00\",\"cutoff\":\"14:00\"},\"2\":{\"open\":\"08:30\",\"close\":\"17:00\",\"cutoff\":\"14:00\"},\"3\":{\"open\":\"08:30\",\"close\":\"17:00\",\"cutoff\":\"14:00\"},\"4\":{\"open\":\"08:30\",\"close\":\"17:00\",\"cutoff\":\"14:00\"},\"5\":{\"open\":\"08:30\",\"close\":\"17:00\",\"cutoff\":\"14:00\"},\"6\":{\"open\":\"09:00\",\"close\":\"13:00\",\"cutoff\":null}}}}<\/script>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"name\": \"M&M Vinyl\",\n  \"image\": \"https://mandmvinyl.com/assets/img/brand/og-default.png\",\n  \"logo\": \"https://mandmvinyl.com/assets/img/brand/badge-512.png\",\n  \"telephone\": \"+12254789319\",\n  \"email\": \"sales@mandmvinyl.com\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"12232 Industriplex Blvd, Suite 19, Bldg D\",\n    \"addressLocality\": \"Baton Rouge\",\n    \"addressRegion\": \"LA\",\n    \"postalCode\": \"70809\",\n    \"addressCountry\": \"US\"\n  },\n  \"openingHoursSpecification\": [\n    { \"@type\": \"OpeningHoursSpecification\", \"dayOfWeek\": [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\"], \"opens\": \"08:30\", \"closes\": \"17:00\" },\n    { \"@type\": \"OpeningHoursSpecification\", \"dayOfWeek\": \"Saturday\", \"opens\": \"09:00\", \"closes\": \"13:00\" }\n  ],\n  \"sameAs\": [\"https://www.facebook.com/mandmvinyl\", \"https://www.instagram.com/m_and_m_vinyl\"]\n}\n<\/script>\n\n\n\n<\/head>\n<body class=\"page-home\" data-nav=\"home\">\n<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-N7WJR4W6\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"><\/iframe><\/noscript>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\" focusable=\"false\">\n  <defs>\n    <symbol id=\"i-cart\" viewBox=\"0 0 24 24\"><path d=\"M2.5 3.5h2.7l2.1 11.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2l1.6-7.1H6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"20\" r=\"1.4\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"20\" r=\"1.4\" fill=\"currentColor\"/><\/symbol>\n    <symbol id=\"i-menu\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M4 12h16M4 17h16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><\/symbol>\n    <symbol id=\"i-close\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6 6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><\/symbol>\n    <symbol id=\"i-facebook\" viewBox=\"0 0 24 24\"><path d=\"M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z\" fill=\"currentColor\"/><\/symbol>\n    <symbol id=\"i-instagram\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"/><circle cx=\"12\" cy=\"12\" r=\"3.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"/><circle cx=\"17\" cy=\"7\" r=\"1.1\" fill=\"currentColor\"/><\/symbol>\n    <symbol id=\"i-phone\" viewBox=\"0 0 24 24\"><path d=\"M6.6 3.5h3l1.3 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.3v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-pin\" viewBox=\"0 0 24 24\"><path d=\"M12 21s6.5-5.7 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.3 6.5 11 6.5 11z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"/><\/symbol>\n    <symbol id=\"i-clock\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"M12 7.5V12l3 2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-mail\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"5.5\" width=\"17\" height=\"13\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"m4.5 7.5 7.5 6 7.5-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-arrow\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-check\" viewBox=\"0 0 24 24\"><path d=\"m5 12.5 4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-search\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"m16 16 4 4\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><\/symbol>\n    <symbol id=\"i-thumb-up\" viewBox=\"0 0 24 24\"><path d=\"M8 20V10l4-7c1.4 0 2.3 1 2 2.6L13.4 9H19a1.8 1.8 0 0 1 1.8 2.1l-1.2 7A2 2 0 0 1 17.6 20zM4 10h4v10H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-thumb-down\" viewBox=\"0 0 24 24\"><path d=\"M16 4v10l-4 7c-1.4 0-2.3-1-2-2.6l.6-3.4H5a1.8 1.8 0 0 1-1.8-2.1l1.2-7A2 2 0 0 1 6.4 4zm4 10h-4V4h4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-pencil\" viewBox=\"0 0 24 24\"><path d=\"m4 20 1-4L16.5 4.5a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8 19z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-home\" viewBox=\"0 0 24 24\"><path d=\"M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-orders\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"3.5\" width=\"14\" height=\"17\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><\/symbol>\n    <symbol id=\"i-users\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8.5\" r=\"3.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M3 20c.5-3.4 3-5.2 6-5.2s5.5 1.8 6 5.2M16 5.6a3.3 3.3 0 0 1 0 6.1M18 15.2c1.6.7 2.7 2.2 3 4.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><\/symbol>\n    <symbol id=\"i-sheet\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><rect x=\"7\" y=\"7\" width=\"4\" height=\"4\" rx=\"1\" fill=\"currentColor\"/><rect x=\"13\" y=\"7\" width=\"4\" height=\"7\" rx=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"1\" fill=\"currentColor\"/><\/symbol>\n    <symbol id=\"i-money\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M14.5 9.2c-.4-.9-1.3-1.4-2.5-1.4-1.5 0-2.5.8-2.5 1.9 0 2.7 5.2 1.3 5.2 4 0 1.1-1.1 1.9-2.7 1.9-1.3 0-2.3-.6-2.7-1.6M12 6.2v1.6m0 8.4v1.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><\/symbol>\n    <symbol id=\"i-truck\" viewBox=\"0 0 24 24\"><path d=\"M3 6.5h11v10H3zM14 10h4l3 3v3.5h-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"7.5\" cy=\"17.5\" r=\"1.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><\/symbol>\n    <symbol id=\"i-chat\" viewBox=\"0 0 24 24\"><path d=\"M4 5.5h16a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-9l-5 4v-4H4a.5.5 0 0 1-.5-.5V6a.5.5 0 0 1 .5-.5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-star\" viewBox=\"0 0 24 24\"><path d=\"m12 3.8 2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-box\" viewBox=\"0 0 24 24\"><path d=\"m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9zM3.5 7.5 12 12l8.5-4.5M12 12v9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-report\" viewBox=\"0 0 24 24\"><path d=\"M5 20V10m5 10V4m5 16v-7m5 7H3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><\/symbol>\n    <symbol id=\"i-plug\" viewBox=\"0 0 24 24\"><path d=\"M9 3v5m6-5v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-bell\" viewBox=\"0 0 24 24\"><path d=\"M6 17.5V11a6 6 0 0 1 12 0v6.5l1.5 1.5h-15zM10 21h4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/symbol>\n    <symbol id=\"i-printer\" viewBox=\"0 0 24 24\"><path d=\"M7 9V3.5h10V9M7 17H4.5V9h15v8H17M7 14h10v6.5H7z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><\/symbol>\n  <\/defs>\n<\/svg>\n\n<a class=\"skip-link\" href=\"#main\">Skip to content<\/a>\n<div class=\"announce\" role=\"region\" aria-label=\"Same-day printing cutoff\">\n  <div class=\"announce__inner\">\n    \n    <p class=\"announce__deadline\">Same-day DTF: order by 2 PM Mon-Fri. You will receive an email once your order is ready!<\/p>\n    <p class=\"announce__live\" data-cutoff data-state=\"open\" hidden><\/p>\n  <\/div>\n<\/div>\n\n<header class=\"site-header\" id=\"site-header\">\n  <div class=\"site-header__top\">\n    <a class=\"brand\" href=\"/\" aria-label=\"M&amp;M Vinyl, home\">\n      <img class=\"brand__badge\" src=\"/assets/img/brand/badge-official.jpg\" width=\"60\" height=\"60\" alt=\"\">\n      <span class=\"brand__text\">\n        <span class=\"brand__name\">M&amp;M Vinyl<\/span>\n        <span class=\"brand__tag\">Same-day DTF printing, Baton Rouge<\/span>\n      <\/span>\n    <\/a>\n    <div class=\"site-header__actions\">\n      <div class=\"site-header__social\">\n        <a class=\"icon-btn\" href=\"https://www.facebook.com/mandmvinyl\" rel=\"noopener\" target=\"_blank\" aria-label=\"M&amp;M Vinyl on Facebook\"><svg aria-hidden=\"true\"><use href=\"#i-facebook\"/><\/svg><\/a>\n        <a class=\"icon-btn\" href=\"https://www.instagram.com/m_and_m_vinyl\" rel=\"noopener\" target=\"_blank\" aria-label=\"M&amp;M Vinyl on Instagram\"><svg aria-hidden=\"true\"><use href=\"#i-instagram\"/><\/svg><\/a>\n      <\/div>\n      <a class=\"btn btn--dark btn--sm site-header__cta\" href=\"https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/\" data-live-link>Build a Gang Sheet<\/a>\n      <a class=\"cart-btn\" href=\"https://mandmvinyl.com/cart/\" aria-label=\"Cart\">\n        <svg aria-hidden=\"true\"><use href=\"#i-cart\"/><\/svg>\n      <\/a>\n      <button class=\"menu-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" aria-label=\"Menu\" data-menu-toggle>\n        <svg class=\"icon-open\" aria-hidden=\"true\"><use href=\"#i-menu\"/><\/svg>\n        <svg class=\"icon-close\" aria-hidden=\"true\"><use href=\"#i-close\"/><\/svg>\n      <\/button>\n    <\/div>\n  <\/div>\n  <nav class=\"tabbar\" aria-label=\"Main\">\n    <ul class=\"tabbar__list\">\n      <li class=\"tabbar__item\"><a class=\"tabbar__link is-active\" href=\"/\" aria-current=\"page\">Home<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/shop/\">Shop<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/dtf-gang-sheets/\">DTF Gang Sheets<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/resellers/\">Resellers<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/teams-and-businesses/\">Teams and Businesses<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/creators-and-diy/\">Creators and DIY<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/learn/\">Learn<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/about/\">About<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/visit/\">Visit<\/a><\/li><li class=\"tabbar__item\"><a class=\"tabbar__link\" href=\"/contact/\">Contact<\/a><\/li>\n    <\/ul>\n  <\/nav>\n  <div class=\"mobile-menu\" id=\"mobile-menu\" data-menu hidden>\n    <nav aria-label=\"Main (mobile)\">\n      <ul class=\"mobile-menu__list\">\n        <li><a class=\"mobile-menu__link is-active\" href=\"/\" aria-current=\"page\">Home<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/shop/\">Shop<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/dtf-gang-sheets/\">DTF Gang Sheets<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/resellers/\">Resellers<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/teams-and-businesses/\">Teams and Businesses<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/creators-and-diy/\">Creators and DIY<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/learn/\">Learn<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/about/\">About<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/visit/\">Visit<\/a><\/li><li><a class=\"mobile-menu__link\" href=\"/contact/\">Contact<\/a><\/li>\n      <\/ul>\n    <\/nav>\n    <div class=\"mobile-menu__foot\">\n      <a class=\"btn btn--dark btn--block btn--lg\" href=\"https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/\" data-live-link>Build a Gang Sheet<\/a>\n      <p class=\"mobile-menu__meta\">Same-day DTF: order by 2 PM Mon-Fri<br><a href=\"tel:+12254789319\">(225) 478-9319<\/a><\/p>\n    <\/div>\n  <\/div>\n<\/header>\n\n<main id=\"main\" tabindex=\"-1\">\n<section class=\"home-hero theme-black\" aria-labelledby=\"home-title\">\n  <div class=\"home-hero__inner container container--wide\">\n    <div class=\"home-hero__copy\">\n      <p class=\"home-chip\">Same-day DTF <span aria-hidden=\"true\">&middot;<\/span> Baton Rouge, LA<\/p>\n      <h1 class=\"home-hero__title\" id=\"home-title\">DTF printing, <em>same day<\/em>, in Baton Rouge.<\/h1>\n      <p class=\"home-hero__sub\">Build your gang sheet and order by <b>2&nbsp;PM Monday to&nbsp;Friday<\/b>. We print it that day and you pick it up here.<\/p>\n      <div class=\"home-hero__cta\">\n        <a class=\"btn btn--mint btn--lg\" id=\"home-cta\" href=\"https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/\" data-live-link>Build a Gang Sheet <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/a>\n      <\/div>\n      <div class=\"home-clock\" id=\"home-ticket\" role=\"timer\" aria-live=\"off\" aria-label=\"Time left to order for same-day printing\">\n        <b id=\"home-cd\">2:00 PM<\/b>\n        <span class=\"home-clock__text\"><span id=\"home-cdl\">same-day cutoff, Mon to Fri<\/span><small id=\"home-msg\"><\/small><\/span>\n        <span class=\"sr-only\" id=\"home-srmsg\"><\/span>\n      <\/div>\n    <\/div>\n\n    <figure class=\"home-scene\" id=\"home-scene\">\n      <div class=\"home-stage\" id=\"home-stage\">\n        <div class=\"home-film\" id=\"home-film\">\n          <div class=\"home-ruler\" aria-hidden=\"true\"><span>0<\/span><span>5<\/span><span>10<\/span><span>15<\/span><span>22 IN<\/span><\/div>\n          <svg class=\"home-reg home-reg--tl\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"M9 0v18M0 9h18\"/><\/svg>\n          <svg class=\"home-reg home-reg--bl\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"M9 0v18M0 9h18\"/><\/svg>\n          <svg class=\"home-reg home-reg--br\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"M9 0v18M0 9h18\"/><\/svg>\n          <div class=\"home-area\">\n            <div class=\"home-tiles\" id=\"home-tiles\">\n              <div class=\"home-tile home-t1\"><img src=\"/assets/img/home/hero-t1.webp\" width=\"440\" height=\"317\" alt=\"Purple and gold Mardi Gras mask with beads on black cloth\"><span>Adult 10.5 in<\/span><\/div>\n              <div class=\"home-tile home-t2\"><img src=\"/assets/img/home/hero-t2.webp\" width=\"200\" height=\"508\" alt=\"Purple, green and gold feather boa\"><\/div>\n              <div class=\"home-tile home-t3\"><img src=\"/assets/img/home/hero-t3.webp\" width=\"220\" height=\"258\" alt=\"Gold sequins close up\"><span>Chest 3.5 in<\/span><\/div>\n              <div class=\"home-tile home-t4\"><img src=\"/assets/img/home/hero-t4.webp\" width=\"240\" height=\"293\" alt=\"God is Good chenille patches in four colors\"><\/div>\n              <div class=\"home-tile home-t5\"><img src=\"/assets/img/home/hero-t5.webp\" width=\"280\" height=\"298\" alt=\"Purple Cheer chenille iron-on patch with a gold glitter edge\"><span>Youth 8.5 in<\/span><\/div>\n              <div class=\"home-tile home-t6\"><img src=\"/assets/img/home/hero-t6.webp\" width=\"280\" height=\"338\" alt=\"Large green, gold and purple sequin Mardi Gras bow held in a hand\" loading=\"lazy\"><\/div>\n              <div class=\"home-tile home-t7\"><img src=\"/assets/img/home/hero-t7.webp\" width=\"400\" height=\"237\" alt=\"Purple glitter flakes in macro\" loading=\"lazy\"><\/div>\n              <div class=\"home-tile home-t8\"><img src=\"/assets/img/home/hero-t8.webp\" width=\"420\" height=\"286\" alt=\"Mardi Gras parade float detail at night\" loading=\"lazy\"><\/div>\n              <div class=\"home-tile home-t9\"><img src=\"/assets/img/home/hero-t9.webp\" width=\"420\" height=\"192\" alt=\"Rolls of printed DTF transfers standing upright in the shop\" loading=\"lazy\"><\/div>\n            <\/div>\n            <div class=\"home-head\" id=\"home-head\" aria-hidden=\"true\"><\/div>\n          <\/div>\n        <\/div>\n        <img class=\"home-badge\" src=\"/assets/img/brand/badge-official.jpg\" width=\"136\" height=\"136\" alt=\"M&amp;M Vinyl badge\">\n      <\/div>\n      <figcaption class=\"home-scene__cap\">\n        <span>Illustration only. Your sheet is built in the gang sheet builder.<\/span>\n        <button class=\"btn btn--ghost btn--sm home-replay\" type=\"button\" data-home-replay>Print it again<\/button>\n      <\/figcaption>\n    <\/figure>\n  <\/div>\n<\/section>\n\n<section class=\"section theme-light home-doors-section\" id=\"doors\" aria-labelledby=\"doors-title\">\n  <div class=\"container container--wide\">\n    <header class=\"home-head-block\">\n      <h2 id=\"doors-title\">Who are you printing for?<\/h2>\n    <\/header>\n    <div class=\"home-doors-grid\">\n      <a class=\"home-door-card\" href=\"/resellers/\">\n        <p class=\"home-door-card__tag\">Resellers and Decorators<\/p>\n        <h3>You press. We print.<\/h3>\n        <p>Same-day gang sheets for decorators who press their own shirts, with blanks, HTV and patches in the same shop.<\/p>\n        <span class=\"home-door-card__go\">Reseller pricing <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/span>\n      <\/a>\n      <a class=\"home-door-card\" href=\"/teams-and-businesses/\">\n        <p class=\"home-door-card__tag\">Teams and Businesses<\/p>\n        <h3>One order for the whole group.<\/h3>\n        <p>Shirts, patches and transfers for your team, school or business, with one friendly quote.<\/p>\n        <span class=\"home-door-card__go\">Ask for a quote <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/span>\n      <\/a>\n      <a class=\"home-door-card\" href=\"/creators-and-diy/\">\n        <p class=\"home-door-card__tag\">Creators and DIY<\/p>\n        <h3>Start small, press at home.<\/h3>\n        <p>One sheet or a few feet of vinyl is fine. Our guides show you how to press it.<\/p>\n        <span class=\"home-door-card__go\">Start here <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/span>\n      <\/a>\n    <\/div>\n  <\/div>\n<\/section>\n\n<section class=\"section theme-tint home-shopfloor\" id=\"shop-floor\" aria-labelledby=\"meet-title\">\n  <div class=\"container container--wide home-meet\">\n    <figure class=\"home-photo\">\n      <img src=\"/assets/img/brand/badge-official.jpg\" width=\"120\" height=\"120\" alt=\"M&amp;M Vinyl badge\">\n      <figcaption>M&amp;M Vinyl, Baton Rouge<\/figcaption>\n    <\/figure>\n    <div class=\"home-meet__copy\">\n      <p class=\"eyebrow\">A shop you can walk into<\/p>\n      <h2 id=\"meet-title\">Locally owned in Baton Rouge since 2013.<\/h2>\n      <p class=\"lead\">Two printers, a real counter and an owner who answers the phone. Authorized Stahl&rsquo;s dealer.<\/p>\n      <p><a class=\"link-arrow\" href=\"/about/\">Read our story<\/a><\/p>\n      <div class=\"home-quotes\">\n        <figure class=\"home-quote\">\n          <blockquote><p>&ldquo;Awesome love the atmosphere. Wonderful customer services.&rdquo;<\/p><\/blockquote>\n          <figcaption>Manwah Z., customer review<\/figcaption>\n        <\/figure>\n        <figure class=\"home-quote\">\n          <blockquote><p>&ldquo;I can&rsquo;t stress how much I LOVE this place! Everyone is so helpful and nice!&rdquo;<\/p><\/blockquote>\n          <figcaption>Sharonda B., customer review<\/figcaption>\n        <\/figure>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/section>\n<section class=\"section theme-light home-shop\" id=\"shop\">\n  <div class=\"container container--wide\">\n    <header class=\"home-head-block home-head-block--row\">\n      <h2>A look around the shop<\/h2>\n      <a class=\"btn btn--dark btn--sm\" href=\"/shop/\">Shop everything <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/a>\n    <\/header>\n    <ul class=\"home-picks\" data-reveal-stagger>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/build-a-gang-sheet-rolling-canvas-2-400.webp\" srcset=\"/assets/img/products/build-a-gang-sheet-rolling-canvas-2-400.webp 400w, /assets/img/products/build-a-gang-sheet-rolling-canvas-2-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"806\" alt=\"Rolls of printed transfers with colorful designs standing upright\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/dtf-gang-sheets/\">Build a Gang Sheet (DTF)<\/a><\/h3><p class=\"product-card__cat\">DTF Gang Sheets<\/p><p class=\"product-card__price\">Priced by size in the builder<\/p><\/div><\/article><\/li>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/saints-sequin-patches-1-400.webp\" srcset=\"/assets/img/products/saints-sequin-patches-1-400.webp 400w, /assets/img/products/saints-sequin-patches-1-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"800\" alt=\"Collage of two photos of Saints sequin patches: a helmet, football and fleur-de-lis held in a hand, and a black and gold &quot;Let's go Saints&quot; patch\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/shop/saints-sequin-patches/\">Saints Sequin Patches<\/a><\/h3><p class=\"product-card__cat\">Patches<\/p><p class=\"product-card__price\">$8.00<\/p><\/div><\/article><\/li>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/puff-embroidery-mascot-patch-1-400.webp\" srcset=\"/assets/img/products/puff-embroidery-mascot-patch-1-400.webp 400w, /assets/img/products/puff-embroidery-mascot-patch-1-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"800\" alt=\"Puff embroidered mascot patches reading Hurricanes, Wildcats and Panthers\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/shop/puff-embroidery-mascot-patch/\">Puff Embroidery Mascot Patch<\/a><\/h3><p class=\"product-card__cat\">Patches<\/p><p class=\"product-card__price\">$10.00<\/p><\/div><\/article><\/li>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/sequin-game-day-patch-1-400.webp\" srcset=\"/assets/img/products/sequin-game-day-patch-1-400.webp 400w, /assets/img/products/sequin-game-day-patch-1-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"800\" alt=\"Blue sequin &quot;Game Day&quot; patch with a football held in a hand\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/shop/sequin-game-day-patch/\">Sequin Game Day Patch<\/a><\/h3><p class=\"product-card__cat\">Patches<\/p><p class=\"product-card__price\">$8.00<\/p><\/div><\/article><\/li>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/god-is-good-chenille-patch-1-400.webp\" srcset=\"/assets/img/products/god-is-good-chenille-patch-1-400.webp 400w, /assets/img/products/god-is-good-chenille-patch-1-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"800\" alt=\"Four stacked &quot;God is Good all the time&quot; chenille patches in lilac, black, blue and teal\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/shop/god-is-good-chenille-patch/\">God is Good Chenille Patch<\/a><\/h3><p class=\"product-card__cat\">Patches<\/p><p class=\"product-card__price\">$8.00<\/p><\/div><\/article><\/li>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/cheer-chenille-iron-on-patch-1-400.webp\" srcset=\"/assets/img/products/cheer-chenille-iron-on-patch-1-400.webp 400w, /assets/img/products/cheer-chenille-iron-on-patch-1-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"800\" alt=\"Purple chenille &quot;Cheer&quot; iron-on patch with a gold glitter edge on a whitewashed wood background\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/shop/cheer-chenille-iron-on-patch/\">Cheer Chenille Iron-On Patch<\/a><\/h3><p class=\"product-card__cat\">Patches<\/p><p class=\"product-card__price\">$10.00<\/p><\/div><\/article><\/li>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/siser-easyweed-htv-1-400.webp\" srcset=\"/assets/img/products/siser-easyweed-htv-1-400.webp 400w, /assets/img/products/siser-easyweed-htv-1-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"800\" alt=\"Hand holding sheets of peach, mint and yellow heat transfer vinyl in front of vinyl shelves\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/shop/siser-easyweed-htv/\">Siser EasyWeed HTV<\/a><\/h3><p class=\"product-card__cat\">HTV Vinyl<\/p><p class=\"product-card__price\">From $3.50<\/p><\/div><\/article><\/li>\n      <li class=\"reveal\"><article class=\"product-card\"><div class=\"product-card__media\"><img src=\"/assets/img/products/pattern-htv-1-400.webp\" srcset=\"/assets/img/products/pattern-htv-1-400.webp 400w, /assets/img/products/pattern-htv-1-800.webp 800w\" sizes=\"(min-width: 64rem) 13rem, (min-width: 48rem) 30vw, 62vw\" width=\"800\" height=\"1067\" alt=\"Rolls of camouflage and leopard print pattern vinyl on a shelf\" loading=\"lazy\" decoding=\"async\"><\/div><div class=\"product-card__body\"><h3 class=\"product-card__title\"><a href=\"/shop/pattern-htv/\">Pattern HTV<\/a><\/h3><p class=\"product-card__cat\">HTV Vinyl<\/p><p class=\"product-card__price\">From $6.99<\/p><\/div><\/article><\/li>\n    <\/ul>\n  <\/div>\n<\/section>\n\n<section class=\"section theme-black home-mg\" id=\"mardi-gras\" aria-labelledby=\"home-mg-title\">\n  <picture class=\"home-mg__bg\" aria-hidden=\"true\">\n    <source type=\"image/webp\" srcset=\"/assets/img/generated/backdrop-mardi-gras-bokeh-800.webp 800w, /assets/img/generated/backdrop-mardi-gras-bokeh-1536.webp 1536w\" sizes=\"100vw\">\n    <img src=\"/assets/img/generated/backdrop-mardi-gras-bokeh-800.webp\" width=\"800\" height=\"533\" alt=\"\" loading=\"lazy\" decoding=\"async\">\n  <\/picture>\n  <div class=\"container container--wide home-mg__grid\">\n    <div class=\"home-mg__copy\">\n      <p class=\"eyebrow\">Mardi Gras and game day<\/p>\n      <h2 id=\"home-mg-title\">Fat Tuesday is <em>February 9<\/em>, 2027.<\/h2>\n      <p class=\"home-mg__days\"><b id=\"home-mg-days\" data-date=\"2027-02-09\">Feb 9, 2027<\/b> <span id=\"home-mg-unit\">Fat Tuesday<\/span><\/p>\n      <p class=\"sr-only\" id=\"home-mg-sr\"><\/p>\n      <p>Our busy season runs from October through Mardi Gras. Build your sheets early.<\/p>\n      <div class=\"cluster\">\n        <a class=\"btn btn--mint\" href=\"/shop/mardi-gras/\">Shop Mardi Gras <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/a>\n        <a class=\"link-arrow\" href=\"/learn/mardi-gras-prep/\">Plan your order<\/a>\n      <\/div>\n      <p class=\"home-mg__cap\">Background is an illustration, not a photo of our shop.<\/p>\n    <\/div>\n    <ul class=\"home-mg__picks\">\n      <li><a href=\"/shop/mardi-gras-bow-patch/\"><img src=\"/assets/img/products/balloon-dog-sequin-patch-3-1-400.webp\" width=\"400\" height=\"533\" alt=\"Large green, gold and purple sequin Mardi Gras bow held in a hand\" loading=\"lazy\" decoding=\"async\"><span>Mardi Gras Bow Patch<\/span><b>$8.00<\/b><\/a><\/li>\n      <li><a href=\"/shop/multi-color-fleur-de-lis-sequin-patch/\"><img src=\"/assets/img/products/fleur-dis-lis-sequin-patch-2-2-1-400.webp\" width=\"400\" height=\"400\" alt=\"Purple, green and gold sequin fleur-de-lis patch\" loading=\"lazy\" decoding=\"async\"><span>Fleur De Lis Sequin Patch<\/span><b>$8.00<\/b><\/a><\/li>\n    <\/ul>\n  <\/div>\n<\/section>\n\n<section class=\"section theme-tint home-visit\" id=\"visit\" aria-labelledby=\"home-visit-title\">\n  <div class=\"container container--wide home-visit__grid\">\n    <div class=\"home-visit__copy\">\n      <p class=\"home-open\" id=\"home-open\" data-open=\"unknown\"><span class=\"home-open__dot\" aria-hidden=\"true\"><\/span><span id=\"home-open-text\">Hours below<\/span><\/p>\n      <h2 id=\"home-visit-title\">Pick up here, or come say hi.<\/h2>\n      <address>12232 Industriplex Blvd, Suite 19, Bldg D<br>Baton Rouge, LA 70809<\/address>\n      <ul class=\"home-hours\">\n        <li><span>Mon to Fri<\/span><span>8:30 AM to 5 PM<\/span><\/li><li><span>Saturday<\/span><span>9 AM to 1 PM<\/span><\/li><li><span>Sunday<\/span><span>Closed<\/span><\/li>\n      <\/ul>\n      <p class=\"home-visit__cut\">Same-day DTF: order by 2 PM Mon to Fri.<\/p>\n      <div class=\"cluster\">\n        <a class=\"btn btn--dark\" href=\"/visit/\">Hours and directions <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/a>\n        <a class=\"link-arrow\" href=\"tel:+12254789319\">Call (225) 478-9319<\/a>\n      <\/div>\n    <\/div>\n    <a class=\"home-map\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=12232+Industriplex+Blvd+Suite+19+Baton+Rouge+LA+70809\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get directions to M&amp;M Vinyl in Google Maps (opens a new tab)\">\n      <svg class=\"home-map__art\" viewBox=\"0 0 640 400\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-label=\"Illustration of the shop location on Industriplex Boulevard. Not to scale.\">\n        <rect width=\"640\" height=\"400\" fill=\"#fff\"/>\n        <g fill=\"none\" stroke=\"#cfe9da\" stroke-width=\"14\" stroke-linecap=\"round\"><path d=\"M-20 40 L660 70\"/><path d=\"M-20 330 L660 300\"/><path d=\"M110 -20 L150 420\"/><path d=\"M520 -20 L490 420\"/><\/g>\n        <path d=\"M-20 175 C 160 150, 420 200, 660 160\" fill=\"none\" stroke=\"#92d1a9\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n        <text x=\"170\" y=\"140\" font-family=\"Inter, sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#262626\" transform=\"rotate(4 170 140)\">Industriplex Blvd<\/text>\n        <g transform=\"translate(340 150)\"><path d=\"M0 24 C-26 -6 -30 -18 -30 -30 a30 30 0 0 1 60 0 C30 -18 26 -6 0 24Z\" fill=\"#000\" stroke=\"#92d1a9\" stroke-width=\"4\"/><text x=\"0\" y=\"-22\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#92d1a9\">M M<\/text><\/g>\n      <\/svg>\n      <span class=\"home-map__cta\">Get directions <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/><\/svg><\/span>\n    <\/a>\n  <\/div>\n<\/section>\n\n<\/main>\n<footer class=\"site-footer\">\n  <div class=\"site-footer__grid\">\n    <div>\n      <img class=\"site-footer__logo\" src=\"/assets/img/brand/badge-official.jpg\" width=\"120\" height=\"120\" alt=\"M&amp;M Vinyl badge\" loading=\"lazy\">\n      <p>Locally owned in Baton Rouge. Authorized Stahl's dealer. Same attention whether it is one item or twenty.<\/p>\n      <div class=\"social\">\n        <a href=\"https://www.facebook.com/mandmvinyl\" rel=\"noopener\" target=\"_blank\" aria-label=\"M&amp;M Vinyl on Facebook\"><svg aria-hidden=\"true\"><use href=\"#i-facebook\"/><\/svg><\/a>\n        <a href=\"https://www.instagram.com/m_and_m_vinyl\" rel=\"noopener\" target=\"_blank\" aria-label=\"M&amp;M Vinyl on Instagram\"><svg aria-hidden=\"true\"><use href=\"#i-instagram\"/><\/svg><\/a>\n      <\/div>\n    <\/div>\n    <div>\n      <h2>Contact<\/h2>\n      <address>\n        12232 Industriplex Blvd, Suite 19, Bldg D<br>\n        Baton Rouge, LA 70809\n      <\/address>\n      <p><a href=\"tel:+12254789319\">(225) 478-9319<\/a><br><a href=\"mailto:sales@mandmvinyl.com\">sales@mandmvinyl.com<\/a><\/p>\n      <h2>Hours<\/h2>\n      <ul class=\"site-footer__hours\">\n        <li><span>Mon to Fri<\/span><span>8:30 AM to 5 PM<\/span><\/li><li><span>Saturday<\/span><span>9 AM to 1 PM<\/span><\/li><li><span>Sunday<\/span><span>Closed<\/span><\/li>\n      <\/ul>\n      <p class=\"muted mt-3\">Same-day DTF: order by 2 PM Mon-Fri.<\/p>\n    <\/div>\n    <div>\n      <h2>Pay your way<\/h2>\n      <ul class=\"pay-row\">\n        <li>Apple Pay<\/li><li>Google Pay<\/li><li>PayPal<\/li><li>Cards<\/li>\n      <\/ul>\n      <h2 class=\"mt-5\">Ship or pick up<\/h2>\n      <p>Pickup in Baton Rouge is free. We ship for a $12 flat rate, free on orders of $75 or more.<\/p>\n    <\/div>\n  <\/div>\n  <nav class=\"site-footer__pages\" aria-label=\"All pages\">\n    <h2 class=\"sr-only\">Pages<\/h2>\n    <ul class=\"site-footer__links\">\n      <li><a href=\"/\">Home<\/a><\/li><li><a href=\"/shop/\">Shop<\/a><\/li><li><a href=\"/dtf-gang-sheets/\">DTF Gang Sheets<\/a><\/li><li><a href=\"/resellers/\">Resellers<\/a><\/li><li><a href=\"/teams-and-businesses/\">Teams and Businesses<\/a><\/li><li><a href=\"/creators-and-diy/\">Creators and DIY<\/a><\/li><li><a href=\"/learn/\">Learn<\/a><\/li><li><a href=\"/about/\">About<\/a><\/li><li><a href=\"/visit/\">Visit<\/a><\/li><li><a href=\"/contact/\">Contact<\/a><\/li><li><a href=\"/policies/\">Policies<\/a><\/li>\n    <\/ul>\n  <\/nav>\n  <div class=\"site-footer__legal\">\n    <p>&copy; 2026 M&amp;M Vinyl. Baton Rouge, Louisiana.<\/p>\n    <p>Site design by Silicon Bayou Designs<\/p>\n  <\/div>\n<\/footer>\n<div class=\"toast-region\" role=\"status\" aria-live=\"polite\" data-toasts><\/div>\n\n<div class=\"sticky-cta\" data-sticky-cta aria-hidden=\"true\">\n  <a class=\"btn btn--dark btn--block\" href=\"https://mandmvinyl.com/product/build-a-gang-sheet-rolling-canvas/\" data-live-link tabindex=\"-1\">Build a Gang Sheet<\/a>\n<\/div>\n\n\n\n\n\n\n<\/body>\n<\/html>\n", "products": [{"id": 53889, "name": "12×12 Mat", "href": "/shop/12-12-mat/", "img": "/assets/img/products/12x12-mat-1-400.webp", "price": "$3.99"}, {"id": 69998, "name": "3” Bead Tree Patch", "href": "/shop/3-bead-tree-patch/", "img": "/assets/img/products/3-bead-tree-patch-1-400.webp", "price": "$3.00"}, {"id": 70003, "name": "3” King Cake Patch", "href": "/shop/3-king-cake-patch/", "img": "/assets/img/products/3-bead-tree-patch-2-1-400.webp", "price": "$3.00"}, {"id": 70009, "name": "3” Ladder Patch", "href": "/shop/3-ladder-patch/", "img": "/assets/img/products/3-bead-tree-patch-2-2-1-400.webp", "price": "$3.00"}, {"id": 56713, "name": "Adhesive Transfer Tape", "href": "/shop/adhesive-transfer-tape/", "img": "/assets/img/products/adhesive-transfer-tape-1-yard-1-400.webp", "price": "$1.50"}, {"id": 70064, "name": "Bead Tree Sequin Patch", "href": "/shop/bead-tree-sequin-patch/", "img": "/assets/img/products/brad-tree-sequin-patch-1-400.webp", "price": "$10.00"}, {"id": 69338, "name": "Berry & Bright Fluffy Iron-On", "href": "/shop/berry-and-bright-fluffy-iron-on/", "img": "/assets/img/products/berry-bright-fluffy-iron-on-1-400.webp", "price": "$8.00"}, {"id": 70040, "name": "Black Trim Fleur De Lis Patch", "href": "/shop/black-trim-fleur-de-lis-patch/", "img": "/assets/img/products/black-trim-fleur-de-lis-patch-1-400.webp", "price": "$10.00"}, {"id": 60967, "name": "Build a Gang Sheet (DTF)", "href": "/shop/build-a-gang-sheet-dtf/", "img": "/assets/img/products/build-a-gang-sheet-rolling-canvas-2-400.webp", "price": ""}, {"id": 70018, "name": "Champagne Patch", "href": "/shop/champagne-patch/", "img": "/assets/img/products/champagne-patch-1-400.webp", "price": "$10.00"}, {"id": 68848, "name": "Christmas Tree Bows Patch", "href": "/shop/christmas-tree-bows-patch/", "img": "/assets/img/products/christmas-tree-bows-patch-1-400.webp", "price": "$8.00"}, {"id": 68845, "name": "Feelin’ Grinchy Sequin Patch", "href": "/shop/feelin-grinchy-sequin-patch/", "img": "/assets/img/products/feelin-grinchy-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 69168, "name": "Fluffy Leopard Santa Iron-On", "href": "/shop/fluffy-leopard-santa-iron-on/", "img": "/assets/img/products/fluffy-leopard-santa-iron-on-1-400.webp", "price": "$8.00"}, {"id": 65987, "name": "GEAUX Tigers Patch", "href": "/shop/geaux-tigers-patch/", "img": "/assets/img/products/geaux-tigers-patch-1-400.webp", "price": "$8.00"}, {"id": 62428, "name": "God is Good Chenille Patch", "href": "/shop/god-is-good-chenille-patch/", "img": "/assets/img/products/god-is-good-chenille-patch-1-400.webp", "price": "$8.00"}, {"id": 59844, "name": "Griffins Sequin Patch", "href": "/shop/griffins-sequin-patch/", "img": "/assets/img/products/griffins-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68843, "name": "Hot Pink Santa Patch", "href": "/shop/hot-pink-santa-patch/", "img": "/assets/img/products/hot-pink-santa-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 61634, "name": "Jaguars Embroidered Rhinestone Patch", "href": "/shop/jaguars-embroidered-rhinestone-patch/", "img": "/assets/img/products/jaguars-embroidered-rhinestone-patch-1-400.webp", "price": "$10.00"}, {"id": 70024, "name": "LA Sequin Patch", "href": "/shop/la-sequin-patch/", "img": "/assets/img/products/la-sequin-patch-1-400.webp", "price": "$10.00"}, {"id": 67047, "name": "LAT Leopard Tee", "href": "/shop/lat-leopard-tee/", "img": "/assets/img/products/lat-leopard-tee-2-1-400.webp", "price": "$6.75"}, {"id": 70066, "name": "Let The Good Times Roll Patch", "href": "/shop/let-the-good-times-roll-patch/", "img": "/assets/img/products/let-the-good-times-roll-patch-1-400.webp", "price": "$10.00"}, {"id": 67272, "name": "Lions Puff Embroidered Patch", "href": "/shop/lions-puff-embroidered-patch/", "img": "/assets/img/products/lions-puff-embroidered-patch-1-400.webp", "price": "$10.00"}, {"id": 70081, "name": "Long Sleeve Comfort Colors", "href": "/shop/long-sleeve-comfort-colors/", "img": "/assets/img/products/long-sleeve-comfort-colors-1-400.webp", "price": "$15.50"}, {"id": 70030, "name": "Louisiana Mardi Gras Patch", "href": "/shop/louisiana-mardi-gras-patch/", "img": "/assets/img/products/louisiana-mardi-gras-patch-1-400.webp", "price": "$10.00"}, {"id": 70036, "name": "Mardi Gras Balloon Dog Patch", "href": "/shop/mardi-gras-balloon-dog-patch/", "img": "/assets/img/products/mardi-gras-balloon-dog-patch-1-400.webp", "price": "$10.00"}, {"id": 69992, "name": "Mardi Gras Band Patch", "href": "/shop/mardi-gras-band-patch/", "img": "/assets/img/products/mardi-gras-band-patch-1-400.webp", "price": "$10.00"}, {"id": 69996, "name": "Mardi Gras Bottle Patch", "href": "/shop/mardi-gras-bottle-patch/", "img": "/assets/img/products/mardi-gras-bottle-patch-1-400.webp", "price": "$10.00"}, {"id": 69994, "name": "Mardi Gras Gator Patch", "href": "/shop/mardi-gras-gator-patch/", "img": "/assets/img/products/mardi-gras-gator-patch-1-400.webp", "price": "$10.00"}, {"id": 70021, "name": "Mardi Gras Majorette Boots Sequin Patch", "href": "/shop/mardi-gras-majorette-boots-sequin-patch/", "img": "/assets/img/products/mardi-gras-majorette-boots-sequin-patch-1-400.webp", "price": "$10.00"}, {"id": 70045, "name": "Mardi Gras Mambo Patch", "href": "/shop/mardi-gras-mambo-patch/", "img": "/assets/img/products/mardi-gras-mambo-patch-1-400.webp", "price": "$10.00"}, {"id": 70034, "name": "Mardi Gras Mask Patch", "href": "/shop/mardi-gras-mask-patch/", "img": "/assets/img/products/mardi-gras-mask-patch-1-400.webp", "price": "$10.00"}, {"id": 60884, "name": "Mardi Gras Sequin Embroidered Patch", "href": "/shop/mardi-gras-sequin-embroidered-patch/", "img": "/assets/img/products/mardi-gras-sequin-embroidered-patch-1-400.webp", "price": "$10.00"}, {"id": 70016, "name": "Mardi Gras Street Car Patch", "href": "/shop/mardi-gras-street-car-patch/", "img": "/assets/img/products/mardi-gras-street-car-patch-1-400.webp", "price": "$10.00"}, {"id": 68841, "name": "Merry & Bright Neon Patch", "href": "/shop/merry-and-bright-neon-patch/", "img": "/assets/img/products/merry-bright-neon-patch-1-400.webp", "price": "$8.00"}, {"id": 68829, "name": "Merry & Bright Sequin Patch", "href": "/shop/merry-and-bright-sequin-patch/", "img": "/assets/img/products/merry-bright-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68831, "name": "Merry Christmas Chenille/Sequin Patch", "href": "/shop/merry-christmas-chenille-sequin-patch/", "img": "/assets/img/products/merry-christmas-chenille-patch-1-400.webp", "price": "$8.00"}, {"id": 68839, "name": "Merry Christmas Patch", "href": "/shop/merry-christmas-patch/", "img": "/assets/img/products/merry-christmas-patch-1-400.webp", "price": "$8.00"}, {"id": 68823, "name": "Merry Christmas Sequin Patch", "href": "/shop/merry-christmas-sequin-patch/", "img": "/assets/img/products/merry-christmas-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68827, "name": "Merry Grinchmas Sequin Patch", "href": "/shop/merry-grinchmas-sequin-patch/", "img": "/assets/img/products/merry-grinchmas-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 61202, "name": "Multi Color Fleur De Lis Sequin Patch", "href": "/shop/multi-color-fleur-de-lis-sequin-patch/", "img": "/assets/img/products/fleur-dis-lis-sequin-patch-2-2-1-400.webp", "price": "$10.00"}, {"id": 70062, "name": "Party Crawfish Patch", "href": "/shop/party-crawfish-patch/", "img": "/assets/img/products/party-crawfish-patch-1-400.webp", "price": "$10.00"}, {"id": 59686, "name": "Pattern HTV", "href": "/shop/pattern-htv/", "img": "/assets/img/products/pattern-htv-1-400.webp", "price": "$6.99"}, {"id": 53023, "name": "Port & Co Performance Tee (100% Poly)", "href": "/shop/performance-tee-100-poly/", "img": "/assets/img/products/a4-drifit-sublimation-tee-100-poly-3-400.webp", "price": "$5.00"}, {"id": 65886, "name": "Puff Embroidery Mascot Patch", "href": "/shop/puff-embroidery-mascot-patch/", "img": "/assets/img/products/puff-embroidery-mascot-patch-1-400.webp", "price": "$10.00"}, {"id": 65882, "name": "Puff Embroidery Patch", "href": "/shop/puff-embroidery-patch/", "img": "/assets/img/products/puff-embroidery-patch-1-400.webp", "price": "$10.00"}, {"id": 70028, "name": "Queen of Mardi Patch", "href": "/shop/queen-of-mardi-patch/", "img": "/assets/img/products/queen-of-mardi-patch-1-400.webp", "price": "$10.00"}, {"id": 59311, "name": "Rabbit Skins Toddler Sweatshirt", "href": "/shop/rabbit-skins-toddler-sweatshirt/", "img": "/assets/img/products/rabbit-skins-toddler-sweatshirt-2-400.webp", "price": "$11.00"}, {"id": 68850, "name": "Reindeer Sequin Patch", "href": "/shop/reindeer-sequin-patch/", "img": "/assets/img/products/reindeer-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 53906, "name": "Replacement Blades (5PK)", "href": "/shop/replacement-blades-5pk/", "img": "/assets/img/products/replacement-blades-5pk-1-400.webp", "price": "$5.99"}, {"id": 67661, "name": "Saints Sequin Patches", "href": "/shop/saints-sequin-patches/", "img": "/assets/img/products/saints-sequin-patches-1-400.webp", "price": "$8.00"}, {"id": 66544, "name": "Sequin Football Patches", "href": "/shop/sequin-football-patches/", "img": "/assets/img/products/sequin-football-patches-1-400.webp", "price": "$3.00"}, {"id": 66239, "name": "Sequin Game Day Patch", "href": "/shop/sequin-game-day-patch/", "img": "/assets/img/products/sequin-game-day-patch-1-400.webp", "price": "$8.00"}, {"id": 68814, "name": "Sequin Grinch Patch", "href": "/shop/sequin-grinch-patch/", "img": "/assets/img/products/sequin-grinch-patch-1-400.webp", "price": "$8.00"}, {"id": 67057, "name": "Sequin Jaguars Patch", "href": "/shop/sequin-jaguars-patch-67057/", "img": "/assets/img/products/sequin-jaguars-patch-2-1-400.webp", "price": "$8.00"}, {"id": 66734, "name": "Sequin Jaguars Patch", "href": "/shop/sequin-jaguars-patch-66734/", "img": "/assets/img/products/sequin-jaguars-patch-1-400.webp", "price": "$8.00"}, {"id": 70050, "name": "Sequin King Cake Patch", "href": "/shop/sequin-king-cake-patch/", "img": "/assets/img/products/sequin-king-cake-patch-1-400.webp", "price": "$10.00"}, {"id": 70038, "name": "Sequin Mardi Gras Bow Patch", "href": "/shop/sequin-mardi-gras-bow-patch/", "img": "/assets/img/products/sequin-mardi-gras-bow-patch-1-400.webp", "price": "$10.00"}, {"id": 70026, "name": "Sequin Mardi Gras Crawfish Patch", "href": "/shop/sequin-mardi-gras-crawfish-patch/", "img": "/assets/img/products/sequin-mardi-gras-crawfish-patch-1-400.webp", "price": "$10.00"}, {"id": 69990, "name": "Sequin Mardi Gras Heel Patch", "href": "/shop/sequin-mardi-gras-heel/", "img": "/assets/img/products/sequin-mardi-gras-heel-1-400.webp", "price": "$10.00"}, {"id": 68813, "name": "Sequin Pink Santa Patch", "href": "/shop/sequin-pink-santa-patch/", "img": "/assets/img/products/sequin-pink-santa-patch-1-400.webp", "price": "$8.00"}, {"id": 68852, "name": "Sequin Santa Patch", "href": "/shop/sequin-santa-patch-68852/", "img": "/assets/img/products/sequin-santa-patch-2-1-400.webp", "price": "$8.00"}, {"id": 68817, "name": "Sequin Santa Patch", "href": "/shop/sequin-santa-patch/", "img": "/assets/img/products/sequin-santa-patch-1-400.webp", "price": "$8.00"}, {"id": 70032, "name": "Sequin ‘Mardi Gras’ Patch", "href": "/shop/sequin-mardi-gras-patch/", "img": "/assets/img/products/sequin-mardi-gras-patch-1-400.webp", "price": "$10.00"}, {"id": 70043, "name": "Silver Trim Fleur De Lis Patch", "href": "/shop/silver-trim-fleur-de-lis-patch/", "img": "/assets/img/products/silver-trim-fleur-de-lis-patch-1-400.webp", "price": "$10.00"}, {"id": 62058, "name": "Siser EasyWeed HTV", "href": "/shop/siser-easyweed-htv/", "img": "/assets/img/products/siser-easyweed-htv-1-400.webp", "price": "$3.50"}, {"id": 56232, "name": "Squeegee", "href": "/shop/squeegee/", "img": "/assets/img/products/squeegee-1-400.webp", "price": "$1.00"}, {"id": 53470, "name": "Sublimation Handkerchief", "href": "/shop/sublimation-handkerchief/", "img": "/assets/img/products/sublimation-handkerchief-1-400.webp", "price": "$1.00"}, {"id": 61636, "name": "Tigers Embroidered Rhinestone Patch", "href": "/shop/tigers-embroidered-rhinestone-patch-61636/", "img": "/assets/img/products/jaguars-embroidered-rhinestone-patch-2-1-400.webp", "price": "$10.00"}, {"id": 61635, "name": "Tigers Embroidered Rhinestone Patch", "href": "/shop/tigers-embroidered-rhinestone-patch-61635/", "img": "/assets/img/products/jaguars-embroidered-rhinestone-patch-2-2-1-400.webp", "price": "$10.00"}, {"id": 65989, "name": "Tigers Sequin Patch", "href": "/shop/tigers-sequin-patch/", "img": "/assets/img/products/tigers-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 56227, "name": "Weeding Pen", "href": "/shop/weeding-pen/", "img": "/assets/img/products/weeding-pen-1-400.webp", "price": "$6.99"}, {"id": 68819, "name": "‘Grinchy’ Sequin Patch", "href": "/shop/grinchy-sequin-patch/", "img": "/assets/img/products/grinchy-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68825, "name": "‘HO HO HO’ Grinch Sequin Patch", "href": "/shop/ho-ho-ho-grinch-sequin-patch/", "img": "/assets/img/products/ho-ho-ho-grinch-sequin-patch-1-400.webp", "price": "$8.00"}, {"id": 68835, "name": "‘Merry’ Patch", "href": "/shop/merry-patch/", "img": "/assets/img/products/merry-patch-1-400.webp", "price": "$8.00"}]};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const copy = (o) => JSON.parse(JSON.stringify(o));
+const FIELDS = DEFS.groups.flatMap((g) => g.fields);
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const visible = (s) => [...String(s).replace(/\*/g, '')].length;
+const fmtMD = (md) => { const [m, d] = md.split('-').map(Number); return `${MONTHS[m - 1]} ${d}`; };
+const todayISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+const inRange = (s, md) => (s.start <= s.end ? md >= s.start && md <= s.end : md >= s.start || md <= s.end);
+const activeSeason = (look, iso = todayISO()) => (look.mode === 'auto' ? look.seasons.find((s) => inRange(s, iso.slice(5))) : look.seasons.find((s) => s.id === look.mode)) || null;
+function toast(html) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; $('#toasts').append(t); setTimeout(() => t.remove(), 6000); }
+
+/* ---------- Where data comes from: the live site, or this browser for the review copy ---------- */
+async function api(path, opts = {}) {
+  const r = await fetch('/wp-json/mm/v1' + path, { credentials: 'same-origin', cache: 'no-store', ...opts, headers: { 'X-MM-Owner': '1', ...(opts.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.message || 'That did not work. Sign in again and retry.');
+  return j;
+}
+const KEY = 'mm-homepage-review';
+const live = {
+  base: location.origin + '/',
+  load: () => api('/owner/homepage'),
+  page: () => fetch('/', { credentials: 'same-origin', cache: 'no-store', headers: { 'X-MM-Raw': '1' } }).then((r) => r.text()),
+  publish: (config, what) => api('/owner/homepage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ config, what }) }),
+  async upload(file) { const f = new FormData(); f.append('photo', file); return (await api('/owner/homepage/photo', { method: 'POST', body: f })).src; },
+};
+const demo = DEMO && {
+  base: 'https://mandmvinyl.com/',
+  state() { try { return JSON.parse(localStorage.getItem(KEY)) || { config: {}, history: [] }; } catch { return { config: {}, history: [] }; } },
+  async load() { return { ...this.state(), products: DEMO.products }; },
+  page: async () => DEMO.page,
+  async publish(config, what) {
+    const s = { config, history: [{ at: Math.floor(Date.now() / 1000), what, config }, ...this.state().history].slice(0, 20) };
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { throw new Error('This browser is out of space for the review copy.'); }
+    return s;
+  },
+  async upload(file) {
+    const bmp = await createImageBitmap(file).catch(() => null);
+    if (!bmp) throw new Error('Use a JPG, PNG or WebP photo.');
+    if (Math.max(bmp.width, bmp.height) < DEFS.minPhotoWidth) throw new Error('That photo is too small to look sharp.');
+    const k = Math.min(1, 900 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.85);
+  },
+};
+const store = demo || live;
+
+/* ---------- State ---------- */
+let defaults = { text: {}, photos: {} }, products = [], history_ = [];
+let published, draft, previewId = null, ready = false;
+
+function readDefaults(html) {
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  for (const f of FIELDS) {
+    const el = d.querySelector(f.sel);
+    if (!el) continue;
+    const c = el.cloneNode(true);
+    $$('svg', c).forEach((x) => x.remove());
+    if (f.fmt === 'em' || f.fmt === 'b') $$(f.fmt, c).forEach((x) => x.replaceWith(`*${x.textContent}*`));
+    defaults.text[f.k] = c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  DEFS.tiles.forEach((t, i) => { const im = d.querySelector(`.home-t${i + 1} img`); if (im) defaults.photos[i + 1] = { src: im.getAttribute('src'), pos: '50% 50%' }; });
+}
+function normalize(cfg) {
+  const c = cfg || {}, saved = (c.look && c.look.seasons) || [];
+  const pick = (id) => products.find((p) => p.id === id) || products[0];
+  return {
+    text: { ...defaults.text, ...(c.text || {}) },
+    photos: { ...copy(defaults.photos), ...(c.photos || {}) },
+    look: {
+      mode: (c.look && c.look.mode) || 'off',
+      seasons: DEFS.seasons.map((s) => ({ ...copy(s), picks: s.picks.map(pick).filter(Boolean), ...copy(saved.find((x) => x.id === s.id) || {}) })),
+    },
+  };
+}
+/* Only what differs from the built page is saved, so later site updates still show. */
+function compact(d) {
+  const text = {}, photos = {};
+  for (const f of FIELDS) if (f.k in d.text && d.text[f.k].trim() !== defaults.text[f.k]) text[f.k] = d.text[f.k].trim();
+  for (const i in d.photos) if (JSON.stringify(d.photos[i]) !== JSON.stringify(defaults.photos[i])) photos[i] = d.photos[i];
+  return { text, photos, look: d.look };
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function diff() {
+  const out = [];
+  for (const f of FIELDS) if (draft.text[f.k] !== published.text[f.k]) out.push(f.label.toLowerCase());
+  const ph = Object.keys(draft.photos).filter((i) => !same(draft.photos[i], published.photos[i])).length;
+  if (ph) out.push(`${ph} photo${ph === 1 ? '' : 's'}`);
+  if (draft.look.mode !== published.look.mode) out.push('holiday look');
+  draft.look.seasons.forEach((s, i) => { if (!same(s, published.look.seasons[i])) out.push(`${s.name} look`); });
+  return out;
+}
+function problems() {
+  let bad = 0;
+  for (const f of FIELDS) {
+    if (!(f.k in defaults.text)) continue;
+    bad += mark($('#f-' + f.k), draft.text[f.k], f.max, true);
+  }
+  draft.look.seasons.forEach((s) => DEFS.lookFields.forEach((f) => {
+    const need = !['big', 'unit'].includes(f.k), over = visible(s[f.k]) > f.max || (need && !s[f.k].trim());
+    if (over) bad++;
+    if (previewId === s.id) mark($('#s-' + f.k), s[f.k], f.max, need);
+  }));
+  return bad;
+}
+function mark(el, v, max, need) {
+  if (!el) return 0;
+  const box = el.closest('.fld'), n = visible(v), c = $('.cnt', box), e = $('.err', box), over = n > max, empty = need && !v.trim();
+  c.textContent = `${n} / ${max}`;
+  c.className = 'cnt' + (over ? ' over' : n >= max * 0.9 ? ' warn' : '');
+  box.classList.toggle('bad', over || empty);
+  e.hidden = !(over || empty);
+  e.textContent = empty ? 'This can’t be blank.' : `${n - max} too many characters for this spot.`;
+  return over || empty ? 1 : 0;
+}
+function refresh() {
+  const n = diff().length, bad = problems(), pill = $('#state');
+  pill.classList.toggle('dirty', n > 0);
+  $('span', pill).textContent = n ? `${n} change${n === 1 ? '' : 's'} not live yet` : 'Everything is live';
+  $('#undo').disabled = !n;
+  $('#publish').disabled = !n || bad > 0;
+  $('#publish').title = bad ? 'Fix the boxes marked in red first' : '';
+  renderSeasons();
+  send();
+}
+
+/* ---------- Words and photos ---------- */
+const field = (id, f, v) => `<div class="fld"><label for="${id}">${esc(f.label)} <span class="cnt"></span></label>${f.area ? `<textarea id="${id}" rows="3">${esc(v)}</textarea>` : `<input id="${id}" value="${esc(v)}">`}${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ''}<p class="err" hidden></p></div>`;
+function renderGroups() {
+  $('#groups').innerHTML = DEFS.groups.map((g) => `<details class="card grp" data-g="${g.id}"><summary><span>${esc(g.title)} <small>· ${esc(g.note)}</small></span></summary><div class="grp-body">
+    ${g.fields.map((f) => (f.head ? `<p class="subhead">${esc(f.head)}</p>` : '') + field('f-' + f.k, f, draft.text[f.k] || '')).join('')}
+    ${g.photos ? '<p class="subhead">Photos</p><p class="hint">Tap a photo to replace it.</p><div class="photos" id="photos"></div>' : ''}</div></details>`).join('');
+  DEFS.groups.forEach((g) => {
+    const d = $(`details[data-g="${g.id}"]`), go = () => { previewId = null; $('#s-edit').hidden = true; send(g.scroll); renderSeasons(); };
+    d.addEventListener('toggle', () => d.open && go());
+  });
+  FIELDS.forEach((f) => $('#f-' + f.k).addEventListener('input', (e) => { draft.text[f.k] = e.target.value; refresh(); }));
+  renderPhotos();
+}
+const abs = (src) => (src.startsWith('data:') ? src : new URL(src, store.base).href);
+function renderPhotos() {
+  $('#photos').innerHTML = DEFS.tiles.map((t, i) => { const p = draft.photos[i + 1]; return `<button class="ph${same(p, published.photos[i + 1]) ? '' : ' changed'}" data-tile="${i + 1}" aria-label="Replace photo ${i + 1}"><img src="${esc(abs(p.src))}" style="object-position:${p.pos}" alt=""><span>${t[2]}</span></button>`; }).join('');
+  $$('#photos .ph').forEach((b) => b.addEventListener('click', () => openPicker(+b.dataset.tile)));
+}
+let tile = 0;
+function openPicker(i) {
+  tile = i;
+  $('#m-title').textContent = `Replace photo ${i}`;
+  $('#m-sub').textContent = `This spot is ${DEFS.tiles[i - 1][2].toLowerCase()}. Small photos are blocked.`;
+  $('#m-body').innerHTML = `<div class="lib"><button class="upl" id="m-upload">+ Upload from phone or computer</button>${Object.values(defaults.photos).map((p) => `<button data-src="${esc(p.src)}"><img src="${esc(abs(p.src))}" alt="" loading="lazy"></button>`).join('')}</div>`;
+  $('#m-upload').addEventListener('click', () => $('#file').click());
+  $$('#m-body [data-src]').forEach((b) => b.addEventListener('click', () => focusStep(b.dataset.src)));
+  $('#modal').hidden = false;
+}
+$('#file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try { focusStep(await store.upload(f)); } catch (err) { toast(esc(err.message)); }
+});
+function focusStep(src) {
+  let pos = [50, 50];
+  const [w, h] = DEFS.tiles[tile - 1], url = abs(src);
+  $('#m-title').textContent = 'What matters in this photo?';
+  $('#m-sub').textContent = 'Tap the part that must always show.';
+  $('#m-body').innerHTML = `<div class="focus"><div class="focus-img" id="fi"><img src="${esc(url)}" alt=""><span class="focus-dot" id="fd" style="left:50%;top:50%"></span></div>
+    <div class="focus-side"><div class="crop" id="crop" style="aspect-ratio:${w}/${h};background-image:url('${esc(url)}');background-position:50% 50%"></div>
+    <div class="pub"><button class="btn ghost" id="f-back">Pick another</button><button class="btn mint" id="f-use">Use this photo</button></div></div></div>`;
+  $('#fi').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    pos = [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100].map((n) => Math.max(0, Math.min(100, Math.round(n))));
+    Object.assign($('#fd').style, { left: pos[0] + '%', top: pos[1] + '%' });
+    $('#crop').style.backgroundPosition = `${pos[0]}% ${pos[1]}%`;
+  });
+  $('#f-back').addEventListener('click', () => openPicker(tile));
+  $('#f-use').addEventListener('click', () => { draft.photos[tile] = { src, pos: `${pos[0]}% ${pos[1]}%` }; $('#modal').hidden = true; renderPhotos(); refresh(); send('.home-hero'); });
+}
+$('#m-close').addEventListener('click', () => ($('#modal').hidden = true));
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') $('#modal').hidden = true; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#modal').hidden = true; });
+
+/* ---------- Holiday look ---------- */
+function renderSeasons() {
+  const look = draft.look, now = activeSeason(look);
+  $('#mode').innerHTML = [['off', 'Off: show the normal section'], ['auto', 'Automatic: change by date'], ...look.seasons.map((s) => [s.id, `Always show ${s.name}`])].map(([v, t]) => `<option value="${v}"${v === look.mode ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  $('#mode-note').textContent = now ? `After you publish, the site shows ${now.name}.` : look.mode === 'auto' ? 'No look covers today. The normal section shows.' : 'The normal section shows.';
+  $('#s-list').innerHTML = look.seasons.map((s) => `<button class="season" aria-pressed="${s.id === previewId}" data-s="${s.id}"><i style="background:${s.color}"></i><div><b>${esc(s.name)}</b><small>${fmtMD(s.start)} to ${fmtMD(s.end)}</small></div>${now && now.id === s.id ? '<span class="tag live">On today</span>' : '<span class="tag">Preview</span>'}</button>`).join('');
+  $$('.season').forEach((b) => b.addEventListener('click', () => selectSeason(b.dataset.s)));
+  const clash = [];
+  look.seasons.forEach((a, i) => look.seasons.slice(i + 1).forEach((b) => { if (inRange(a, b.start) || inRange(b, a.start)) clash.push(`${a.name} and ${b.name}`); }));
+  $('#overlap').hidden = !clash.length;
+  $('#overlap').textContent = clash.length ? `Dates overlap: ${clash.join(', ')}. The first one in the list wins.` : '';
+}
+function selectSeason(id) {
+  previewId = id;
+  const s = draft.look.seasons.find((x) => x.id === id), box = $('#s-edit');
+  const sel = (idv, list, v) => `<select id="${idv}">${list.map(([k, t]) => `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  const pages = Object.entries(DEFS.pages);
+  box.hidden = false;
+  box.innerHTML = `<h3>${esc(s.name)}</h3><div class="grp-body" style="padding:0">
+    <div class="row2"><div class="fld"><label for="s-start">Starts</label><input type="date" id="s-start" value="2028-${s.start}"></div><div class="fld"><label for="s-end">Ends</label><input type="date" id="s-end" value="2028-${s.end}"></div></div>
+    ${DEFS.lookFields.map((f) => field('s-' + f.k, f, s[f.k])).join('')}
+    <div class="fld"><label for="s-count">Big number</label>${sel('s-count', [['date', 'Count down to a date'], ['word', 'Show the short word']], s.to ? 'date' : 'word')}</div>
+    <div class="fld" id="to-box"${s.to ? '' : ' hidden'}><label for="s-to">Count down to</label><input type="date" id="s-to" value="2028-${s.to || s.end}"></div>
+    <div class="fld"><label for="s-buttonHref">Button goes to</label>${sel('s-buttonHref', pages, s.buttonHref)}</div>
+    <div class="fld"><label for="s-linkHref">Second link goes to</label>${sel('s-linkHref', pages, s.linkHref)}</div>
+    <p class="subhead">Two featured products</p><p class="hint">Only products in stock are listed. A sold out product hides itself.</p>
+    ${[0, 1].map((i) => `<div class="fld">${sel('s-pick' + i, products.map((p) => [p.id, `${p.name} ${p.price}`]), s.picks[i] && s.picks[i].id)}</div>`).join('')}
+    <div class="fld"><label for="s-bg">Background</label>${sel('s-bg', Object.entries(DEFS.bgs), s.bg)}</div></div>`;
+  const set = (k, v) => { s[k] = v; refresh(); };
+  DEFS.lookFields.forEach((f) => $('#s-' + f.k).addEventListener('input', (e) => set(f.k, e.target.value)));
+  ['start', 'end', 'to'].forEach((k) => $('#s-' + k).addEventListener('change', (e) => e.target.value && set(k, e.target.value.slice(5))));
+  ['buttonHref', 'linkHref', 'bg'].forEach((k) => $('#s-' + k).addEventListener('change', (e) => set(k, e.target.value)));
+  $('#s-count').addEventListener('change', (e) => { const date = e.target.value === 'date'; $('#to-box').hidden = !date; set('to', date ? $('#s-to').value.slice(5) : ''); });
+  [0, 1].forEach((i) => $('#s-pick' + i).addEventListener('change', (e) => { s.picks[i] = copy(products.find((p) => String(p.id) === e.target.value)); refresh(); }));
+  refresh();
+  send('#mardi-gras');
+}
+$('#mode').addEventListener('change', (e) => { draft.look.mode = e.target.value; previewId = null; $('#s-edit').hidden = true; refresh(); send('#mardi-gras'); });
+
+/* ---------- Publish, undo, versions ---------- */
+function loadInto(cfg) { draft = normalize(cfg); previewId = null; $('#s-edit').hidden = true; renderGroups(); refresh(); }
+function renderHistory() {
+  $('#hist').innerHTML = history_.length ? history_.map((h, i) => `<li class="${i ? '' : 'cur'}"><div><b>${esc(h.what)}</b><small>${new Date(h.at * 1000).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}</small></div>${i ? `<button class="btn ghost sm" data-restore="${i}">Load</button>` : '<span class="tag live">Live</span>'}</li>`).join('') + '<li><div><b>Original homepage</b><small>Before any edits</small></div><button class="btn ghost sm" data-restore="orig">Load</button></li>' : '<li><div><b>Original homepage</b><small>No edits published yet</small></div></li>';
+  $$('[data-restore]').forEach((b) => b.addEventListener('click', () => { loadInto(b.dataset.restore === 'orig' ? {} : history_[+b.dataset.restore].config); toast('Loaded into the preview. <b>Publish</b> to put it on the site.'); }));
+}
+$('#undo').addEventListener('click', () => { draft = copy(published); previewId = null; $('#s-edit').hidden = true; renderGroups(); refresh(); });
+$('#publish').addEventListener('click', async () => {
+  const d = [...new Set(diff())], what = 'Changed ' + d.slice(0, 3).join(', ') + (d.length > 3 ? ' and more' : '');
+  $('#publish').disabled = true;
+  try {
+    const r = await store.publish(compact(draft), what);
+    history_ = r.history; published = normalize(r.config); draft = copy(published);
+    renderHistory(); renderPhotos(); refresh();
+    toast(demo ? '<b>Saved.</b> On the real site this goes live at once.' : '<b>Published.</b> The homepage is updated.');
+  } catch (err) { toast(esc(err.message)); refresh(); }
+});
+
+/* ---------- Preview ---------- */
+function previewRuntime() {
+  // Page scripts are stripped from the preview, so set the class they would set. Without it phones show the menu open.
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  const main = document.querySelector('main');
+  const original = main.innerHTML;
+  const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = ' <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>';
+  const fmt = { em: (v) => h(v).replace(/\*([^*]+)\*/g, '<em>$1</em>'), b: (v) => h(v).replace(/\*([^*]+)\*/g, '<b>$1</b>'), chip: (v) => h(v).split(' · ').join(' <span aria-hidden="true">·</span> '), btn: (v) => h(v) + icon, plain: h };
+  function apply(m) {
+    main.innerHTML = original;
+    for (const f of m.fields) { const el = main.querySelector(f.sel); if (el && f.k in m.config.text) el.innerHTML = fmt[f.fmt](m.config.text[f.k]); }
+    for (const i in m.config.photos) { const im = main.querySelector(`.home-t${i} img`), p = m.config.photos[i]; if (im) { im.removeAttribute('srcset'); im.setAttribute('src', p.src); im.style.objectPosition = p.pos; } }
+    const s = m.season, sec = main.querySelector('#mardi-gras');
+    if (!s || !sec) return;
+    const set = (q, v) => { const el = sec.querySelector(q); if (el) el.innerHTML = v; return el; };
+    set('.home-mg__copy .eyebrow', h(s.eyebrow));
+    set('.home-mg__copy h2', fmt.em(s.headline));
+    let big = s.big, unit = s.unit;
+    if (s.to) {
+      const now = Date.parse(m.today), y = +m.today.slice(0, 4);
+      let t = Date.parse(`${y}-${s.to}`);
+      if (t < now) t = Date.parse(`${y + 1}-${s.to}`);
+      const n = Math.round((t - now) / 864e5);
+      big = n === 0 ? 'Today' : String(n);
+      if (n === 1) unit = unit.replace(/^days\b/, 'day');
+    }
+    const days = set('#home-mg-days', h(big));
+    if (days) days.removeAttribute('data-date');
+    set('#home-mg-unit', h(unit));
+    set('#home-mg-sr', '');
+    set('.home-mg__copy > p:not([class])', h(s.blurb));
+    const b = set('.home-mg__copy .btn', fmt.btn(s.button)); if (b) b.setAttribute('href', s.buttonHref);
+    const l = set('.home-mg__copy .link-arrow', h(s.link)); if (l) l.setAttribute('href', s.linkHref);
+    if (s.bg !== 'photo') { sec.querySelectorAll('.home-mg__bg, .home-mg__cap').forEach((e) => e.remove()); sec.classList.add('mmx-bg-' + s.bg); }
+    sec.querySelectorAll('.home-mg__picks li').forEach((li, i) => {
+      const p = s.picks[i];
+      if (!p) return li.remove();
+      li.querySelector('a').setAttribute('href', p.href);
+      const im = li.querySelector('img'); im.removeAttribute('srcset'); im.setAttribute('src', p.img); im.alt = p.name;
+      li.querySelector('span').textContent = p.name; li.querySelector('b').textContent = p.price;
+    });
+  }
+  addEventListener('click', (e) => { if (e.target.closest('a,button')) e.preventDefault(); }, true);
+  addEventListener('message', (e) => {
+    const m = e.data;
+    if (!m || !m.mm) return;
+    const y = scrollY;
+    apply(m);
+    window.scrollTo({ top: y, behavior: 'instant' });
+    const t = m.scroll && document.querySelector(m.scroll);
+    if (t) window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + scrollY - (m.scroll === '.home-hero' ? 0 : 64)), behavior: 'instant' });
+  });
+  parent.postMessage({ mmReady: true }, '*');
+}
+function previewDoc(html) {
+  const clean = html.replace(/<script\b(?![^>]*type="application\/(?:ld\+)?json")[^>]*>[\s\S]*?<\/script>/g, '').replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+  return clean
+    .replace('<head>', `<head><base href="${store.base}">`)
+    .replace('</head>', `<style>.reveal{opacity:1!important;transform:none!important}html{scroll-behavior:auto!important}${LOOKCSS}</style></head>`)
+    .replace('</body>', () => `<script>(${previewRuntime})()<\/script></body>`);
+}
+function send(scroll) {
+  if (!ready) return;
+  const chosen = draft.look.seasons.find((s) => s.id === previewId), season = chosen || activeSeason(draft.look);
+  $('#site').contentWindow.postMessage({ mm: 1, fields: FIELDS, config: compact(draft), season, today: todayISO(), scroll }, '*');
+  $('#pv-label').innerHTML = chosen ? `<b>Previewing ${esc(chosen.name)}</b> (${fmtMD(chosen.start)} to ${fmtMD(chosen.end)})` : '<b>Preview</b> of your homepage today';
+}
+addEventListener('message', (e) => { if (e.data && e.data.mmReady) { ready = true; send(); fit(); } });
+let size = 'desk';
+function fit() {
+  const frame = $('#frame'), f = $('#site'), w = size === 'desk' ? 1280 : 390, avail = frame.clientWidth;
+  const k = Math.min(1, avail / w), h = Math.max(520, innerHeight - 110);
+  Object.assign(f.style, { width: w + 'px', height: h / k + 'px', transform: `scale(${k})`, marginLeft: Math.max(0, (avail - w * k) / 2) + 'px' });
+  frame.style.height = h + 'px';
+}
+$$('.tog button').forEach((b) => b.addEventListener('click', () => { size = b.dataset.size; $$('.tog button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fit(); }));
+addEventListener('resize', fit);
+
+(async () => {
+  if (demo) { $('#demo-note').hidden = false; $('#back').hidden = true; }
+  try {
+    const [state, page] = await Promise.all([store.load(), store.page()]);
+    products = state.products; history_ = state.history;
+    readDefaults(page);
+    published = normalize(state.config); draft = copy(published);
+    renderGroups(); renderHistory();
+    $('#site').srcdoc = previewDoc(page);
+    refresh(); fit();
+  } catch (err) { $('#state span').textContent = 'Could not load'; toast(esc(err.message)); }
+})();
+</script>
+</body>
+</html>
